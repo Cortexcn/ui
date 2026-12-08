@@ -17,9 +17,10 @@ export function Container({
 }
 
 /** Small "dot and label" tag that opens each section. */
+/** A section's label: a yellow pill, the calls to action's color. */
 export function SectionBadge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[15px] text-muted-foreground">
+    <span className="inline-flex items-center gap-2 rounded-full bg-(--cta) px-3 py-1 font-medium text-(--cta-foreground) text-[15px]">
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       {children}
     </span>

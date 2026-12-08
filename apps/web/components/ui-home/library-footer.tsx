@@ -3,66 +3,14 @@ import Link from "next/link";
 import { CortexcnLogo } from "@/components/icons/cortexcn";
 import { ProductCredit } from "@/components/product-credit";
 import { VersionTag } from "@/components/version-tag";
-import { COMPONENT_GROUPS } from "@/lib/component-families";
 import { CONTACT_EMAIL } from "@/lib/contact-details";
-import { SITE_URL, STUDIO_URL } from "@/lib/site-url";
-import { source } from "@/lib/source";
-import { Container } from "./primitives";
+import { type CatalogGroup, FOOTER_CATALOG } from "./footer-catalog";
+import { ChevronRightIcon, Container } from "./primitives";
 
 export interface FooterLink {
   label: string;
   href: string;
 }
-
-/** Every component in the docs sidebars, A to Z, named as its docs page is. */
-const COMPONENT_LINKS: FooterLink[] = COMPONENT_GROUPS.flatMap((group) =>
-  group.slugs.flatMap((slug) => {
-    const page = source.getPage([group.category, slug]);
-    const title = page?.data.title;
-    return page && title ? [{ label: title, href: page.url }] : [];
-  }),
-).sort((a, b) => a.label.localeCompare(b.label));
-
-const COLUMNS: { title: string; links: FooterLink[] }[] = [
-  {
-    title: "Library",
-    links: [
-      { label: "Components", href: "/docs/components" },
-      { label: "Charts", href: "/charts/area-chart" },
-      { label: "Blocks", href: "/blocks" },
-      { label: "Templates", href: "/templates" },
-      { label: "Pro", href: "/pro" },
-      { label: "AI Assistant", href: "/ai" },
-      { label: "Backgrounds", href: "/docs/backgrounds" },
-    ],
-  },
-  {
-    title: "Docs",
-    links: [
-      { label: "Installation", href: "/docs/installation" },
-      { label: "Changelog", href: "/changelog" },
-      { label: "Registry index", href: "/r/registry.json" },
-      { label: "llms.txt", href: "/llms.txt" },
-    ],
-  },
-  {
-    title: "Studio",
-    links: [
-      { label: "Cortexcn Studio", href: `${STUDIO_URL}/` },
-      { label: "Services", href: `${STUDIO_URL}/services` },
-      { label: "Client work", href: `${STUDIO_URL}/work` },
-      { label: "Start a project", href: `${STUDIO_URL}/contact` },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy", href: `${SITE_URL}/privacy` },
-      { label: "Terms", href: `${SITE_URL}/terms` },
-      { label: "Refunds", href: `${SITE_URL}/refunds` },
-    ],
-  },
-];
 
 /** Ends in a file extension, like /llms.txt or /r/registry.json. */
 const FILE_PATH_RE = /\.\w+$/;
@@ -83,10 +31,51 @@ export function FooterAnchor({ link }: { link: FooterLink }) {
   );
 }
 
+/** A small yellow pill beside what shipped in the last week. */
+function NewPill() {
+  return (
+    <span className="shrink-0 rounded-full bg-(--cta) px-1.5 py-0.5 font-medium text-(--cta-foreground) text-[10px] leading-none">
+      New
+    </span>
+  );
+}
+
+/** One group of a footer column: a title, its links, and an "All ..." link. */
+function CatalogGroupList({ group }: { group: CatalogGroup }) {
+  const id = `footer-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+  return (
+    <div className="min-w-0">
+      <h2 className="font-medium text-foreground text-sm" id={id}>
+        {group.title}
+      </h2>
+      <ul aria-labelledby={id} className="mt-4 flex flex-col gap-2.5">
+        {group.links.map((link) => (
+          <li className="flex min-w-0 items-center gap-2" key={link.href}>
+            <FooterAnchor link={link} />
+            {link.isNew ? <NewPill /> : null}
+          </li>
+        ))}
+        {group.all ? (
+          <li>
+            <Link
+              className="group inline-flex items-center gap-1 font-medium text-foreground text-sm"
+              href={group.all.href}
+            >
+              {group.all.label}
+              <ChevronRightIcon className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+            </Link>
+          </li>
+        ) : null}
+      </ul>
+    </div>
+  );
+}
+
 export function LibraryFooter() {
   return (
     <footer className="border-border border-t">
-      <Container className="grid gap-12 py-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] md:py-16">
+      <Container className="flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between md:py-14">
         <div className="flex flex-col items-start gap-4">
           <div className="flex items-center gap-2">
             <Link className="flex items-center gap-2.5" href="/">
@@ -101,6 +90,8 @@ export function LibraryFooter() {
             React components, charts, and blocks for shadcn/ui. Install them
             with the CLI or your AI agent, and own the code.
           </p>
+        </div>
+        <div className="flex flex-col items-start gap-3 md:items-end">
           <ProductCredit />
           <a
             className="text-foreground text-sm underline-offset-4 hover:underline"
@@ -109,49 +100,27 @@ export function LibraryFooter() {
             {CONTACT_EMAIL}
           </a>
         </div>
-
-        <nav
-          aria-label="Footer"
-          className="grid grid-cols-2 gap-8 sm:grid-cols-4"
-        >
-          {COLUMNS.map((column) => (
-            <div className="flex flex-col gap-3" key={column.title}>
-              <h2 className="font-medium text-sm">{column.title}</h2>
-              <ul className="flex flex-col gap-2.5">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <FooterAnchor link={link} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
       </Container>
 
+      {/*
+        Everything Cortexcn makes, by name: six columns from lg, each holding
+        one or more groups that close on a link to all of it.
+      */}
       <Container className="border-border border-t py-12 md:py-14">
-        <nav aria-labelledby="footer-components">
-          <h2
-            className="font-mono text-muted-foreground text-xs uppercase tracking-[0.08em]"
-            id="footer-components"
-          >
-            Components{" "}
-            <span className="text-muted-foreground/70">
-              {COMPONENT_LINKS.length}
-            </span>
-          </h2>
-          <ul className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {COMPONENT_LINKS.map((link) => (
-              <li className="min-w-0" key={link.href}>
-                <Link
-                  className="block truncate text-[15px] text-foreground/85 transition-colors hover:text-foreground"
-                  href={link.href}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav
+          aria-label="Everything in Cortexcn"
+          className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-6"
+        >
+          {FOOTER_CATALOG.map((column) => (
+            <div
+              className="flex min-w-0 flex-col gap-10"
+              key={column.map((group) => group.title).join("-")}
+            >
+              {column.map((group) => (
+                <CatalogGroupList group={group} key={group.title} />
+              ))}
+            </div>
+          ))}
         </nav>
       </Container>
 

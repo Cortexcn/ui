@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 import { Container } from "./primitives";
 
@@ -86,10 +87,13 @@ function LogoItem({ logo }: { logo: StackLogo }) {
   );
 }
 
-/** One still row of the tools Cortexcn is built with. */
-export function StackTicker() {
+/**
+ * One still row of the tools Cortexcn is built with. `className` adjusts its
+ * spacing where a hero holds it inside its own centered block.
+ */
+export function StackTicker({ className }: { className?: string }) {
   return (
-    <Container className="mt-16 md:mt-20">
+    <Container className={cn("mt-16 md:mt-20", className)}>
       <p className="text-center text-muted-foreground text-sm">
         What every component is built with, and the agent that adds it for you
       </p>

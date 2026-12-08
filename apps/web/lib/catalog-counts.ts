@@ -26,7 +26,7 @@ function categoryBlocks(slugs: string[]): string[] {
 }
 
 /** The block categories for building pages, as opposed to app screens. */
-const PAGE_BLOCK_CATEGORIES = [
+export const PAGE_BLOCK_CATEGORIES = [
   "hero",
   "features",
   "services",
@@ -36,7 +36,7 @@ const PAGE_BLOCK_CATEGORIES = [
 ];
 
 /** The block categories built on the charts. */
-const CHART_BLOCK_CATEGORIES = [
+export const CHART_BLOCK_CATEGORIES = [
   "stat-cards",
   "chart-groups",
   "dashboards",

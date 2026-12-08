@@ -1,21 +1,13 @@
 import type { ReactNode } from "react";
 
+import { AI_PATH } from "@/lib/ai-page";
 import { CATALOG_COUNTS } from "@/lib/catalog-counts";
 import { formatUsd } from "@/lib/service-pricing";
 
-import { ChevronRightIcon, Container } from "./primitives";
+import { Container } from "./primitives";
+import { type ProductLine, ProductLineCard } from "./product-line-card";
 import { Reveal } from "./reveal";
 import { SectionHeader } from "./section-header";
-
-interface ProductLine {
-  name: string;
-  /** The section further down the page that shows it running. */
-  href: string;
-  size: string;
-  description: string;
-  tag: string;
-  glyph: ReactNode;
-}
 
 function Glyph({ children }: { children: ReactNode }) {
   return (
@@ -38,10 +30,11 @@ function Glyph({ children }: { children: ReactNode }) {
 const LINES: ProductLine[] = [
   {
     name: "Components",
-    href: "#components",
+    href: "/docs/cortex",
     size: `${CATALOG_COUNTS.components} shadcn/ui, ${CATALOG_COUNTS.originals} originals`,
     description: "Everyday building blocks, plus originals for motion.",
     tag: "Free and Pro",
+    art: "blue-cream-florals",
     glyph: (
       <Glyph>
         <rect height="7" rx="1.5" width="7" x="3.5" y="3.5" />
@@ -53,10 +46,11 @@ const LINES: ProductLine[] = [
   },
   {
     name: "Blocks",
-    href: "#blocks",
+    href: "/blocks",
     size: `${CATALOG_COUNTS.pageBlocks} page sections`,
     description: "Heroes, features, services, galleries, a blog, and loaders.",
     tag: `${CATALOG_COUNTS.freeBlocks} free`,
+    art: "pastel-wildflowers",
     glyph: (
       <Glyph>
         <rect height="17" rx="2" width="17" x="3.5" y="3.5" />
@@ -66,11 +60,12 @@ const LINES: ProductLine[] = [
   },
   {
     name: "Charts",
-    href: "#charts",
+    href: "/charts",
     size: `${CATALOG_COUNTS.charts} chart types, ${CATALOG_COUNTS.chartBlocks} blocks`,
     description:
       "Charts, stat cards, chart groups, and full dashboard screens.",
     tag: "Pro",
+    art: "soft-meadow-grass",
     glyph: (
       <Glyph>
         <path d="M3.5 20.5h17" />
@@ -80,11 +75,12 @@ const LINES: ProductLine[] = [
   },
   {
     name: "AI",
-    href: "#ai",
+    href: AI_PATH,
     size: `${CATALOG_COUNTS.aiBlocks} blocks`,
     description:
       "Reasoning, agent steps, a task queue, tool calls, and integrations.",
     tag: "Pro",
+    art: "blue-white-flowers",
     glyph: (
       <Glyph>
         <path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3" />
@@ -94,11 +90,12 @@ const LINES: ProductLine[] = [
   },
   {
     name: "Dashboard kits",
-    href: "#dashboard-kits",
+    href: "/dashboard-kits",
     size: `${CATALOG_COUNTS.kits} kits, ${CATALOG_COUNTS.kitPages} pages`,
     description:
       "Complete Next.js dashboards with every page and a data model.",
     tag: `From ${formatUsd(CATALOG_COUNTS.kitFromPrice)}`,
+    art: "pastel-meadow-flowers",
     glyph: (
       <Glyph>
         <rect height="17" rx="2" width="17" x="3.5" y="3.5" />
@@ -108,10 +105,11 @@ const LINES: ProductLine[] = [
   },
   {
     name: "Templates",
-    href: "#templates",
+    href: "/templates",
     size: `${CATALOG_COUNTS.templates} websites`,
     description: "Full landing pages in Next.js, and a free portfolio.",
     tag: `${CATALOG_COUNTS.freeTemplates} free`,
+    art: "white-blooms",
     glyph: (
       <Glyph>
         <rect height="15" rx="2" width="17" x="3.5" y="4.5" />
@@ -126,6 +124,7 @@ const LINES: ProductLine[] = [
     description:
       "Your AI agent searches the library and installs what you ask for.",
     tag: "Free",
+    art: "neutral-florals",
     glyph: (
       <Glyph>
         <path d="m7.5 8.5-4 3.5 4 3.5M16.5 8.5l4 3.5-4 3.5M13.5 5.5l-3 13" />
@@ -138,6 +137,7 @@ const LINES: ProductLine[] = [
     size: "Quoted per project",
     description: "Components, dashboards, or pages built to your brief.",
     tag: "Quote",
+    art: "watercolor-wildflowers",
     glyph: (
       <Glyph>
         <path d="M14.5 5.5 18.5 9.5M4 20l1-4.5L16 4.5a1.4 1.4 0 0 1 2 0l1.5 1.5a1.4 1.4 0 0 1 0 2L8.5 19Z" />
@@ -146,39 +146,10 @@ const LINES: ProductLine[] = [
   },
 ];
 
-function LineCard({ line }: { line: ProductLine }) {
-  return (
-    <div className="group relative flex h-full flex-col gap-10 rounded-2xl border border-border bg-(--surface) p-5 transition-colors duration-300 hover:bg-(--surface-strong) has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none">
-      <div className="flex items-start justify-between gap-3">
-        <span className="flex size-10 items-center justify-center rounded-[10px] border border-border bg-background text-foreground">
-          {line.glyph}
-        </span>
-        <span className="rounded-[4px] border border-border bg-background px-1.5 py-1 font-medium text-[11px] text-muted-foreground uppercase leading-none tracking-[0.06em]">
-          {line.tag}
-        </span>
-      </div>
-      <div className="flex flex-col gap-1.5">
-        <span className="flex items-center justify-between gap-2">
-          <a
-            className="text-xl tracking-[-0.02em] outline-none after:absolute after:inset-0 after:rounded-2xl"
-            href={line.href}
-          >
-            {line.name}
-          </a>
-          <ChevronRightIcon className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" />
-        </span>
-        <span className="font-mono text-muted-foreground text-xs">
-          {line.size}
-        </span>
-        <span className="mt-1 text-body text-sm leading-[1.45]">
-          {line.description}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/** Every product line, each card jumping to the section that shows it running. */
+/**
+ * Every product line on its own painted card, each opening the line's page
+ * (or, for MCP and custom work, the section further down).
+ */
 export function HomeProductsSection() {
   return (
     <section className="scroll-mt-20 py-20 md:py-28" id="products">
@@ -202,7 +173,7 @@ export function HomeProductsSection() {
           {LINES.map((line, index) => (
             <li className="min-w-0" key={line.name}>
               <Reveal className="h-full" delay={(index % 4) * 80}>
-                <LineCard line={line} />
+                <ProductLineCard line={line} />
               </Reveal>
             </li>
           ))}

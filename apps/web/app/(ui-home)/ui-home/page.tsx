@@ -3,15 +3,9 @@ import { CustomWorkSection } from "@/components/ui-home/custom-work-section";
 import { FaqSection } from "@/components/ui-home/faq-section";
 import { FeaturesSection } from "@/components/ui-home/features-section";
 import { HeroSection } from "@/components/ui-home/hero-section";
-import { HomeAiSection } from "@/components/ui-home/home-ai-section";
-import { HomeBlocksSection } from "@/components/ui-home/home-blocks-section";
-import { HomeChartsSection } from "@/components/ui-home/home-charts-section";
-import { HomeComponentsSection } from "@/components/ui-home/home-components-section";
-import { HomeKitsSection } from "@/components/ui-home/home-kits-section";
 import { HomeMcpSection } from "@/components/ui-home/home-mcp-section";
 import { HomeNextSection } from "@/components/ui-home/home-next-section";
 import { HomeProductsSection } from "@/components/ui-home/home-products-section";
-import { HomeTemplatesSection } from "@/components/ui-home/home-templates-section";
 import { InsightsSection } from "@/components/ui-home/insights-section";
 import { pageMetadata } from "@/lib/seo";
 import { LIBRARY_HOME_ROUTE } from "@/lib/site-url";
@@ -31,21 +25,16 @@ export const metadata = pageMetadata({
 });
 
 /**
- * The home page: what Cortexcn makes, then one section per product line,
- * each with live examples, an Explore button, and a Docs button. The use
- * cases and quality sections are kept in their files to bring back.
+ * The home page: what Cortexcn makes, as painted cards that open each
+ * product line's page, then the agent setup and the rest. The product line
+ * showcases (`home-components-section.tsx` and its five siblings), the use
+ * cases, and the quality sections are kept in their files to bring back.
  */
 export default function LibraryHomePage() {
   return (
     <main className="flex flex-col">
       <HeroSection />
       <HomeProductsSection />
-      <HomeComponentsSection />
-      <HomeBlocksSection />
-      <HomeChartsSection />
-      <HomeAiSection />
-      <HomeKitsSection />
-      <HomeTemplatesSection />
       <HomeMcpSection />
       <HomeNextSection />
       <FeaturesSection />
