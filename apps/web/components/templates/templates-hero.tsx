@@ -46,13 +46,13 @@ export function TemplatesHero({ landings, kits }: TemplatesHeroProps) {
                 "group mb-7 inline-flex max-w-full items-center gap-2.5 text-body text-sm sm:text-base",
                 enterClassName,
               )}
-              href="/templates/ai-infra"
+              href="/templates/plumbline"
             >
               <span className="rounded-[4px] bg-muted px-1.5 py-1 font-medium text-xs uppercase leading-none">
                 New
               </span>
               <span className="truncate underline-offset-4 group-hover:underline">
-                AI Infra, a launch site for AI inference
+                Four multi-page sites for AI products
               </span>
               <ChevronRightIcon className="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
@@ -74,9 +74,9 @@ export function TemplatesHero({ landings, kits }: TemplatesHeroProps) {
                 enterClassName,
               )}
             >
-              {landings} one-page sites and {kits} dashboard kits, designed and
-              built by Cortexcn. Each one adapts to every screen, switches
-              between light and dark, and ships as a Next.js project you own.
+              {landings} websites and {kits} dashboard kits, designed and built
+              by Cortexcn. Each one adapts to every screen and ships as a
+              Next.js project you own.
             </p>
 
             <div
@@ -87,7 +87,7 @@ export function TemplatesHero({ landings, kits }: TemplatesHeroProps) {
             >
               <PrimaryLink href="#templates">Browse templates</PrimaryLink>
               <SecondaryLink href={PRO_PRICING_PATH}>
-                Every template comes with Pro
+                Every website comes with Pro
               </SecondaryLink>
             </div>
           </div>

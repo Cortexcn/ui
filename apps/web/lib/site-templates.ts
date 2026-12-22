@@ -7,6 +7,14 @@ import infraMobileDark from "@/assets/templates/ai-infra/mobile-dark.webp";
 import infraMobileLight from "@/assets/templates/ai-infra/mobile-light.webp";
 import infraContactDark from "@/assets/templates/ai-infra/page-contact-dark.webp";
 import infraContactLight from "@/assets/templates/ai-infra/page-contact-light.webp";
+import crumbtrailCard from "@/assets/templates/crumbtrail/card-light.webp";
+import crumbtrailDesktop from "@/assets/templates/crumbtrail/desktop-light.webp";
+import crumbtrailMobile from "@/assets/templates/crumbtrail/mobile-light.webp";
+import crumbtrailAbout from "@/assets/templates/crumbtrail/page-about-light.webp";
+import crumbtrailBlog from "@/assets/templates/crumbtrail/page-blog-light.webp";
+import crumbtrailHomeMinimal from "@/assets/templates/crumbtrail/page-home-minimal-light.webp";
+import crumbtrailHomeNeubrutalism from "@/assets/templates/crumbtrail/page-home-neubrutalism-light.webp";
+import crumbtrailPricing from "@/assets/templates/crumbtrail/page-pricing-light.webp";
 import checksCardDark from "@/assets/templates/data-checks/card-dark.webp";
 import checksCardLight from "@/assets/templates/data-checks/card-light.webp";
 import checksDesktopDark from "@/assets/templates/data-checks/desktop-dark.webp";
@@ -45,6 +53,14 @@ import heardlineSettingsDark from "@/assets/templates/heardline/page-settings-da
 import heardlineSettingsLight from "@/assets/templates/heardline/page-settings-light.webp";
 import heardlineTherapistsDark from "@/assets/templates/heardline/page-therapists-dark.webp";
 import heardlineTherapistsLight from "@/assets/templates/heardline/page-therapists-light.webp";
+import holdfastCard from "@/assets/templates/holdfast/card-light.webp";
+import holdfastDesktop from "@/assets/templates/holdfast/desktop-light.webp";
+import holdfastMobile from "@/assets/templates/holdfast/mobile-light.webp";
+import holdfastAbout from "@/assets/templates/holdfast/page-about-light.webp";
+import holdfastBastion from "@/assets/templates/holdfast/page-bastion-light.webp";
+import holdfastCases from "@/assets/templates/holdfast/page-cases-light.webp";
+import holdfastContact from "@/assets/templates/holdfast/page-contact-light.webp";
+import holdfastInsights from "@/assets/templates/holdfast/page-insights-light.webp";
 import miradorCardDark from "@/assets/templates/mirador/card-dark.webp";
 import miradorCardLight from "@/assets/templates/mirador/card-light.webp";
 import miradorDesktopDark from "@/assets/templates/mirador/desktop-dark.webp";
@@ -77,6 +93,14 @@ import peopleKitTimeOffDark from "@/assets/templates/people-dashboard-kit/page-t
 import peopleKitTimeOffLight from "@/assets/templates/people-dashboard-kit/page-time-off-light.webp";
 import peopleKitTimesheetsDark from "@/assets/templates/people-dashboard-kit/page-timesheets-dark.webp";
 import peopleKitTimesheetsLight from "@/assets/templates/people-dashboard-kit/page-timesheets-light.webp";
+import plumblineCard from "@/assets/templates/plumbline/card-light.webp";
+import plumblineDesktop from "@/assets/templates/plumbline/desktop-light.webp";
+import plumblineMobile from "@/assets/templates/plumbline/mobile-light.webp";
+import plumblineCustomers from "@/assets/templates/plumbline/page-customers-light.webp";
+import plumblineIntegrations from "@/assets/templates/plumbline/page-integrations-light.webp";
+import plumblineJournal from "@/assets/templates/plumbline/page-journal-light.webp";
+import plumblinePricing from "@/assets/templates/plumbline/page-pricing-light.webp";
+import plumblineProduct from "@/assets/templates/plumbline/page-product-light.webp";
 import portfolioCardDark from "@/assets/templates/portfolio/card-dark.webp";
 import portfolioCardLight from "@/assets/templates/portfolio/card-light.webp";
 import portfolioDesktopDark from "@/assets/templates/portfolio/desktop-dark.webp";
@@ -99,6 +123,14 @@ import kitTeamDark from "@/assets/templates/project-dashboard-kit/page-team-dark
 import kitTeamLight from "@/assets/templates/project-dashboard-kit/page-team-light.webp";
 import kitTimelineDark from "@/assets/templates/project-dashboard-kit/page-timeline-dark.webp";
 import kitTimelineLight from "@/assets/templates/project-dashboard-kit/page-timeline-light.webp";
+import quaysideCard from "@/assets/templates/quayside/card-light.webp";
+import quaysideDesktop from "@/assets/templates/quayside/desktop-light.webp";
+import quaysideMobile from "@/assets/templates/quayside/mobile-light.webp";
+import quaysideAbout from "@/assets/templates/quayside/page-about-light.webp";
+import quaysideBlog from "@/assets/templates/quayside/page-blog-light.webp";
+import quaysideCaseStudies from "@/assets/templates/quayside/page-case-studies-light.webp";
+import quaysidePricing from "@/assets/templates/quayside/page-pricing-light.webp";
+import quaysideUpdates from "@/assets/templates/quayside/page-updates-light.webp";
 import quireCardDark from "@/assets/templates/quire/card-dark.webp";
 import quireCardLight from "@/assets/templates/quire/card-light.webp";
 import quireDesktopDark from "@/assets/templates/quire/desktop-dark.webp";
@@ -192,7 +224,7 @@ import tradingKitScreenerLight from "@/assets/templates/trading-dashboard-kit/pa
 import tradingKitTradeDark from "@/assets/templates/trading-dashboard-kit/page-trade-dark.webp";
 import tradingKitTradeLight from "@/assets/templates/trading-dashboard-kit/page-trade-light.webp";
 import { formatUsd } from "@/lib/service-pricing";
-import { kitCheckoutUrl } from "@/lib/site-config";
+import { kitCheckoutUrl, templateCheckoutUrl } from "@/lib/site-config";
 
 export interface ThemedImage {
   light: StaticImageData;
@@ -205,8 +237,9 @@ export interface ThemedImage {
  * the private cortexcn-templates repo next to it. Free templates are
  * zipped at build time by the download route next to their page. Paid ones
  * are packed into apps/web/private/templates and handed only to buyers, from
- * their purchases page: website templates come with Cortexcn Pro, and
- * dashboard kits are sold one by one or all together.
+ * their purchases page: website templates come with Cortexcn Pro, some are
+ * sold on their own as well, and dashboard kits are sold one by one or all
+ * together.
  */
 /** The filters on /templates. "free" is not listed: it follows the price. */
 export type TemplateCategory =
@@ -249,6 +282,14 @@ export interface SiteTemplate {
   /** In US dollars, paid once. 0 makes it a free MIT download. */
   price: number;
   /**
+   * True for a website template that can be bought on its own at `price`, as
+   * well as with Pro. It needs a Dodo product, `template-<slug>`, in
+   * lib/billing/dodo-products.ts.
+   */
+  soldAlone?: boolean;
+  /** How many pages a multi-page website has; its `sections` list them by kind. */
+  pages?: number;
+  /**
    * A tag beside the name. "unique" marks a template with a look of its
    * own, priced apart from the rest, and shows the purple Unique badge.
    */
@@ -290,7 +331,214 @@ export interface SiteTemplate {
   hidden?: boolean;
 }
 
+/** The same capture in light and dark, for a template with one fixed look. */
+function oneLook(image: StaticImageData): ThemedImage {
+  return { light: image, dark: image };
+}
+
 const ALL_TEMPLATES: SiteTemplate[] = [
+  {
+    slug: "plumbline",
+    name: "Plumbline",
+    summary:
+      "A dark, 20-page website for a product that tracks what AI agent runs cost and whether they finished the job, with its dashboard drawn in the hero",
+    price: 180,
+    soldAlone: true,
+    pages: 20,
+    categories: ["saas", "ai"],
+    released: "2026-12-22",
+    updated: "2026-12-22",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
+    sections: [
+      "Home",
+      "Product",
+      "Customers",
+      "Integrations",
+      "Pricing",
+      "Journal",
+      "Journal post",
+      "Changelog",
+      "About",
+      "Careers",
+      "Contact",
+      "Sign in",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "20 pages from one design: product, customers, integrations, pricing, a journal with seven posts, a changelog, careers, contact, sign-in, and legal pages.",
+      "Product screens built in HTML and CSS, not screenshots. The dashboard adds its totals up from the agent rows, so you change the rows and the rest follows.",
+      "Every word, plan, quote, and number comes from the files in config/ and content/, so you never open a component to change text.",
+      "Pricing with a billing switch and a full comparison table, and forms that check their fields, ready for your own endpoint.",
+      "Public domain artwork with every source and license listed, and open fonts, so there is nothing else to license.",
+      "One dark look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text in content/, the sample numbers in content/demo.ts, and the colors in app/globals.css.",
+    screenshots: {
+      card: oneLook(plumblineCard),
+      desktop: oneLook(plumblineDesktop),
+      mobile: oneLook(plumblineMobile),
+    },
+    pageShots: [
+      { name: "Product", image: oneLook(plumblineProduct) },
+      { name: "Customers", image: oneLook(plumblineCustomers) },
+      { name: "Pricing", image: oneLook(plumblinePricing) },
+      { name: "Integrations", image: oneLook(plumblineIntegrations) },
+      { name: "Journal", image: oneLook(plumblineJournal) },
+    ],
+    previewUrl: "https://plumbline.cortexcn.dev",
+  },
+  {
+    slug: "holdfast",
+    name: "Holdfast",
+    summary:
+      "A 23-page website for an AI security product, with a lamp board in the hero, seven case studies, eight articles, and a page that walks through the product's console",
+    price: 180,
+    soldAlone: true,
+    pages: 23,
+    categories: ["saas", "ai"],
+    released: "2026-12-22",
+    updated: "2026-12-22",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
+    sections: [
+      "Home",
+      "Product",
+      "Case studies",
+      "Case study",
+      "Articles",
+      "Article",
+      "About",
+      "Contact",
+      "Terms and privacy",
+      "404",
+    ],
+    features: [
+      "23 pages: a long home page, a product page, seven case studies, eight articles, about, contact, and legal pages, each generated from a content file.",
+      "A hero board of glowing lamps that shows requests being allowed, held, or blocked, drawn in WebGL from rows you edit in content/home.ts.",
+      "A product page that explains how a request is checked, step by step, and a sample console visitors can use: open the tabs, approve a held call, and search the ledger.",
+      "Line icons drawn from short lists of boxes, customer logo marks, and public domain pictures, each with its source and license listed.",
+      "Every word comes from the files in config/ and content/. A new case study or article is one more entry in its file.",
+      "One fixed look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text in content/, the pictures in public/images, and the eight colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(holdfastCard),
+      desktop: oneLook(holdfastDesktop),
+      mobile: oneLook(holdfastMobile),
+    },
+    pageShots: [
+      { name: "Product", image: oneLook(holdfastBastion) },
+      { name: "Case studies", image: oneLook(holdfastCases) },
+      { name: "Articles", image: oneLook(holdfastInsights) },
+      { name: "About", image: oneLook(holdfastAbout) },
+      { name: "Contact", image: oneLook(holdfastContact) },
+    ],
+    previewUrl: "https://holdfast.cortexcn.dev",
+  },
+  {
+    slug: "quayside",
+    name: "Quayside",
+    summary:
+      "A 29-page website for AI agents that run a freight back office, with brush artwork painted live in the browser, case studies, a blog, careers, and pricing",
+    price: 180,
+    soldAlone: true,
+    pages: 29,
+    categories: ["ai", "saas"],
+    released: "2026-12-22",
+    updated: "2026-12-22",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
+    sections: [
+      "Home",
+      "About",
+      "Case studies",
+      "Case study",
+      "Pricing",
+      "Blog",
+      "Blog post",
+      "Updates",
+      "Careers",
+      "Role",
+      "Contact",
+      "Legal",
+      "404",
+    ],
+    features: [
+      "29 pages: case studies, a blog, product updates, a careers page with a page and an application form for each role, pricing, contact, and legal pages.",
+      "Brush strokes drawn by one shader: the hero and the closing art are painted live, and a script saves new still images when you change the colors.",
+      "Agent screens built in HTML and CSS that show documents, bookings, and approvals, so there are no screenshots to replace.",
+      "Pricing with a billing switch and a comparison table, a role list, and an integrations section.",
+      "Every word comes from the files in config/ and content/. Add an entry to a list and its card and page appear.",
+      "One fixed look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and links in config/site.ts, the text in content/, the colors in app/globals.css, and the brush strokes in lib/brush-art.ts.",
+    screenshots: {
+      card: oneLook(quaysideCard),
+      desktop: oneLook(quaysideDesktop),
+      mobile: oneLook(quaysideMobile),
+    },
+    pageShots: [
+      { name: "Case studies", image: oneLook(quaysideCaseStudies) },
+      { name: "Pricing", image: oneLook(quaysidePricing) },
+      { name: "Blog", image: oneLook(quaysideBlog) },
+      { name: "About", image: oneLook(quaysideAbout) },
+      { name: "Updates", image: oneLook(quaysideUpdates) },
+    ],
+    previewUrl: "https://quayside.cortexcn.dev",
+  },
+  {
+    slug: "crumbtrail",
+    name: "Crumbtrail",
+    summary:
+      "An 18-page website for a company memory product, with the home page in three styles to pick from: warm, neubrutalist, and minimal",
+    price: 180,
+    soldAlone: true,
+    pages: 18,
+    categories: ["saas", "ai"],
+    released: "2026-12-22",
+    updated: "2026-12-22",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
+    sections: [
+      "Home, warm",
+      "Home, neubrutalist",
+      "Home, minimal",
+      "About",
+      "Pricing",
+      "Blog",
+      "Blog post",
+      "Contact",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "Three complete home pages in three styles, sharing the same sections and words. Pick one, and the inner pages can take its look as well.",
+      "A product window visitors can search: it answers from sample data you edit in config/demo.ts and shows where each answer came from.",
+      "18 pages in all: three homes, about, pricing, a blog with nine posts and a table of contents, contact, and legal pages.",
+      "Pricing with a billing switch and a comparison table, a wall of testimonials, and a contact form ready for your own endpoint.",
+      "Colors, fonts, corners, and shadows for each style sit in one block at the top of app/globals.css.",
+      "Laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Pick the home page style in config/site.ts, change the words in config/home.ts and content/, and edit that style's colors and fonts in app/globals.css.",
+    screenshots: {
+      card: oneLook(crumbtrailCard),
+      desktop: oneLook(crumbtrailDesktop),
+      mobile: oneLook(crumbtrailMobile),
+    },
+    pageShots: [
+      {
+        name: "Home, neubrutalist",
+        image: oneLook(crumbtrailHomeNeubrutalism),
+      },
+      { name: "Home, minimal", image: oneLook(crumbtrailHomeMinimal) },
+      { name: "Pricing", image: oneLook(crumbtrailPricing) },
+      { name: "About", image: oneLook(crumbtrailAbout) },
+      { name: "Blog", image: oneLook(crumbtrailBlog) },
+    ],
+    previewUrl: "https://crumbtrail.cortexcn.dev",
+  },
   {
     slug: "heardline",
     name: "Care Quality Dashboard Kit",
@@ -1219,10 +1467,15 @@ export function isDashboardKit(template: SiteTemplate) {
   return template.kind === "dashboard";
 }
 
+/** The pages of a kit or a multi-page website, or a landing page's sections. */
+export function templatePartCount(template: SiteTemplate) {
+  return template.pages ?? template.sections.length;
+}
+
 /** "8 pages" for a dashboard kit, "13 sections" for a landing page. */
 export function templatePartsLabel(template: SiteTemplate, count?: number) {
-  const total = count ?? template.sections.length;
-  const unit = isDashboardKit(template) ? "page" : "section";
+  const total = count ?? templatePartCount(template);
+  const unit = isDashboardKit(template) || template.pages ? "page" : "section";
   return `${total} ${unit}${total === 1 ? "" : "s"}`;
 }
 
@@ -1231,26 +1484,34 @@ export function isFreeTemplate(template: SiteTemplate) {
 }
 
 /**
- * A paid website template, which comes with every Cortexcn Pro license and is
- * not sold on its own. Dashboard kits are sold one by one, or all together.
+ * A paid website template, which comes with every Cortexcn Pro license. Some
+ * are sold on their own too (`isSoldAlone`). Dashboard kits are sold one by
+ * one, or all together.
  */
 export function isProTemplate(template: SiteTemplate) {
   return !(isFreeTemplate(template) || isDashboardKit(template));
 }
 
-/** "Free", "With Pro", or a kit's price such as "$129". */
+/** A website template with a checkout of its own, besides coming with Pro. */
+export function isSoldAlone(template: SiteTemplate) {
+  return isProTemplate(template) && template.soldAlone === true;
+}
+
+/** "Free", "With Pro", or the price of a kit or a single template, "$129". */
 export function templatePriceLabel(template: SiteTemplate) {
   if (isFreeTemplate(template)) {
     return "Free";
   }
-  return isProTemplate(template) ? "With Pro" : formatUsd(template.price);
+  return isProTemplate(template) && !isSoldAlone(template)
+    ? "With Pro"
+    : formatUsd(template.price);
 }
 
 export function templateLicenseLabel(template: SiteTemplate) {
   if (isFreeTemplate(template)) {
     return "MIT licensed";
   }
-  return isProTemplate(template)
+  return isProTemplate(template) && !isSoldAlone(template)
     ? "Cortexcn Pro license"
     : "Cortexcn template license";
 }
@@ -1264,8 +1525,11 @@ export function templateDownloadPath(template: SiteTemplate) {
   return `/templates/${template.slug}/download`;
 }
 
-/** Where Buy goes: a kit's own checkout, or the Pro licenses for a Pro template. */
+/** Where Buy goes: its own checkout, or the Pro licenses for a Pro template. */
 export function templateBuyHref(template: SiteTemplate) {
+  if (isSoldAlone(template)) {
+    return templateCheckoutUrl(template.slug);
+  }
   return isProTemplate(template)
     ? "/pro/pricing"
     : kitCheckoutUrl(template.slug);
@@ -1273,7 +1537,7 @@ export function templateBuyHref(template: SiteTemplate) {
 
 /** "Buy for $129", or "Get it with Pro" for a Pro template. */
 export function templateBuyLabel(template: SiteTemplate) {
-  return isProTemplate(template)
+  return isProTemplate(template) && !isSoldAlone(template)
     ? "Get it with Pro"
     : `Buy for ${templatePriceLabel(template)}`;
 }

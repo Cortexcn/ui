@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   type SiteTemplate,
   type ThemedImage,
+  templatePartCount,
   templatePartsLabel,
 } from "@/lib/site-templates";
 import { cn } from "@/lib/utils";
@@ -72,7 +73,11 @@ function Shot({ shot, sizes }: { shot: TemplateShot; sizes: string }) {
  */
 export function TemplateShotGrid({ template }: { template: SiteTemplate }) {
   const shots = templateShots(template);
-  const more = template.sections.length - shots.length;
+  const more = templatePartCount(template) - shots.length;
+  const moreLabel = (count: number) =>
+    count > 0
+      ? `${templatePartsLabel(template, count)} more`
+      : "See every section";
 
   return (
     <Link
@@ -96,9 +101,8 @@ export function TemplateShotGrid({ template }: { template: SiteTemplate }) {
         </span>
       ))}
       <span className="flex aspect-[4/3] items-center justify-center gap-2 rounded-lg border bg-muted/50 font-medium text-sm transition-colors hover:bg-muted">
-        {more > 0
-          ? `${templatePartsLabel(template, more)} more`
-          : "See every section"}
+        <span className="sm:hidden">{moreLabel(more + 1)}</span>
+        <span className="hidden sm:inline">{moreLabel(more)}</span>
         <Icon className="size-4" name="IconArrowRight" />
       </span>
     </Link>

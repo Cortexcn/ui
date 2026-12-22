@@ -15,6 +15,7 @@ import {
 import {
   isFreeTemplate,
   isProTemplate,
+  isSoldAlone,
   SITE_TEMPLATES,
 } from "@/lib/site-templates";
 
@@ -36,6 +37,9 @@ const BLOCK_SLUGS: string[] = BLOCK_CATEGORIES.flatMap(
  * kits are not among them: they sell on their own (`lib/kit-plans.ts`).
  */
 export const PRO_TEMPLATES = SITE_TEMPLATES.filter(isProTemplate);
+
+/** The ones also sold on their own, each through its own checkout. */
+export const SINGLE_TEMPLATES = PRO_TEMPLATES.filter(isSoldAlone);
 
 /** The four landing page templates the Pro page shows, in its order. */
 const FEATURED_TEMPLATE_SLUGS = [

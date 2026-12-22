@@ -44,6 +44,20 @@ const ASCII_REVEAL_URL = componentDocsUrl("ascii-reveal");
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-12-22",
+    kind: "site",
+    title: "Plumbline, Holdfast, Quayside, and Crumbtrail",
+    summary:
+      "Four multi-page websites for AI and SaaS products, each with a live preview: Plumbline for tracking what AI agent runs cost, Holdfast for AI security, Quayside for freight back-office agents, and Crumbtrail for company memory, with its home page in three styles. They are the first website templates you can buy on their own. Every Pro license includes them.",
+    items: [
+      { label: "Plumbline", href: "/templates/plumbline" },
+      { label: "Holdfast", href: "/templates/holdfast" },
+      { label: "Quayside", href: "/templates/quayside" },
+      { label: "Crumbtrail", href: "/templates/crumbtrail" },
+      { label: "All templates", href: "/templates" },
+    ],
+  },
+  {
     date: "2026-11-15",
     kind: "components",
     title:

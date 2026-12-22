@@ -20,8 +20,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import { PRO_PRICING_PATH } from "@/lib/pro";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { formatUsd, KIT_BUNDLE_PRICES } from "@/lib/service-pricing";
+import {
+  formatUsd,
+  KIT_BUNDLE_PRICES,
+  PRO_LICENSE_PRICES,
+} from "@/lib/service-pricing";
 import { KIT_PRICING_PATH } from "@/lib/site-config";
 import {
   formatTemplateDate,
@@ -29,6 +34,7 @@ import {
   isDashboardKit,
   isFreeTemplate,
   isProTemplate,
+  isSoldAlone,
   SITE_TEMPLATES,
   type SiteTemplate,
   templateArchiveName,
@@ -36,6 +42,7 @@ import {
   templateBuyLabel,
   templateDownloadPath,
   templateLicenseLabel,
+  templatePartCount,
   templatePriceLabel,
 } from "@/lib/site-templates";
 import { cn } from "@/lib/utils";
@@ -69,6 +76,9 @@ function howToGet(template: SiteTemplate) {
   if (isFreeTemplate(template)) {
     return "Free to download and use under the MIT license.";
   }
+  if (isSoldAlone(template)) {
+    return `${templatePriceLabel(template)} once, or included with every Cortexcn Pro license, for as many sites as you like.`;
+  }
   if (isProTemplate(template)) {
     return "Included with every Cortexcn Pro license, for as many sites as you like.";
   }
@@ -80,6 +90,14 @@ function templateTitle(template: SiteTemplate) {
   return isDashboardKit(template)
     ? `${template.name} for Next.js`
     : `${template.name} template for Next.js`;
+}
+
+/** What kind of site it is, for the Specs list. */
+function layoutLabel(template: SiteTemplate) {
+  if (isDashboardKit(template)) {
+    return "Dashboard app";
+  }
+  return template.pages ? "Multi-page site" : "One page";
 }
 
 /** Where a static export of any template can go, besides Vercel. */
@@ -179,6 +197,17 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           </span>
         </Link>
       ) : null}
+      {isSoldAlone(template) ? (
+        <Link
+          className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
+          href={PRO_PRICING_PATH}
+        >
+          Get every website template with Pro, from{" "}
+          <span className="font-medium underline underline-offset-4">
+            {formatUsd(PRO_LICENSE_PRICES.hobby)}
+          </span>
+        </Link>
+      ) : null}
     </div>
   );
 }
@@ -216,11 +245,12 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
     },
   ];
   const kit = isDashboardKit(template);
+  const paged = kit || template.pages !== undefined;
   const specs = [
     ["Released", formatTemplateDate(template.released)],
     ["Last updated", formatTemplateDate(template.updated)],
-    [kit ? "Pages" : "Sections", String(template.sections.length)],
-    ["Layout", kit ? "Dashboard app" : "One page"],
+    [paged ? "Pages" : "Sections", String(templatePartCount(template))],
+    ["Layout", layoutLabel(template)],
     ["License", templateLicenseLabel(template)],
   ];
 
@@ -326,7 +356,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
           <SideSection title="Features">
             <BulletList items={template.features} />
           </SideSection>
-          <SideSection title={kit ? "Pages" : "Sections"}>
+          <SideSection title={paged ? "Pages" : "Sections"}>
             <BulletList items={template.sections} />
           </SideSection>
           <SideSection title="Deployment">
@@ -344,7 +374,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
               alt={
                 kit
                   ? `The overview page of the ${template.name} on a desktop`
-                  : `The whole ${template.name} page on a desktop`
+                  : `The whole ${template.name} home page on a desktop`
               }
               image={template.screenshots.desktop}
               sizes="(min-width: 1280px) 760px, (min-width: 1024px) 65vw, 100vw"
@@ -375,7 +405,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
               </p>
             ) : (
               <p className="text-muted-foreground text-sm">
-                {isProTemplate(template)
+                {isProTemplate(template) && !isSoldAlone(template)
                   ? "Included with every Cortexcn Pro license, with updates."
                   : `${templatePriceLabel(template)} once, with updates.`}{" "}
                 Use it for as many sites as you like, for yourself or your

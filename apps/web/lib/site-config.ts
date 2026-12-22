@@ -60,6 +60,11 @@ export function kitCheckoutUrl(slug: string) {
   return `/checkout/kit-${slug}`;
 }
 
+/** The same, for one website template sold on its own. */
+export function templateCheckoutUrl(slug: string) {
+  return `/checkout/template-${slug}`;
+}
+
 /** The dashboard kit prices: each kit, and all of them together. */
 export const KIT_PRICING_PATH = "/dashboard-kits/pricing";
 

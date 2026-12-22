@@ -14,10 +14,10 @@ import {
 const KIT_COUNT = SITE_TEMPLATES.filter(isDashboardKit).length;
 const LANDING_COUNT = SITE_TEMPLATES.length - KIT_COUNT;
 
-const DESCRIPTION = `${LANDING_COUNT} one-page sites for SaaS products, AI apps, agencies, travel companies, and portfolios, and ${KIT_COUNT} dashboard kits, ready to ship. Each one adapts to every screen, switches between light and dark, and moves with care, built with Next.js, React, Tailwind CSS, and TypeScript.`;
+const DESCRIPTION = `${LANDING_COUNT} websites for SaaS products, AI apps, agencies, travel companies, and portfolios, and ${KIT_COUNT} dashboard kits, ready to ship. Each one adapts to every screen and moves with care, built with Next.js, React, Tailwind CSS, and TypeScript.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Landing page templates for Next.js",
+  title: "Website templates for Next.js",
   description: DESCRIPTION,
   path: "/templates",
 });
