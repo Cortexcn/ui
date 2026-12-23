@@ -10,7 +10,7 @@ import { ReactLenis } from "lenis/react";
  * body and cancels wheel events outside the dialog. Lenis leaves those alone,
  * so the page behind an open dialog stays put.
  */
-function isPageLocked(event: WheelEvent | TouchEvent) {
+function isPageLocked(event: Event) {
   return (
     event.defaultPrevented || document.body.hasAttribute("data-scroll-locked")
   );
