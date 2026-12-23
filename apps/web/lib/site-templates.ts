@@ -7,6 +7,14 @@ import infraMobileDark from "@/assets/templates/ai-infra/mobile-dark.webp";
 import infraMobileLight from "@/assets/templates/ai-infra/mobile-light.webp";
 import infraContactDark from "@/assets/templates/ai-infra/page-contact-dark.webp";
 import infraContactLight from "@/assets/templates/ai-infra/page-contact-light.webp";
+import counterfoilCard from "@/assets/templates/counterfoil/card-light.webp";
+import counterfoilDesktop from "@/assets/templates/counterfoil/desktop-light.webp";
+import counterfoilMobile from "@/assets/templates/counterfoil/mobile-light.webp";
+import counterfoilAbout from "@/assets/templates/counterfoil/page-about-light.webp";
+import counterfoilBlog from "@/assets/templates/counterfoil/page-blog-light.webp";
+import counterfoilCustomers from "@/assets/templates/counterfoil/page-customers-light.webp";
+import counterfoilFeatures from "@/assets/templates/counterfoil/page-features-light.webp";
+import counterfoilPricing from "@/assets/templates/counterfoil/page-pricing-light.webp";
 import crumbtrailCard from "@/assets/templates/crumbtrail/card-light.webp";
 import crumbtrailDesktop from "@/assets/templates/crumbtrail/desktop-light.webp";
 import crumbtrailMobile from "@/assets/templates/crumbtrail/mobile-light.webp";
@@ -227,12 +235,28 @@ import shipkinProjectsDark from "@/assets/templates/shipkin/page-projects-dark.w
 import shipkinProjectsLight from "@/assets/templates/shipkin/page-projects-light.webp";
 import shipkinServicesDark from "@/assets/templates/shipkin/page-services-dark.webp";
 import shipkinServicesLight from "@/assets/templates/shipkin/page-services-light.webp";
+import shiplapCard from "@/assets/templates/shiplap/card-light.webp";
+import shiplapDesktop from "@/assets/templates/shiplap/desktop-light.webp";
+import shiplapMobile from "@/assets/templates/shiplap/mobile-light.webp";
+import shiplapBlog from "@/assets/templates/shiplap/page-blog-light.webp";
+import shiplapContact from "@/assets/templates/shiplap/page-contact-light.webp";
+import shiplapPricing from "@/assets/templates/shiplap/page-pricing-light.webp";
+import shiplapWaitlist from "@/assets/templates/shiplap/page-waitlist-light.webp";
+import shiplapWorkflows from "@/assets/templates/shiplap/page-workflows-light.webp";
 import saasCardDark from "@/assets/templates/simplistic-saas/card-dark.webp";
 import saasCardLight from "@/assets/templates/simplistic-saas/card-light.webp";
 import saasDesktopDark from "@/assets/templates/simplistic-saas/desktop-dark.webp";
 import saasDesktopLight from "@/assets/templates/simplistic-saas/desktop-light.webp";
 import saasMobileDark from "@/assets/templates/simplistic-saas/mobile-dark.webp";
 import saasMobileLight from "@/assets/templates/simplistic-saas/mobile-light.webp";
+import switchgrassCard from "@/assets/templates/switchgrass/card-light.webp";
+import switchgrassDesktop from "@/assets/templates/switchgrass/desktop-light.webp";
+import switchgrassMobile from "@/assets/templates/switchgrass/mobile-light.webp";
+import switchgrassAbout from "@/assets/templates/switchgrass/page-about-light.webp";
+import switchgrassNotes from "@/assets/templates/switchgrass/page-notes-light.webp";
+import switchgrassPlatform from "@/assets/templates/switchgrass/page-platform-light.webp";
+import switchgrassPricing from "@/assets/templates/switchgrass/page-pricing-light.webp";
+import switchgrassSiteStudies from "@/assets/templates/switchgrass/page-site-studies-light.webp";
 import tansyCardDark from "@/assets/templates/tansy/card-dark.webp";
 import tansyCardLight from "@/assets/templates/tansy/card-light.webp";
 import tansyDesktopDark from "@/assets/templates/tansy/desktop-dark.webp";
@@ -399,6 +423,154 @@ function oneLook(image: StaticImageData): ThemedImage {
 }
 
 const ALL_TEMPLATES: SiteTemplate[] = [
+  {
+    slug: "switchgrass",
+    name: "Switchgrass",
+    summary:
+      "A 20-page website for software that finds land where the power grid has room, with an engraved landscape in the hero that lights up the parcels you could build on",
+    price: 259,
+    soloOnly: true,
+    pages: 20,
+    categories: ["saas", "ai"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
+    sections: [
+      "Home",
+      "Platform",
+      "Pricing",
+      "Site studies",
+      "Site study",
+      "Notes",
+      "Note",
+      "About",
+      "Contact",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "20 pages: a platform page, pricing, six site studies, five notes, about, contact, and legal pages.",
+      "A landscape in the hero drawn in short engraved lines, in code, with a power line crossing it. Parcels with room on the grid light up under the pointer, on a tap, or as you scroll.",
+      "A county map with layers you can switch, a project size to choose, and a ranked list of parcels, drawn from numbers you edit in one file.",
+      "Pricing with a monthly and yearly switch, a three-slider cost calculator, and a full comparison table.",
+      "Every word comes from the files in config/ and content/. The old maps and prints are public domain, with each source listed, and the fonts are open.",
+      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text and the example county in content/, the pictures in public/images, and the colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(switchgrassCard),
+      desktop: oneLook(switchgrassDesktop),
+      mobile: oneLook(switchgrassMobile),
+    },
+    pageShots: [
+      { name: "Platform", image: oneLook(switchgrassPlatform) },
+      { name: "Site studies", image: oneLook(switchgrassSiteStudies) },
+      { name: "Pricing", image: oneLook(switchgrassPricing) },
+      { name: "Notes", image: oneLook(switchgrassNotes) },
+      { name: "About", image: oneLook(switchgrassAbout) },
+    ],
+    previewUrl: "https://switchgrass.cortexcn.dev",
+  },
+  {
+    slug: "counterfoil",
+    name: "Counterfoil",
+    summary:
+      "A 23-page website for software that answers quote requests and follows them up, with a quote ticket in the hero whose stub tears off as it is sent",
+    price: 239,
+    soloOnly: true,
+    pages: 23,
+    categories: ["saas", "ai"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
+    sections: [
+      "Home",
+      "Features",
+      "Feature",
+      "Pricing",
+      "Customer stories",
+      "Customer story",
+      "Blog",
+      "Blog post",
+      "About",
+      "Contact",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "23 pages: features with a page for each of three, pricing, four customer stories, a blog with seven posts, about, contact, and legal pages.",
+      "A quote ticket in the hero that tears along its perforation when it is sent. The stub stays on a rail and turns to won or lost.",
+      "Product screens built in HTML and CSS for reading a request, pricing a line, and following up, so there are no screenshots to replace. Totals add up from the lines you edit.",
+      "Pricing with a slider that sizes the plan, and a full comparison table.",
+      "Every word comes from the files in config/ and content/. The pictures are public domain or CC0, with each source listed, and the fonts are open.",
+      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text and the quotes on the tickets in content/, the pictures in public/images, and the colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(counterfoilCard),
+      desktop: oneLook(counterfoilDesktop),
+      mobile: oneLook(counterfoilMobile),
+    },
+    pageShots: [
+      { name: "Features", image: oneLook(counterfoilFeatures) },
+      { name: "Customers", image: oneLook(counterfoilCustomers) },
+      { name: "Pricing", image: oneLook(counterfoilPricing) },
+      { name: "Blog", image: oneLook(counterfoilBlog) },
+      { name: "About", image: oneLook(counterfoilAbout) },
+    ],
+    previewUrl: "https://counterfoil.cortexcn.dev",
+  },
+  {
+    slug: "shiplap",
+    name: "Shiplap",
+    summary:
+      "A 19-page website for software that checks building plans before they go to the city, with a floor plan in the hero whose review comments get answered until it is stamped",
+    price: 219,
+    soloOnly: true,
+    pages: 19,
+    categories: ["saas", "ai"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
+    sections: [
+      "Home",
+      "Workflows",
+      "Workflow",
+      "Pricing",
+      "Blog",
+      "Blog post",
+      "Contact",
+      "Waitlist",
+      "Thank you",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "19 pages: workflows with a page for each of three, pricing, a blog with seven posts, contact, a waitlist with a thank-you page, and legal pages.",
+      "A drawn floor plan where the reviewer's comments appear, get answered one by one, and the approval stamp lands. It plays by itself or by button.",
+      "Working drawings on the inner pages: findings on three plan sheets, a comment letter to sign off, and a slider that moves the inspection dates.",
+      "Pricing with a slider for the monthly cost, topic tabs on the blog, and forms that check their fields, ready for your own endpoint.",
+      "Every word comes from the files in config/ and content/. The measured drawings and photographs are public domain, with each source listed, and the fonts are open.",
+      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text and the plan's comments in content/, the pictures in public/images, and the colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(shiplapCard),
+      desktop: oneLook(shiplapDesktop),
+      mobile: oneLook(shiplapMobile),
+    },
+    pageShots: [
+      { name: "Workflows", image: oneLook(shiplapWorkflows) },
+      { name: "Pricing", image: oneLook(shiplapPricing) },
+      { name: "Blog", image: oneLook(shiplapBlog) },
+      { name: "Contact", image: oneLook(shiplapContact) },
+      { name: "Waitlist", image: oneLook(shiplapWaitlist) },
+    ],
+    previewUrl: "https://shiplap.cortexcn.dev",
+  },
   {
     slug: "pennyweight-dashboard",
     name: "Pennyweight Dashboard",

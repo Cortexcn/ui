@@ -46,6 +46,19 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2026-12-23",
     kind: "site",
+    title: "Switchgrass, Counterfoil, and Shiplap",
+    summary:
+      "Three more multi-page websites, each with a live preview: Switchgrass for finding land where the power grid has room, Counterfoil for quotes that get followed up, and Shiplap for building permits. Each is sold only on its own, with 2 months of free maintenance and help migrating your data, so no Pro license includes them.",
+    items: [
+      { label: "Switchgrass", href: "/templates/switchgrass" },
+      { label: "Counterfoil", href: "/templates/counterfoil" },
+      { label: "Shiplap", href: "/templates/shiplap" },
+      { label: "All templates", href: "/templates" },
+    ],
+  },
+  {
+    date: "2026-12-23",
+    kind: "site",
     title: "Pennyweight Dashboard",
     summary:
       "An 11-page company spending dashboard where every AI agent has its own card, with an owner, a budget, and a freeze switch, plus approvals, bills, budgets, vendors, and month close. It is sold only on its own at $299, with 2 months of free maintenance and help migrating your data. No kit bundle or Pro license includes it, so the bundle now covers the other kits and the ones added to it later.",
