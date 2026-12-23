@@ -1,15 +1,42 @@
 import Link from "next/link";
+import { CHANGELOG } from "@/lib/changelog";
+import { getSiteTemplate, isDashboardKit } from "@/lib/site-templates";
 import { cn } from "@/lib/utils";
 
 import { ChevronRightIcon, PrimaryLink, SecondaryLink } from "./primitives";
 import { HeadingWords } from "./reveal";
 import { StackTicker } from "./stack-ticker";
 
-const ANNOUNCEMENT = {
-  tag: "New",
-  text: "The Care Quality Dashboard Kit, with check-ins, follow-ups, and trends",
-  href: "/templates/heardline",
-};
+const TEMPLATE_HREF_RE = /^\/templates\/([\w-]+)$/;
+
+/**
+ * The newest templates, from the latest changelog entry that ships any, so
+ * this line keeps up on its own.
+ */
+function newestTemplates() {
+  for (const release of CHANGELOG) {
+    const templates = release.items.flatMap(({ href }) => {
+      const slug = TEMPLATE_HREF_RE.exec(href)?.[1];
+      return (slug && getSiteTemplate(slug)) || [];
+    });
+    const [first] = templates;
+    if (first) {
+      const noun = templates.every(isDashboardKit) ? "dashboard" : "website";
+      return templates.length === 1
+        ? {
+            text: `${first.name}, a new ${noun}`,
+            href: `/templates/${first.slug}`,
+          }
+        : {
+            text: `${templates.length} new ${noun}s: ${new Intl.ListFormat("en-US").format(templates.map((template) => template.name))}`,
+            href: "/templates",
+          };
+    }
+  }
+  return { text: "See the website templates", href: "/templates" };
+}
+
+const ANNOUNCEMENT = { tag: "New", ...newestTemplates() };
 
 const HEADLINE = [
   { text: "Landing pages and dashboards," },

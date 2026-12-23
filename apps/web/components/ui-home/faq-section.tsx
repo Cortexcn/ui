@@ -8,9 +8,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { CONTACT_EMAIL } from "@/lib/contact-details";
-import { PRO_PRICING_PATH } from "@/lib/pro";
 import { PRO_COUNTS } from "@/lib/pro-licenses";
 import { PLAN_REFUND_DAYS } from "@/lib/service-pricing";
+import { PRICING_PATH } from "@/lib/site-config";
 
 import { Container } from "./primitives";
 import { SectionHeader } from "./section-header";
@@ -65,10 +65,10 @@ const QUESTIONS: Question[] = [
     answer: (
       <>
         Cortexcn Pro adds {PRO_COUNTS.charts} charts, the blocks built on them,
-        and {PRO_COUNTS.templates} full website templates. Pick Hobby for one
-        developer or Business for a team on the{" "}
-        <Link href={PRO_PRICING_PATH}>pricing page</Link>. Each one is a
-        one-time payment.
+        and {PRO_COUNTS.templates} full website templates. The other websites
+        and the dashboards are sold one by one, or any three together. The{" "}
+        <Link href={PRICING_PATH}>pricing page</Link> has every price, and each
+        one is a one-time payment.
       </>
     ),
   },
@@ -76,9 +76,9 @@ const QUESTIONS: Question[] = [
     question: "Can I get a refund?",
     answer: (
       <>
-        Yes. Paid plans can be refunded in full within {PLAN_REFUND_DAYS} days
-        of purchase. The <Link href="/refunds">refund policy</Link> has the
-        details.
+        Yes. Pro, templates, dashboards, and the 3-pack can be refunded in full
+        within {PLAN_REFUND_DAYS} days of purchase. The{" "}
+        <Link href="/refunds">refund policy</Link> has the details.
       </>
     ),
   },

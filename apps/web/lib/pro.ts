@@ -11,15 +11,15 @@ const PRO_ITEMS = new Set<string>(proItems);
 /** The Pro page, on the product site. */
 export const PRO_PATH = "/pro";
 
-/** The Pro licenses and their prices, also on the product site. */
-export const PRO_PRICING_PATH = "/pro/pricing";
+/** What Pro costs and includes, on the pricing page. */
+export const PRO_PRICING_PATH = "/pricing#pro";
 
 /** Whether a registry item is part of Pro, so its code is not public. */
 export function isProItem(name: string | undefined) {
   return name !== undefined && PRO_ITEMS.has(name);
 }
 
-/** Where every Buy Pro button goes: the pricing page, to pick a license. */
+/** Where every Buy Pro button goes. */
 export const PRO_BUY_HREF = PRO_PRICING_PATH;
 
 /**

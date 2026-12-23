@@ -26,7 +26,7 @@ export function HomeKitsSection() {
       secondary={
         KIT?.previewUrl
           ? { label: "Live preview", href: KIT.previewUrl, newTab: true }
-          : { label: "See kit pricing", href: "/dashboard-kits/pricing" }
+          : { label: "See the prices", href: "/pricing" }
       }
       stage={
         KIT ? (

@@ -8,7 +8,8 @@ import {
 } from "@/lib/catalog-counts";
 import { CHANGELOG } from "@/lib/changelog";
 import { COMPONENT_GROUPS } from "@/lib/component-families";
-import { PRO_PATH, PRO_PRICING_PATH } from "@/lib/pro";
+import { PRO_PATH } from "@/lib/pro";
+import { PRICING_PATH } from "@/lib/site-config";
 import { isDashboardKit, SITE_TEMPLATES } from "@/lib/site-templates";
 import { SITE_URL, STUDIO_URL } from "@/lib/site-url";
 import { source } from "@/lib/source";
@@ -171,8 +172,7 @@ export const FOOTER_CATALOG: CatalogColumn[] = [
       title: "Pricing",
       links: [
         { label: "Cortexcn Pro", href: PRO_PATH },
-        { label: "Pro pricing", href: PRO_PRICING_PATH },
-        { label: "Kit pricing", href: "/dashboard-kits/pricing" },
+        { label: "Every price", href: PRICING_PATH },
         { label: "Custom work", href: `${STUDIO_URL}/custom` },
       ],
     },

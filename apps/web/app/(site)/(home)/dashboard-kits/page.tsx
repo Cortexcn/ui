@@ -13,9 +13,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { formatUsd, KIT_BUNDLE_PRICES } from "@/lib/service-pricing";
-import { KIT_PRICING_PATH } from "@/lib/site-config";
+import { formatUsd } from "@/lib/service-pricing";
+import { PRICING_PATH } from "@/lib/site-config";
 import { isDashboardKit, SITE_TEMPLATES } from "@/lib/site-templates";
+import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
 
 const KITS = SITE_TEMPLATES.filter(isDashboardKit);
 
@@ -66,12 +67,12 @@ export default function DashboardKitsPage() {
           <BlocksPageHeader
             action={
               <p className="max-w-3xl text-foreground/85 text-sm">
-                Pay once per kit, or{" "}
+                Pay once per kit, or get{" "}
                 <Link
                   className="text-foreground underline underline-offset-4 hover:no-underline"
-                  href={KIT_PRICING_PATH}
+                  href={PRICING_PATH}
                 >
-                  get the bundle, from {formatUsd(KIT_BUNDLE_PRICES.hobby)}
+                  any three for {formatUsd(TEMPLATE_PACK_PRICE)}
                 </Link>
                 . Looking for a landing page instead? See the{" "}
                 <Link

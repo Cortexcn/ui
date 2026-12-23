@@ -46,6 +46,17 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2026-12-23",
     kind: "site",
+    title: "One pricing page, and any three for $499",
+    summary:
+      "Every price is on one page now: buy one website or dashboard at its own price, or any three for $499 with every new one we release free for a year. There is no team plan any more, because one purchase covers you and the people you work with. The dashboard kit bundle and the Business license are no longer sold, and everyone who has one keeps it.",
+    items: [
+      { label: "Pricing", href: "/pricing" },
+      { label: "Pick your templates", href: "/pricing#pick" },
+    ],
+  },
+  {
+    date: "2026-12-23",
+    kind: "site",
     title: "Switchgrass, Counterfoil, and Shiplap",
     summary:
       "Three more multi-page websites, each with a live preview: Switchgrass for finding land where the power grid has room, Counterfoil for quotes that get followed up, and Shiplap for building permits. Each is sold only on its own, with 2 months of free maintenance and help migrating your data, so no Pro license includes them.",

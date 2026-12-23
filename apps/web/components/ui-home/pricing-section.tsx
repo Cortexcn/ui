@@ -6,6 +6,7 @@ import {
   PLAN_REFUND_DAYS,
   type PricedPackage,
 } from "@/lib/service-pricing";
+import { PRICING_PATH } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 import { Painting } from "./painting";
@@ -67,6 +68,9 @@ function PlanCard({ plan }: { plan: PricedPackage }) {
         </div>
 
         <p className="mt-6 flex items-baseline gap-2">
+          {plan.isFrom ? (
+            <span className="text-muted-foreground text-sm">from</span>
+          ) : null}
           <span className="font-light font-sentient text-[52px] leading-none tracking-[-0.05em]">
             {formatUsd(plan.price)}
           </span>
@@ -98,7 +102,7 @@ function PlanCard({ plan }: { plan: PricedPackage }) {
   );
 }
 
-/** Component plans only; client work lives on the services site. */
+/** The three ways to buy, with /pricing for the rest; client work lives on the services site. */
 export function PricingSection() {
   return (
     <section className="py-20 md:py-28" id="pricing">
@@ -131,7 +135,15 @@ export function PricingSection() {
         </ul>
 
         <p className="mt-8 text-center text-muted-foreground text-sm">
-          Paid plans can be refunded in full within {PLAN_REFUND_DAYS} days.{" "}
+          Most of the component library is free. Everything here can be refunded
+          in full within {PLAN_REFUND_DAYS} days.{" "}
+          <Link
+            className="text-foreground underline underline-offset-4 hover:no-underline"
+            href={PRICING_PATH}
+          >
+            See every price
+          </Link>
+          <span aria-hidden="true"> / </span>
           <Link
             className="text-foreground underline underline-offset-4 hover:no-underline"
             href="/refunds"

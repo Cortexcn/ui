@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site-url";
+
 /*
  * Numbers and links the owner updates by hand. Every value here shows on the
  * live site, so keep each one true. Set a number to null to hide it.
@@ -44,16 +46,7 @@ export const PROOF_STATS = {
  * hands them to Dodo Payments. Until payments are set up on the server, that
  * page sends them on to the contact form with the order written out.
  */
-export const PRO_LICENSE_CHECKOUT_URLS = {
-  hobby: "/checkout/hobby",
-  business: "/checkout/business",
-};
-
-/** The same, for every dashboard kit in one purchase. */
-export const KIT_BUNDLE_CHECKOUT_URLS = {
-  hobby: "/checkout/kits-hobby",
-  business: "/checkout/kits-business",
-};
+export const PRO_CHECKOUT_URL = "/checkout/hobby";
 
 /** The same, for one dashboard kit. */
 export function kitCheckoutUrl(slug: string) {
@@ -65,8 +58,14 @@ export function templateCheckoutUrl(slug: string) {
   return `/checkout/template-${slug}`;
 }
 
-/** The dashboard kit prices: each kit, and all of them together. */
-export const KIT_PRICING_PATH = "/dashboard-kits/pricing";
+/**
+ * Every price for the websites, the dashboards, and Pro, on one page. It
+ * shows at this address on both www and ui (see `PRICING_ROUTE` in
+ * lib/site-url.ts); on the Studio site the same address is the client work
+ * pricing, so link to `PRICING_URL` from there.
+ */
+export const PRICING_PATH = "/pricing";
+export const PRICING_URL = `${SITE_URL}${PRICING_PATH}`;
 
 /** Custom work: the request forms with a price estimate, on the Studio site. */
 export const CUSTOM_QUOTE_PATH = "/custom";

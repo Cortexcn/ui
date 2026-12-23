@@ -31,6 +31,13 @@ export const DEV_STUDIO_HOSTNAME = "studio.localhost";
  */
 export const LIBRARY_HOME_ROUTE = "/ui-home";
 
+/**
+ * Internal route of the pricing page for the websites, the dashboards, and
+ * Pro. The proxy shows it as `/pricing` on the product and library hosts; on
+ * the Studio host, `/pricing` is the client work pricing.
+ */
+export const PRICING_ROUTE = "/plans";
+
 const LIBRARY_PATH_RE =
   /^\/(?:docs|blocks|charts|changelog|new|templates|dashboard-kits|previews|mcp|mcp-server|sign-in|sign-up|account|checkout|admin|design-systems|embed)(?:\/|$)/;
 
@@ -81,6 +88,9 @@ function originFor(pathname: string) {
 export function canonicalUrlFor(pathname: string) {
   if (pathname === LIBRARY_HOME_ROUTE) {
     return `${SITE_URL}/`;
+  }
+  if (pathname === PRICING_ROUTE) {
+    return `${SITE_URL}/pricing`;
   }
   return new URL(pathname, originFor(pathname)).href;
 }

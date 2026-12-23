@@ -5,6 +5,7 @@ import { CHANGELOG } from "@/lib/changelog";
 import { COMPONENT_GROUPS } from "@/lib/component-families";
 import { contactHref } from "@/lib/contact/prefill";
 import { SERVICES } from "@/lib/services";
+import { PRICING_URL } from "@/lib/site-config";
 import {
   isDashboardKit,
   SITE_TEMPLATES,
@@ -340,8 +341,8 @@ function resourcesMenu(): NavMenu {
         links: [
           { label: "Introduction", href: "/docs", icon: "IconBook" },
           {
-            label: "Kit Pricing",
-            href: "/dashboard-kits/pricing",
+            label: "Pricing",
+            href: PRICING_URL,
             icon: "IconReceiptBill",
           },
           {

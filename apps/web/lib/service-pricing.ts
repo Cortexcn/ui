@@ -1,5 +1,6 @@
 import { contactHref } from "@/lib/contact/prefill";
-import { PRO_LICENSE_CHECKOUT_URLS } from "@/lib/site-config";
+import { PRICING_URL, PRO_CHECKOUT_URL } from "@/lib/site-config";
+import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
 
 /**
  * Prices in US dollars for the component plans and for client work. The
@@ -38,6 +39,8 @@ export interface PricedPackage {
   summary: string;
   /** In USD: the exact price of a component plan, or where a quote starts. */
   price: number;
+  /** True when `price` is the lowest of several, such as "from $129". */
+  isFrom?: boolean;
   cadence: Cadence;
   /** The tag at the top of the card: how long it takes, or what it covers. */
   tag: string;
@@ -64,97 +67,85 @@ function quoteAction(subject: string): PlanAction {
 /* ------------------------------------------------------------------------ */
 
 /**
- * Cortexcn Pro (`lib/pro-licenses.ts` and /pro/pricing), paid once: Hobby for
- * one developer, Business for a team. Both open every Pro chart, component,
- * and block, and every website template that is not sold only on its own.
+ * Cortexcn Pro (`lib/pro-licenses.ts`), paid once: every Pro chart,
+ * component, and block, and every website template that is not sold only on
+ * its own.
  */
-export const PRO_LICENSE_PRICES = {
-  hobby: 199,
-  business: 599,
-} as const;
+export const PRO_LICENSE_PRICE = 199;
 
 /**
- * A struck-through price beside a license's price. Only for a price that was
- * really charged before; leave it empty otherwise.
+ * A struck-through price beside Pro's price. Only for a price that was really
+ * charged before; leave it undefined otherwise.
  */
-export const PRO_LICENSE_REGULAR_PRICES: Partial<
-  Record<keyof typeof PRO_LICENSE_PRICES, number>
-> = {};
+export const PRO_LICENSE_REGULAR_PRICE: number | undefined = undefined;
 
 /**
- * Developers one Business license covers, the buyer included. The Business
- * dashboard kit bundle covers the same number.
+ * The cheapest and the dearest website or dashboard bought on its own. Each
+ * one's price is in `lib/site-templates.ts`; `lib/template-plans.ts` stops
+ * the build when this range no longer matches them.
+ */
+export const SINGLE_TEMPLATE_PRICES = { from: 129, to: 299 } as const;
+
+/**
+ * Developers the team licenses covered, the buyer included. They are no
+ * longer sold, but the ones that were keep their seats.
  */
 export const PRO_TEAM_SEATS = 10;
-
-/**
- * Every dashboard kit in one purchase, now and future (`lib/kit-plans.ts`
- * and /dashboard-kits/pricing), paid once. Each kit also sells on its own,
- * at the price in `lib/site-templates.ts`.
- */
-export const KIT_BUNDLE_PRICES = {
-  hobby: 349,
-  business: 799,
-} as const;
 
 /** Days after purchase that a license or a kit can be refunded in full. */
 export const PLAN_REFUND_DAYS = 14;
 
-/** "Buy Hobby: $199", to the license's checkout page. */
-function buyAction(id: keyof typeof PRO_LICENSE_PRICES, name: string) {
-  return {
-    label: `Buy ${name}: ${formatUsd(PRO_LICENSE_PRICES[id])}`,
-    href: PRO_LICENSE_CHECKOUT_URLS[id],
-  };
-}
-
 /**
- * Cortexcn Pro as the Studio pricing page shows it, beside the client work.
- * /pro/pricing has the full comparison. Every paid plan is a single payment.
+ * What the www home and the Studio pricing page show of /pricing, which has
+ * every price. Each one is a single payment.
  */
 export const COMPONENT_PLANS: PricedPackage[] = [
   {
-    name: "Free",
-    summary: "Free components and blocks, to try Cortexcn in a real project.",
-    price: 0,
+    name: "One template",
+    summary: "Pick one website or dashboard and pay its own price.",
+    price: SINGLE_TEMPLATE_PRICES.from,
+    isFrom: true,
     cadence: "once",
-    tag: "Free for good",
+    tag: "Paid once",
     features: [
-      "Free components and blocks, with full source",
-      "The Portfolio template",
-      "Install with the shadcn CLI or your agent",
-      "Use in personal and client projects",
+      "The full source, as a Next.js project",
+      "1 year of updates to that template",
+      "As many projects as you like, client work included",
+      "Covers you and the people you work with",
     ],
-    action: { label: "Get started", href: "/docs/installation" },
+    action: { label: "Choose a template", href: `${PRICING_URL}#pick` },
   },
   {
-    name: "Hobby",
-    summary: "Cortexcn Pro for one developer, paid once.",
-    price: PRO_LICENSE_PRICES.hobby,
+    name: "Any three",
+    summary: "Three websites or dashboards, and every new one for a year.",
+    price: TEMPLATE_PACK_PRICE,
     cadence: "once",
-    tag: "One developer",
+    tag: "Paid once",
+    features: [
+      "Every new template we release for 1 year, free",
+      "Any three, websites and dashboards",
+      "1 year of updates to all of them",
+      "Everything that comes with one template",
+    ],
+    action: { label: "Pick your three", href: `${PRICING_URL}#pick` },
+    badge: "Best value",
+  },
+  {
+    name: "Cortexcn Pro",
+    summary: "For components, more than a whole website.",
+    price: PRO_LICENSE_PRICE,
+    cadence: "once",
+    tag: "Paid once",
     features: [
       "Every Pro chart, component, and block",
-      "Every Pro website template",
+      "Every website template in Pro",
       "Updates for life",
-      "Personal, commercial, and client projects",
+      "Covers you and the people you work with",
     ],
-    action: buyAction("hobby", "Hobby"),
-    badge: "Recommended",
-  },
-  {
-    name: "Business",
-    summary: `Cortexcn Pro for a team of up to ${PRO_TEAM_SEATS} developers.`,
-    price: PRO_LICENSE_PRICES.business,
-    cadence: "once",
-    tag: `Up to ${PRO_TEAM_SEATS} developers`,
-    features: [
-      "Everything in Hobby",
-      `Seats for ${PRO_TEAM_SEATS} developers`,
-      "Add and remove teammates by email",
-      "Updates for life",
-    ],
-    action: buyAction("business", "Business"),
+    action: {
+      label: `Buy Pro: ${formatUsd(PRO_LICENSE_PRICE)}`,
+      href: PRO_CHECKOUT_URL,
+    },
   },
 ];
 

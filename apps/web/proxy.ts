@@ -10,6 +10,7 @@ import {
   DOCS_URL,
   isProductPath,
   LIBRARY_HOME_ROUTE,
+  PRICING_ROUTE,
   SITE_URL,
   STUDIO_URL,
 } from "@/lib/site-url";
@@ -37,6 +38,16 @@ const HOST_AGNOSTIC_PATH_RE = /^\/(?:robots\.txt|sitemap\.xml|og)$/;
 
 /** Paths that mean the components home, which only ever shows as `/` on its host. */
 const LIBRARY_HOME_ALIASES = new Set([LIBRARY_HOME_ROUTE, "/components"]);
+
+/** The pricing page's address, on the product and library hosts alike. */
+const PRICING_PATH = "/pricing";
+
+/** The pricing pages it replaced, and its internal route. */
+const PRICING_ALIASES = new Set([
+  PRICING_ROUTE,
+  "/pro/pricing",
+  "/dashboard-kits/pricing",
+]);
 
 /** The components home: www.cortexcn.dev, or the site port in dev. */
 function libraryHomeUrl() {
@@ -71,6 +82,14 @@ function productionRedirectFor(host: string, pathname: string): URL | null {
       return null;
     }
     return new URL("/", SITE_URL);
+  }
+
+  // Studio has a pricing page of its own at this address; every other host
+  // shows the one for the templates and Pro.
+  if (pathname === PRICING_PATH && host !== STUDIO_HOST) {
+    return host === SITE_HOST || host === DOCS_HOST
+      ? null
+      : new URL(PRICING_PATH, SITE_URL);
   }
 
   const target = new URL(canonicalUrlFor(pathname));
@@ -128,6 +147,50 @@ function otherSiteResponse(
   return NextResponse.redirect(target, 308);
 }
 
+/** The route behind an address that shows another page on this site. */
+function internalRouteFor(
+  site: ReturnType<typeof siteForHost>,
+  pathname: string,
+) {
+  if (pathname === "/" && site === "product") {
+    return LIBRARY_HOME_ROUTE;
+  }
+  // Studio's own /pricing is its client work, so it is served as is.
+  if (pathname === PRICING_PATH && site !== "studio") {
+    return PRICING_ROUTE;
+  }
+  return null;
+}
+
+/** Shows an internal route at the address asked for, with its canonical URL. */
+function rewriteTo(request: NextRequest, internalRoute: string) {
+  const target = request.nextUrl.clone();
+  target.pathname = internalRoute;
+  const response = NextResponse.rewrite(target);
+  response.headers.set(
+    "Link",
+    `<${canonicalUrlFor(internalRoute)}>; rel="canonical"`,
+  );
+  return response;
+}
+
+/** Sends an old pricing address to /pricing, on the site it was asked on. */
+function pricingRedirect(
+  request: NextRequest,
+  host: string,
+  isProduction: boolean,
+) {
+  const isShownHere = isProduction
+    ? host === SITE_HOST || host === DOCS_HOST
+    : siteForHost(host) !== "studio";
+  const target = isShownHere
+    ? request.nextUrl.clone()
+    : new URL(PRICING_PATH, libraryHomeUrl());
+  target.pathname = PRICING_PATH;
+  target.search = request.nextUrl.search;
+  return NextResponse.redirect(target, IS_DEV ? 307 : 308);
+}
+
 function route(request: NextRequest, event: NextFetchEvent) {
   const host = (
     request.headers.get("host") ?? request.nextUrl.host
@@ -163,6 +226,10 @@ function route(request: NextRequest, event: NextFetchEvent) {
     return NextResponse.redirect(target, IS_DEV ? 307 : 308);
   }
 
+  if (PRICING_ALIASES.has(pathname)) {
+    return pricingRedirect(request, host, isProduction);
+  }
+
   if (isProduction) {
     const moved = otherSiteResponse(request, host, pathname, search);
     if (moved) {
@@ -182,15 +249,9 @@ function route(request: NextRequest, event: NextFetchEvent) {
 
   // The product host opens on the components home. Studio's home is the `/`
   // route itself, so it is served as is below.
-  if (pathname === "/" && site === "product") {
-    const libraryHome = request.nextUrl.clone();
-    libraryHome.pathname = LIBRARY_HOME_ROUTE;
-    const response = NextResponse.rewrite(libraryHome);
-    response.headers.set(
-      "Link",
-      `<${canonicalUrlFor(LIBRARY_HOME_ROUTE)}>; rel="canonical"`,
-    );
-    return response;
+  const internalRoute = internalRouteFor(site, pathname);
+  if (internalRoute) {
+    return rewriteTo(request, internalRoute);
   }
 
   const response = NextResponse.next();

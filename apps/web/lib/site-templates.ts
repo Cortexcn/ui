@@ -303,6 +303,7 @@ import windowseatCareers from "@/assets/templates/windowseat/page-careers-light.
 import windowseatJournal from "@/assets/templates/windowseat/page-journal-light.webp";
 import windowseatPricing from "@/assets/templates/windowseat/page-pricing-light.webp";
 import windowseatProduct from "@/assets/templates/windowseat/page-product-light.webp";
+import { PRO_PRICING_PATH } from "@/lib/pro";
 import { formatUsd } from "@/lib/service-pricing";
 import { kitCheckoutUrl, templateCheckoutUrl } from "@/lib/site-config";
 
@@ -369,7 +370,8 @@ export interface SiteTemplate {
   soldAlone?: boolean;
   /**
    * True for a website template or a dashboard kit sold only on its own: no
-   * Pro license or kit bundle includes it, and it comes with `SOLO_PERKS`. It
+   * Pro license or earlier kit bundle includes it, and it comes with
+   * `SOLO_PERKS`. A 3-pack can include it. It
    * needs a Dodo product too.
    */
   soloOnly?: boolean;
@@ -384,6 +386,12 @@ export interface SiteTemplate {
   /** ISO dates, YYYY-MM-DD: the first release and the latest change. */
   released: string;
   updated: string;
+  /**
+   * When it went on sale, to the minute, such as "2027-01-15T14:30:00Z". Set
+   * it on every new one: a 3-pack bought earlier that same day includes it
+   * for free, and one bought later does not (`lib/billing/purchase.ts`).
+   */
+  releasedAt?: string;
   stack: string[];
   sections: string[];
   features: string[];
@@ -2073,7 +2081,7 @@ export function templateBuyHref(template: SiteTemplate) {
     return templateCheckoutUrl(template.slug);
   }
   return isProTemplate(template)
-    ? "/pro/pricing"
+    ? PRO_PRICING_PATH
     : kitCheckoutUrl(template.slug);
 }
 

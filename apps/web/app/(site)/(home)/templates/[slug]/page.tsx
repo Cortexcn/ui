@@ -22,12 +22,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { PRO_PRICING_PATH } from "@/lib/pro";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import {
-  formatUsd,
-  KIT_BUNDLE_PRICES,
-  PRO_LICENSE_PRICES,
-} from "@/lib/service-pricing";
-import { KIT_PRICING_PATH } from "@/lib/site-config";
+import { formatUsd, PRO_LICENSE_PRICE } from "@/lib/service-pricing";
+import { PRICING_PATH } from "@/lib/site-config";
 import {
   formatTemplateDate,
   getSiteTemplate,
@@ -46,6 +42,7 @@ import {
   templatePartCount,
   templatePriceLabel,
 } from "@/lib/site-templates";
+import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
 import { cn } from "@/lib/utils";
 
 interface TemplatePageProps {
@@ -86,10 +83,10 @@ function howToGet(template: SiteTemplate) {
     return `${templatePriceLabel(template)} once, with ${SOLO_PERKS_LINE}, for as many sites as you like.`;
   }
   if (isSoldAlone(template)) {
-    return `${templatePriceLabel(template)} once, or included with every Cortexcn Pro license, for as many sites as you like.`;
+    return `${templatePriceLabel(template)} once, or included with Cortexcn Pro, for as many sites as you like.`;
   }
   if (isProTemplate(template)) {
-    return "Included with every Cortexcn Pro license, for as many sites as you like.";
+    return "Included with Cortexcn Pro, for as many sites as you like.";
   }
   return `${templatePriceLabel(template)} once, for as many sites as you like.`;
 }
@@ -195,14 +192,14 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           Preview demo
         </Button>
       ) : null}
-      {isDashboardKit(template) && !template.soloOnly ? (
+      {isDashboardKit(template) || isSoldAlone(template) ? (
         <Link
           className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
-          href={KIT_PRICING_PATH}
+          href={`${PRICING_PATH}#pick`}
         >
-          Or get it in the kit bundle, from{" "}
+          Or{" "}
           <span className="font-medium underline underline-offset-4">
-            {formatUsd(KIT_BUNDLE_PRICES.hobby)}
+            any three for {formatUsd(TEMPLATE_PACK_PRICE)}
           </span>
         </Link>
       ) : null}
@@ -217,9 +214,9 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
           href={PRO_PRICING_PATH}
         >
-          Or get it with Pro, from{" "}
+          Or get it with Pro, for{" "}
           <span className="font-medium underline underline-offset-4">
-            {formatUsd(PRO_LICENSE_PRICES.hobby)}
+            {formatUsd(PRO_LICENSE_PRICE)}
           </span>
         </Link>
       ) : null}
@@ -421,7 +418,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
             ) : (
               <p className="text-muted-foreground text-sm">
                 {isProTemplate(template) && !isSoldAlone(template)
-                  ? "Included with every Cortexcn Pro license, with updates."
+                  ? "Included with Cortexcn Pro, with updates."
                   : `${templatePriceLabel(template)} once, with updates.`}{" "}
                 Use it for as many sites as you like, for yourself or your
                 clients, and change anything. Please don't resell or share the
@@ -430,8 +427,9 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
             )}
             {template.soloOnly ? (
               <p className="text-muted-foreground text-sm">
-                Sold only on its own, so no plan or bundle includes it. It comes
-                with {SOLO_PERKS_LINE}.{" "}
+                Sold on its own or as one of any three for{" "}
+                {formatUsd(TEMPLATE_PACK_PRICE)}. Cortexcn Pro does not include
+                it. It comes with {SOLO_PERKS_LINE}.{" "}
                 <Link
                   className="underline underline-offset-4 hover:text-foreground"
                   href="/contact"

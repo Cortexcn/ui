@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/pro`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/ai`, changeFrequency: "weekly", priority: 0.8 },
     {
-      url: `${SITE_URL}/pro/pricing`,
+      url: `${SITE_URL}/pricing`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -61,11 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DOCS_URL}/templates`, changeFrequency: "weekly", priority: 0.9 },
     {
       url: `${DOCS_URL}/dashboard-kits`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${DOCS_URL}/dashboard-kits/pricing`,
       changeFrequency: "weekly",
       priority: 0.8,
     },

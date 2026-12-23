@@ -8,7 +8,7 @@ import {
   ESTIMATOR_OPTIONS,
   ESTIMATOR_PROJECTS,
   formatUsd,
-  PRO_LICENSE_PRICES,
+  PRO_LICENSE_PRICE,
   PROJECT_PACKAGES,
   PROJECT_STARTING_PRICES,
   type PricedPackage,
@@ -69,7 +69,7 @@ const SERVICE_LINES = SERVICES.map((service, index) => {
 
 function planPrice(item: PricedPackage) {
   if (item.cadence === "once") {
-    return item.price === 0 ? "free" : `${formatUsd(item.price)}, paid once`;
+    return `${item.isFrom ? "from " : ""}${formatUsd(item.price)}, paid once`;
   }
   return `from ${formatUsd(item.price)}${cadenceLabel(item.cadence)}`;
 }
@@ -78,7 +78,7 @@ function packageLines(packages: PricedPackage[]) {
   return packages
     .map((item) =>
       [
-        `- **${item.name}** (${planPrice(item)}, ${item.tag.toLowerCase()}): ${item.summary}`,
+        `- **${item.name}** (${planPrice(item)}${item.cadence === "once" ? "" : `, ${item.tag.toLowerCase()}`}): ${item.summary}`,
         ...item.features.map((feature) => `  - ${feature}`),
       ].join("\n"),
     )
@@ -202,7 +202,7 @@ ${packageLines(PROJECT_PACKAGES)}
 
 ${packageLines(RETAINERS)}
 
-### Component plans
+### Templates and Cortexcn Pro
 
 ${packageLines(COMPONENT_PLANS)}
 
@@ -244,7 +244,7 @@ Every project includes 30 days of fixes after launch. After that, the care plan 
 Yes. I take on work in codebases that already exist, most often Next.js, React, and TypeScript. If yours runs on something else, tell me, and I will say honestly whether I am the right fit.
 
 **What is the component library?**
-Cortexcn is also a library of React components, charts, and blocks that I build every project on. Most of it is free, and Cortexcn Pro (${formatUsd(PRO_LICENSE_PRICES.hobby)} for one developer, ${formatUsd(PRO_LICENSE_PRICES.business)} for a team) is paid once, if you want to use the rest yourself.
+Cortexcn is also a library of React components, charts, and blocks that I build every project on. Most of it is free, and Cortexcn Pro (${formatUsd(PRO_LICENSE_PRICE)}) is paid once, if you want to use the rest yourself.
 
 ## Links
 
