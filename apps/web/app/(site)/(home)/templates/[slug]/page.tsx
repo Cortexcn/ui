@@ -195,12 +195,12 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           Preview demo
         </Button>
       ) : null}
-      {isDashboardKit(template) ? (
+      {isDashboardKit(template) && !template.soloOnly ? (
         <Link
           className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
           href={KIT_PRICING_PATH}
         >
-          Get every dashboard kit, from{" "}
+          Or get it in the kit bundle, from{" "}
           <span className="font-medium underline underline-offset-4">
             {formatUsd(KIT_BUNDLE_PRICES.hobby)}
           </span>
@@ -430,8 +430,8 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
             )}
             {template.soloOnly ? (
               <p className="text-muted-foreground text-sm">
-                Sold only on its own, so no plan includes it. It comes with{" "}
-                {SOLO_PERKS_LINE}.{" "}
+                Sold only on its own, so no plan or bundle includes it. It comes
+                with {SOLO_PERKS_LINE}.{" "}
                 <Link
                   className="underline underline-offset-4 hover:text-foreground"
                   href="/contact"

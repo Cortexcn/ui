@@ -46,6 +46,20 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2026-12-23",
     kind: "site",
+    title: "Pennyweight Dashboard",
+    summary:
+      "An 11-page company spending dashboard where every AI agent has its own card, with an owner, a budget, and a freeze switch, plus approvals, bills, budgets, vendors, and month close. It is sold only on its own at $299, with 2 months of free maintenance and help migrating your data. No kit bundle or Pro license includes it, so the bundle now covers the other kits and the ones added to it later.",
+    items: [
+      {
+        label: "Pennyweight Dashboard",
+        href: "/templates/pennyweight-dashboard",
+      },
+      { label: "Dashboard Kits", href: "/dashboard-kits" },
+    ],
+  },
+  {
+    date: "2026-12-23",
+    kind: "site",
     title: "Windowseat, Shimstock, Pennyweight, and Makegood",
     summary:
       "Four more multi-page websites, each with a live preview: Windowseat for senior living homes, Shimstock for teams that build hardware, Pennyweight for company spending by people and AI agents, and Makegood for winning back denied health claims. Each is sold only on its own, with 2 months of free maintenance and help migrating your data.",

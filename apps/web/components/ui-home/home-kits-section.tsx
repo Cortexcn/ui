@@ -16,7 +16,7 @@ export function HomeKitsSection() {
     <ProductShowcase
       art="soft-meadow-grass"
       badge="Dashboard kits"
-      description="Invoicing, projects, trading, people, voice AI, and docs. Each kit is a full Next.js app with every page, a typed data model, a demo workspace, and tests. Point it at your API and ship it as your product's dashboard."
+      description="Invoicing, company spending, projects, trading, people, voice AI, and docs. Each kit is a full Next.js app with every page, a typed data model, a demo workspace, and tests. Point it at your API and ship it as your product's dashboard."
       id="dashboard-kits"
       lines={[
         { text: "Complete dashboards," },

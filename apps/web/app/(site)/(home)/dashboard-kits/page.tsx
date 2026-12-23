@@ -20,7 +20,7 @@ import { isDashboardKit, SITE_TEMPLATES } from "@/lib/site-templates";
 const KITS = SITE_TEMPLATES.filter(isDashboardKit);
 
 const DESCRIPTION =
-  "Complete dashboards for Next.js, built from Cortexcn components and charts. Each kit has every page, a typed data model, a demo workspace, and tests, so you swap in your data and ship it as your product's dashboard.";
+  "Complete dashboards for Next.js, built from Cortexcn components. Each kit has every page, a typed data model, a demo workspace, and tests, so you swap in your data and ship it as your product's dashboard.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dashboard kits for Next.js",
@@ -32,7 +32,7 @@ export const metadata: Metadata = pageMetadata({
 const INCLUDED = [
   {
     icon: "IconBlocks",
-    title: "Cortexcn components and charts",
+    title: "Cortexcn components",
     body: "Installed from the Cortexcn registry with the shadcn CLI, so you can update them and add more with one command.",
   },
   {
@@ -71,7 +71,7 @@ export default function DashboardKitsPage() {
                   className="text-foreground underline underline-offset-4 hover:no-underline"
                   href={KIT_PRICING_PATH}
                 >
-                  get every kit, from {formatUsd(KIT_BUNDLE_PRICES.hobby)}
+                  get the bundle, from {formatUsd(KIT_BUNDLE_PRICES.hobby)}
                 </Link>
                 . Looking for a landing page instead? See the{" "}
                 <Link

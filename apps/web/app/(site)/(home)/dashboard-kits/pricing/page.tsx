@@ -16,7 +16,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { DASHBOARD_KITS, KIT_PLANS, KITS_TOTAL_PRICE } from "@/lib/kit-plans";
+import {
+  BUNDLED_KITS,
+  DASHBOARD_KITS,
+  KIT_PLANS,
+  KITS_TOTAL_PRICE,
+  SOLO_KITS,
+} from "@/lib/kit-plans";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import {
   formatUsd,
@@ -28,7 +34,7 @@ import { CUSTOM_QUOTE_PATH, KIT_PRICING_PATH } from "@/lib/site-config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dashboard kit pricing",
-  description: `Buy one Cortexcn dashboard kit, or all ${DASHBOARD_KITS.length} at once from ${formatUsd(KIT_BUNDLE_PRICES.hobby)}, with every future kit included. Paid once, for one developer or a team.`,
+  description: `Buy one Cortexcn dashboard kit, or a bundle of ${BUNDLED_KITS.length} from ${formatUsd(KIT_BUNDLE_PRICES.hobby)}. Paid once, for one developer or a team.`,
   path: KIT_PRICING_PATH,
   image: { title: "Dashboard kit pricing", section: "Dashboard Kits" },
 });
@@ -71,7 +77,11 @@ const QUESTIONS = [
   {
     question: "Do I get the kits that come out later?",
     answer:
-      "Yes, with either bundle. New kits appear on your purchases page as they are released, at no extra cost. A single kit gets updates to that kit.",
+      "You get the ones added to the bundle, at no extra cost: they appear on your purchases page as they come out. A few kits are sold only on their own. A single kit gets updates to that kit.",
+  },
+  {
+    question: "Which kits are not in the bundle?",
+    answer: `Sold only on their own: ${SOLO_KITS.map((kit) => kit.name).join(", ")}. Each one comes with 2 months of free maintenance and help migrating your data.`,
   },
   {
     question: "Are the kits part of Cortexcn Pro?",
@@ -104,12 +114,13 @@ export default function KitPricingPage() {
           <BlocksPageHeader
             action={
               <p className="max-w-3xl text-foreground/85 text-sm">
-                Bought one at a time, the {DASHBOARD_KITS.length} kits cost{" "}
-                {formatUsd(KITS_TOTAL_PRICE)}. Every kit, and every kit we
-                release later, starts at {formatUsd(KIT_BUNDLE_PRICES.hobby)}.
+                Bought one at a time, the {BUNDLED_KITS.length} kits in the
+                bundle cost {formatUsd(KITS_TOTAL_PRICE)}. The bundle, with the
+                kits added to it later, starts at{" "}
+                {formatUsd(KIT_BUNDLE_PRICES.hobby)}.
               </p>
             }
-            description="Buy one dashboard kit, or all of them at once. Every price is paid once, with no subscription, and each kit is a full Next.js project you download and own."
+            description="Buy one dashboard kit, or most of them in one bundle. Every price is paid once, with no subscription, and each kit is a full Next.js project you download and own."
             descriptionClassName="text-foreground/90"
             title="Dashboard Kit Pricing"
           />
@@ -139,7 +150,7 @@ export default function KitPricingPage() {
             className="font-semibold text-xl tracking-tight"
             id="bundles-title"
           >
-            Every kit, in one purchase
+            {BUNDLED_KITS.length} kits, in one purchase
           </h2>
           <ul className="grid gap-4 lg:grid-cols-3">
             {PLANS.map((plan) => (

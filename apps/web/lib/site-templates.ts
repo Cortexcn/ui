@@ -93,6 +93,22 @@ import pennyweightBlog from "@/assets/templates/pennyweight/page-blog-light.webp
 import pennyweightIntegrations from "@/assets/templates/pennyweight/page-integrations-light.webp";
 import pennyweightPricing from "@/assets/templates/pennyweight/page-pricing-light.webp";
 import pennyweightStories from "@/assets/templates/pennyweight/page-stories-light.webp";
+import pwDashCardDark from "@/assets/templates/pennyweight-dashboard/card-dark.webp";
+import pwDashCardLight from "@/assets/templates/pennyweight-dashboard/card-light.webp";
+import pwDashDesktopDark from "@/assets/templates/pennyweight-dashboard/desktop-dark.webp";
+import pwDashDesktopLight from "@/assets/templates/pennyweight-dashboard/desktop-light.webp";
+import pwDashMobileDark from "@/assets/templates/pennyweight-dashboard/mobile-dark.webp";
+import pwDashMobileLight from "@/assets/templates/pennyweight-dashboard/mobile-light.webp";
+import pwDashAgentsPageDark from "@/assets/templates/pennyweight-dashboard/page-agents-dark.webp";
+import pwDashAgentsPageLight from "@/assets/templates/pennyweight-dashboard/page-agents-light.webp";
+import pwDashApprovalsPageDark from "@/assets/templates/pennyweight-dashboard/page-approvals-dark.webp";
+import pwDashApprovalsPageLight from "@/assets/templates/pennyweight-dashboard/page-approvals-light.webp";
+import pwDashBillsPageDark from "@/assets/templates/pennyweight-dashboard/page-bills-dark.webp";
+import pwDashBillsPageLight from "@/assets/templates/pennyweight-dashboard/page-bills-light.webp";
+import pwDashCardsPageDark from "@/assets/templates/pennyweight-dashboard/page-cards-dark.webp";
+import pwDashCardsPageLight from "@/assets/templates/pennyweight-dashboard/page-cards-light.webp";
+import pwDashClosePageDark from "@/assets/templates/pennyweight-dashboard/page-close-dark.webp";
+import pwDashClosePageLight from "@/assets/templates/pennyweight-dashboard/page-close-light.webp";
 import peopleKitCardDark from "@/assets/templates/people-dashboard-kit/card-dark.webp";
 import peopleKitCardLight from "@/assets/templates/people-dashboard-kit/card-light.webp";
 import peopleKitDesktopDark from "@/assets/templates/people-dashboard-kit/desktop-dark.webp";
@@ -328,8 +344,9 @@ export interface SiteTemplate {
    */
   soldAlone?: boolean;
   /**
-   * True for a website template sold only on its own: no Pro license includes
-   * it, and it comes with `SOLO_PERKS`. It needs a Dodo product too.
+   * True for a website template or a dashboard kit sold only on its own: no
+   * Pro license or kit bundle includes it, and it comes with `SOLO_PERKS`. It
+   * needs a Dodo product too.
    */
   soloOnly?: boolean;
   /** How many pages a multi-page website has; its `sections` list them by kind. */
@@ -382,6 +399,80 @@ function oneLook(image: StaticImageData): ThemedImage {
 }
 
 const ALL_TEMPLATES: SiteTemplate[] = [
+  {
+    slug: "pennyweight-dashboard",
+    name: "Pennyweight Dashboard",
+    kind: "dashboard",
+    summary:
+      "An 11-page company spending dashboard for teams where people and AI agents both buy things, where every agent has its own card with an owner, a budget, and a freeze switch",
+    price: 299,
+    soloOnly: true,
+    badge: "unique",
+    categories: ["dashboards", "saas", "ai"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "Cortexcn",
+      "TypeScript",
+    ],
+    sections: [
+      "Dashboard",
+      "Agents",
+      "Cards",
+      "Approvals",
+      "Bills",
+      "Budgets",
+      "Vendors",
+      "Transactions",
+      "Close",
+      "Settings",
+      "Help",
+    ],
+    features: [
+      "A dashboard with four figures for the month, twelve months of spending by people and by agents in hatched columns, top vendors, agent purchases, and a world map by vendor country. Click a month and the vendors, the agents, and the map follow.",
+      "A drawn card for each AI agent, with its owner, monthly budget, what is left, and purchases. Freeze it and frost covers the card. The cards people carry have limits and switches too.",
+      "Approvals for requests above a card's limit, each weighed on a drawn scale against the budget, to approve, decline, or send back with a question, with Undo.",
+      "Bills compared with their order and receipt, with what is due over the next two weeks, and a month-end checklist with owners and live counts of what is missing.",
+      "Transactions with search, filters, and CSV export, budgets by category, and vendors with who buys there. Records open from a link of their own.",
+      "Light and dark mode, keyboard support, and layouts for phones and tablets, with 65 Vitest checks on the figures and a year of sample purchases for a made-up company. Changes stay in the browser until you connect your API.",
+    ],
+    customize:
+      "Rename the company in config/site.ts, change the colors in app/globals.css, swap the sample data in lib/data, set the date in lib/dates.ts to the real clock, and turn the actions in components/store/use-actions.ts into API calls.",
+    screenshots: {
+      card: { light: pwDashCardLight, dark: pwDashCardDark },
+      desktop: { light: pwDashDesktopLight, dark: pwDashDesktopDark },
+      mobile: { light: pwDashMobileLight, dark: pwDashMobileDark },
+    },
+    pageShots: [
+      {
+        name: "Agents",
+        image: { light: pwDashAgentsPageLight, dark: pwDashAgentsPageDark },
+      },
+      {
+        name: "Approvals",
+        image: {
+          light: pwDashApprovalsPageLight,
+          dark: pwDashApprovalsPageDark,
+        },
+      },
+      {
+        name: "Cards",
+        image: { light: pwDashCardsPageLight, dark: pwDashCardsPageDark },
+      },
+      {
+        name: "Bills",
+        image: { light: pwDashBillsPageLight, dark: pwDashBillsPageDark },
+      },
+      {
+        name: "Month close",
+        image: { light: pwDashClosePageLight, dark: pwDashClosePageDark },
+      },
+    ],
+    previewUrl: "https://pennyweight-dashboard.cortexcn.dev",
+  },
   {
     slug: "windowseat",
     name: "Windowseat",
@@ -1751,7 +1842,7 @@ export function isFreeTemplate(template: SiteTemplate) {
 /**
  * A paid website template that comes with every Cortexcn Pro license. Some
  * are sold on their own too (`isSoldAlone`), and the `soloOnly` ones are not
- * among them. Dashboard kits are sold one by one, or all together.
+ * among them. Dashboard kits are sold one by one, or as a bundle.
  */
 export function isProTemplate(template: SiteTemplate) {
   return !(
@@ -1764,8 +1855,9 @@ export function isProTemplate(template: SiteTemplate) {
 /** A website template with a checkout of its own, with Pro or without it. */
 export function isSoldAlone(template: SiteTemplate) {
   return (
-    template.soloOnly === true ||
-    (isProTemplate(template) && template.soldAlone === true)
+    !isDashboardKit(template) &&
+    (template.soloOnly === true ||
+      (isProTemplate(template) && template.soldAlone === true))
   );
 }
 
