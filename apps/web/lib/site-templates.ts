@@ -61,6 +61,14 @@ import holdfastBastion from "@/assets/templates/holdfast/page-bastion-light.webp
 import holdfastCases from "@/assets/templates/holdfast/page-cases-light.webp";
 import holdfastContact from "@/assets/templates/holdfast/page-contact-light.webp";
 import holdfastInsights from "@/assets/templates/holdfast/page-insights-light.webp";
+import makegoodCard from "@/assets/templates/makegood/card-light.webp";
+import makegoodDesktop from "@/assets/templates/makegood/desktop-light.webp";
+import makegoodMobile from "@/assets/templates/makegood/mobile-light.webp";
+import makegoodBlog from "@/assets/templates/makegood/page-blog-light.webp";
+import makegoodContact from "@/assets/templates/makegood/page-contact-light.webp";
+import makegoodPricing from "@/assets/templates/makegood/page-pricing-light.webp";
+import makegoodWaitlist from "@/assets/templates/makegood/page-waitlist-light.webp";
+import makegoodWorkflows from "@/assets/templates/makegood/page-workflows-light.webp";
 import miradorCardDark from "@/assets/templates/mirador/card-dark.webp";
 import miradorCardLight from "@/assets/templates/mirador/card-light.webp";
 import miradorDesktopDark from "@/assets/templates/mirador/desktop-dark.webp";
@@ -77,6 +85,14 @@ import miradorCostsDark from "@/assets/templates/mirador/page-costs-dark.webp";
 import miradorCostsLight from "@/assets/templates/mirador/page-costs-light.webp";
 import miradorLogsDark from "@/assets/templates/mirador/page-logs-dark.webp";
 import miradorLogsLight from "@/assets/templates/mirador/page-logs-light.webp";
+import pennyweightCard from "@/assets/templates/pennyweight/card-light.webp";
+import pennyweightDesktop from "@/assets/templates/pennyweight/desktop-light.webp";
+import pennyweightMobile from "@/assets/templates/pennyweight/mobile-light.webp";
+import pennyweightAbout from "@/assets/templates/pennyweight/page-about-light.webp";
+import pennyweightBlog from "@/assets/templates/pennyweight/page-blog-light.webp";
+import pennyweightIntegrations from "@/assets/templates/pennyweight/page-integrations-light.webp";
+import pennyweightPricing from "@/assets/templates/pennyweight/page-pricing-light.webp";
+import pennyweightStories from "@/assets/templates/pennyweight/page-stories-light.webp";
 import peopleKitCardDark from "@/assets/templates/people-dashboard-kit/card-dark.webp";
 import peopleKitCardLight from "@/assets/templates/people-dashboard-kit/card-light.webp";
 import peopleKitDesktopDark from "@/assets/templates/people-dashboard-kit/desktop-dark.webp";
@@ -163,6 +179,22 @@ import ringwiseCampaignsDark from "@/assets/templates/ringwise/page-campaigns-da
 import ringwiseCampaignsLight from "@/assets/templates/ringwise/page-campaigns-light.webp";
 import ringwiseLiveDark from "@/assets/templates/ringwise/page-live-dark.webp";
 import ringwiseLiveLight from "@/assets/templates/ringwise/page-live-light.webp";
+import shimstockCardDark from "@/assets/templates/shimstock/card-dark.webp";
+import shimstockCardLight from "@/assets/templates/shimstock/card-light.webp";
+import shimstockDesktopDark from "@/assets/templates/shimstock/desktop-dark.webp";
+import shimstockDesktopLight from "@/assets/templates/shimstock/desktop-light.webp";
+import shimstockMobileDark from "@/assets/templates/shimstock/mobile-dark.webp";
+import shimstockMobileLight from "@/assets/templates/shimstock/mobile-light.webp";
+import shimstockCustomersDark from "@/assets/templates/shimstock/page-customers-dark.webp";
+import shimstockCustomersLight from "@/assets/templates/shimstock/page-customers-light.webp";
+import shimstockEnterpriseDark from "@/assets/templates/shimstock/page-enterprise-dark.webp";
+import shimstockEnterpriseLight from "@/assets/templates/shimstock/page-enterprise-light.webp";
+import shimstockPricingDark from "@/assets/templates/shimstock/page-pricing-dark.webp";
+import shimstockPricingLight from "@/assets/templates/shimstock/page-pricing-light.webp";
+import shimstockProductDark from "@/assets/templates/shimstock/page-product-dark.webp";
+import shimstockProductLight from "@/assets/templates/shimstock/page-product-light.webp";
+import shimstockStartupsDark from "@/assets/templates/shimstock/page-startups-dark.webp";
+import shimstockStartupsLight from "@/assets/templates/shimstock/page-startups-light.webp";
 import shipkinCardDark from "@/assets/templates/shipkin/card-dark.webp";
 import shipkinCardLight from "@/assets/templates/shipkin/card-light.webp";
 import shipkinDesktopDark from "@/assets/templates/shipkin/desktop-dark.webp";
@@ -223,6 +255,14 @@ import tradingKitScreenerDark from "@/assets/templates/trading-dashboard-kit/pag
 import tradingKitScreenerLight from "@/assets/templates/trading-dashboard-kit/page-screener-light.webp";
 import tradingKitTradeDark from "@/assets/templates/trading-dashboard-kit/page-trade-dark.webp";
 import tradingKitTradeLight from "@/assets/templates/trading-dashboard-kit/page-trade-light.webp";
+import windowseatCard from "@/assets/templates/windowseat/card-light.webp";
+import windowseatDesktop from "@/assets/templates/windowseat/desktop-light.webp";
+import windowseatMobile from "@/assets/templates/windowseat/mobile-light.webp";
+import windowseatAbout from "@/assets/templates/windowseat/page-about-light.webp";
+import windowseatCareers from "@/assets/templates/windowseat/page-careers-light.webp";
+import windowseatJournal from "@/assets/templates/windowseat/page-journal-light.webp";
+import windowseatPricing from "@/assets/templates/windowseat/page-pricing-light.webp";
+import windowseatProduct from "@/assets/templates/windowseat/page-product-light.webp";
 import { formatUsd } from "@/lib/service-pricing";
 import { kitCheckoutUrl, templateCheckoutUrl } from "@/lib/site-config";
 
@@ -238,7 +278,7 @@ export interface ThemedImage {
  * zipped at build time by the download route next to their page. Paid ones
  * are packed into apps/web/private/templates and handed only to buyers, from
  * their purchases page: website templates come with Cortexcn Pro, some are
- * sold on their own as well, and dashboard kits are sold one by one or all
+ * sold on their own as well, a few only on their own, and dashboard kits are sold one by one or all
  * together.
  */
 /** The filters on /templates. "free" is not listed: it follows the price. */
@@ -287,6 +327,11 @@ export interface SiteTemplate {
    * lib/billing/dodo-products.ts.
    */
   soldAlone?: boolean;
+  /**
+   * True for a website template sold only on its own: no Pro license includes
+   * it, and it comes with `SOLO_PERKS`. It needs a Dodo product too.
+   */
+  soloOnly?: boolean;
   /** How many pages a multi-page website has; its `sections` list them by kind. */
   pages?: number;
   /**
@@ -337,6 +382,226 @@ function oneLook(image: StaticImageData): ThemedImage {
 }
 
 const ALL_TEMPLATES: SiteTemplate[] = [
+  {
+    slug: "windowseat",
+    name: "Windowseat",
+    summary:
+      "A calm, 22-page website for software that takes the paperwork off senior living homes, with museum paintings and window light that moves with the time of day",
+    price: 249,
+    soloOnly: true,
+    pages: 22,
+    categories: ["saas", "ai"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
+    sections: [
+      "Home",
+      "Product",
+      "Pricing",
+      "Journal",
+      "Journal post",
+      "Changelog",
+      "About",
+      "Careers",
+      "Role",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "22 pages: product, pricing, a journal with nine posts, a changelog, about, a careers page with a page and an application form for each of four roles, and legal pages.",
+      "Soft window light falls across the page and follows the visitor's own time of day, from early morning to evening. Set it to one hour if you prefer.",
+      "Product screens built in HTML and CSS, such as the morning handover and the family letter, so there are no screenshots to replace.",
+      "Pricing with a resident slider, a monthly and yearly switch, and a full comparison table.",
+      "Every word comes from the files in config/ and content/. The paintings are public domain, with each source listed, and the fonts are open.",
+      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text in content/, the paintings in public/images, and the colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(windowseatCard),
+      desktop: oneLook(windowseatDesktop),
+      mobile: oneLook(windowseatMobile),
+    },
+    pageShots: [
+      { name: "Product", image: oneLook(windowseatProduct) },
+      { name: "Pricing", image: oneLook(windowseatPricing) },
+      { name: "Journal", image: oneLook(windowseatJournal) },
+      { name: "About", image: oneLook(windowseatAbout) },
+      { name: "Careers", image: oneLook(windowseatCareers) },
+    ],
+    previewUrl: "https://windowseat.cortexcn.dev",
+  },
+  {
+    slug: "shimstock",
+    name: "Shimstock",
+    summary:
+      "A 24-page website for teams that build hardware, with a drone that assembles itself as you scroll, part drawings made in code, and a light and a dark mode",
+    price: 229,
+    soloOnly: true,
+    pages: 24,
+    categories: ["saas"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
+    sections: [
+      "Home",
+      "Product",
+      "Startups",
+      "Enterprise",
+      "Customers",
+      "Customer story",
+      "Pricing",
+      "Blog",
+      "Blog post",
+      "Changelog",
+      "About",
+      "Contact",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "24 pages: product, startups, enterprise, six customer stories, pricing, a blog with six posts, a changelog, about, contact, and legal pages.",
+      "A drone drawn in code that comes together part by part as the visitor scrolls, and stops when a supplier quotes the wrong revision.",
+      "Technical drawings of parts made as SVG components, so they stay sharp and follow the theme colors.",
+      "Product screens built in HTML and CSS from rows you edit: a parts tree, a build board, orders on hold, and test results.",
+      "Every word comes from the files in config/ and content/. Add a story or a post to its list and the page, the card, and the next link appear.",
+      "Light and dark mode, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text and sample parts in content/, and the light and dark colors at the top of app/globals.css.",
+    screenshots: {
+      card: { light: shimstockCardLight, dark: shimstockCardDark },
+      desktop: { light: shimstockDesktopLight, dark: shimstockDesktopDark },
+      mobile: { light: shimstockMobileLight, dark: shimstockMobileDark },
+    },
+    pageShots: [
+      {
+        name: "Product",
+        image: { light: shimstockProductLight, dark: shimstockProductDark },
+      },
+      {
+        name: "Startups",
+        image: { light: shimstockStartupsLight, dark: shimstockStartupsDark },
+      },
+      {
+        name: "Enterprise",
+        image: {
+          light: shimstockEnterpriseLight,
+          dark: shimstockEnterpriseDark,
+        },
+      },
+      {
+        name: "Customers",
+        image: { light: shimstockCustomersLight, dark: shimstockCustomersDark },
+      },
+      {
+        name: "Pricing",
+        image: { light: shimstockPricingLight, dark: shimstockPricingDark },
+      },
+    ],
+    previewUrl: "https://shimstock.cortexcn.dev",
+  },
+  {
+    slug: "pennyweight",
+    name: "Pennyweight",
+    summary:
+      "A 33-page website for a company spending product where people and AI agents both have cards, with a balance scale in the hero that weighs each purchase",
+    price: 279,
+    soloOnly: true,
+    pages: 33,
+    categories: ["saas", "ai"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
+    sections: [
+      "Home",
+      "Feature",
+      "Solution",
+      "Integrations",
+      "Customer stories",
+      "Customer story",
+      "Pricing",
+      "Blog",
+      "Blog post",
+      "About",
+      "Contact",
+      "Sign up and log in",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "33 pages: three feature pages, two solution pages, eight customer stories, a blog with eight posts, integrations, pricing, about, contact, sign-up, log-in, and legal pages.",
+      "A balance scale in the hero: pick a purchase and it swings against what is left in the budget, from amounts you edit in one file.",
+      "Product screens built in HTML and CSS for agent cards, bills, and month-end close, so there are no screenshots to replace.",
+      "Search and category filters on the blog and integrations pages, and forms that check their fields, ready for your own endpoint.",
+      "Every word comes from the files in config/ and content/. The pictures are public domain or CC0, with each source listed, and the fonts are open.",
+      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the text and the purchases on the scale in content/, and the colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(pennyweightCard),
+      desktop: oneLook(pennyweightDesktop),
+      mobile: oneLook(pennyweightMobile),
+    },
+    pageShots: [
+      { name: "Integrations", image: oneLook(pennyweightIntegrations) },
+      { name: "Stories", image: oneLook(pennyweightStories) },
+      { name: "Pricing", image: oneLook(pennyweightPricing) },
+      { name: "About", image: oneLook(pennyweightAbout) },
+      { name: "Blog", image: oneLook(pennyweightBlog) },
+    ],
+    previewUrl: "https://pennyweight.cortexcn.dev",
+  },
+  {
+    slug: "makegood",
+    name: "Makegood",
+    summary:
+      "A warm, 20-page website for an AI agent that wins back denied health insurance claims, with a claim slip in the hero that turns from Denied to Paid",
+    price: 199,
+    soloOnly: true,
+    pages: 20,
+    categories: ["ai", "saas"],
+    released: "2026-12-23",
+    updated: "2026-12-23",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
+    sections: [
+      "Home",
+      "Workflows",
+      "Workflow",
+      "Pricing",
+      "Blog",
+      "Blog post",
+      "Contact",
+      "Waitlist",
+      "Thank you",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "20 pages: a workflows page with three workflow pages, pricing, a blog with eight posts, contact, a waitlist, a thank-you page, and legal pages.",
+      "A claim slip in the hero that plays through sample claims from Denied to Paid. Give it your own list, and visitors can pause it.",
+      "Three demos visitors can use: read an appeal letter with its sources and approve it, complete a prior authorization, and check payments against the contract.",
+      "Pricing with a full comparison table, a blog filter, and forms that check their fields, ready for your own endpoint.",
+      "Every word comes from the files in config/ and content/. The paintings are CC0, with each source listed, and the fonts are open.",
+      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name and links in config/site.ts, the text and sample claims in content/, and the colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(makegoodCard),
+      desktop: oneLook(makegoodDesktop),
+      mobile: oneLook(makegoodMobile),
+    },
+    pageShots: [
+      { name: "Workflows", image: oneLook(makegoodWorkflows) },
+      { name: "Pricing", image: oneLook(makegoodPricing) },
+      { name: "Blog", image: oneLook(makegoodBlog) },
+      { name: "Contact", image: oneLook(makegoodContact) },
+      { name: "Waitlist", image: oneLook(makegoodWaitlist) },
+    ],
+    previewUrl: "https://makegood.cortexcn.dev",
+  },
   {
     slug: "plumbline",
     name: "Plumbline",
@@ -1484,18 +1749,31 @@ export function isFreeTemplate(template: SiteTemplate) {
 }
 
 /**
- * A paid website template, which comes with every Cortexcn Pro license. Some
- * are sold on their own too (`isSoldAlone`). Dashboard kits are sold one by
- * one, or all together.
+ * A paid website template that comes with every Cortexcn Pro license. Some
+ * are sold on their own too (`isSoldAlone`), and the `soloOnly` ones are not
+ * among them. Dashboard kits are sold one by one, or all together.
  */
 export function isProTemplate(template: SiteTemplate) {
-  return !(isFreeTemplate(template) || isDashboardKit(template));
+  return !(
+    isFreeTemplate(template) ||
+    isDashboardKit(template) ||
+    template.soloOnly
+  );
 }
 
-/** A website template with a checkout of its own, besides coming with Pro. */
+/** A website template with a checkout of its own, with Pro or without it. */
 export function isSoldAlone(template: SiteTemplate) {
-  return isProTemplate(template) && template.soldAlone === true;
+  return (
+    template.soloOnly === true ||
+    (isProTemplate(template) && template.soldAlone === true)
+  );
 }
+
+/** What a `soloOnly` template comes with, besides its files and updates. */
+export const SOLO_PERKS = [
+  "2 months of free maintenance",
+  "Help migrating your data",
+];
 
 /** "Free", "With Pro", or the price of a kit or a single template, "$129". */
 export function templatePriceLabel(template: SiteTemplate) {

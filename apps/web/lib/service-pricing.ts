@@ -66,7 +66,7 @@ function quoteAction(subject: string): PlanAction {
 /**
  * Cortexcn Pro (`lib/pro-licenses.ts` and /pro/pricing), paid once: Hobby for
  * one developer, Business for a team. Both open every Pro chart, component,
- * and block, and every website template.
+ * and block, and every website template that is not sold only on its own.
  */
 export const PRO_LICENSE_PRICES = {
   hobby: 199,
@@ -135,7 +135,7 @@ export const COMPONENT_PLANS: PricedPackage[] = [
     tag: "One developer",
     features: [
       "Every Pro chart, component, and block",
-      "Every website template",
+      "Every Pro website template",
       "Updates for life",
       "Personal, commercial, and client projects",
     ],

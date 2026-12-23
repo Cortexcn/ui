@@ -44,6 +44,20 @@ const ASCII_REVEAL_URL = componentDocsUrl("ascii-reveal");
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-12-23",
+    kind: "site",
+    title: "Windowseat, Shimstock, Pennyweight, and Makegood",
+    summary:
+      "Four more multi-page websites, each with a live preview: Windowseat for senior living homes, Shimstock for teams that build hardware, Pennyweight for company spending by people and AI agents, and Makegood for winning back denied health claims. Each is sold only on its own, with 2 months of free maintenance and help migrating your data.",
+    items: [
+      { label: "Windowseat", href: "/templates/windowseat" },
+      { label: "Shimstock", href: "/templates/shimstock" },
+      { label: "Pennyweight", href: "/templates/pennyweight" },
+      { label: "Makegood", href: "/templates/makegood" },
+      { label: "All templates", href: "/templates" },
+    ],
+  },
+  {
     date: "2026-12-22",
     kind: "site",
     title: "Plumbline, Holdfast, Quayside, and Crumbtrail",

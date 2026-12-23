@@ -28,8 +28,6 @@ function TemplatesStage() {
 
 /** The website templates. */
 export function HomeTemplatesSection() {
-  const paid = CATALOG_COUNTS.templates - CATALOG_COUNTS.freeTemplates;
-
   return (
     <ProductShowcase
       art="watercolor-wildflowers"
@@ -55,7 +53,10 @@ export function HomeTemplatesSection() {
           value: String(CATALOG_COUNTS.freeTemplates),
           label: "free to download",
         },
-        { value: String(paid), label: "included with Pro" },
+        {
+          value: String(CATALOG_COUNTS.proTemplates),
+          label: "included with Pro",
+        },
       ]}
       tag={`${CATALOG_COUNTS.freeTemplates} free`}
     />

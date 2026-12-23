@@ -37,6 +37,7 @@ import {
   isSoldAlone,
   SITE_TEMPLATES,
   type SiteTemplate,
+  SOLO_PERKS,
   templateArchiveName,
   templateBuyHref,
   templateBuyLabel,
@@ -71,10 +72,18 @@ export async function generateMetadata({
   });
 }
 
+/** "2 months of free maintenance and help migrating your data" */
+const SOLO_PERKS_LINE = SOLO_PERKS.map((perk, index) =>
+  index === 0 ? perk : perk.charAt(0).toLowerCase() + perk.slice(1),
+).join(" and ");
+
 /** How a template is had: free, with Pro, or bought on its own. */
 function howToGet(template: SiteTemplate) {
   if (isFreeTemplate(template)) {
     return "Free to download and use under the MIT license.";
+  }
+  if (template.soloOnly) {
+    return `${templatePriceLabel(template)} once, with ${SOLO_PERKS_LINE}, for as many sites as you like.`;
   }
   if (isSoldAlone(template)) {
     return `${templatePriceLabel(template)} once, or included with every Cortexcn Pro license, for as many sites as you like.`;
@@ -197,12 +206,18 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           </span>
         </Link>
       ) : null}
-      {isSoldAlone(template) ? (
+      {template.soloOnly ? (
+        <p className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm">
+          Comes with{" "}
+          <span className="font-medium text-foreground">{SOLO_PERKS_LINE}</span>
+        </p>
+      ) : null}
+      {isSoldAlone(template) && isProTemplate(template) ? (
         <Link
           className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
           href={PRO_PRICING_PATH}
         >
-          Get every website template with Pro, from{" "}
+          Or get it with Pro, from{" "}
           <span className="font-medium underline underline-offset-4">
             {formatUsd(PRO_LICENSE_PRICES.hobby)}
           </span>
@@ -413,6 +428,19 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
                 template itself.
               </p>
             )}
+            {template.soloOnly ? (
+              <p className="text-muted-foreground text-sm">
+                Sold only on its own, so no plan includes it. It comes with{" "}
+                {SOLO_PERKS_LINE}.{" "}
+                <Link
+                  className="underline underline-offset-4 hover:text-foreground"
+                  href="/contact"
+                >
+                  Write to us
+                </Link>{" "}
+                after you buy and we will get started.
+              </p>
+            ) : null}
           </div>
           <ol className="flex flex-col gap-6">
             {steps.map((step, index) => (

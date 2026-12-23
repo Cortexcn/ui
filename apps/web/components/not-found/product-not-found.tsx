@@ -28,7 +28,7 @@ export function ProductNotFound() {
           },
           {
             label: "Cortexcn Pro",
-            description: "The charts, Pro blocks, and every template",
+            description: "The Pro charts, blocks, and templates",
             href: "/pro",
           },
         ]}

@@ -33,13 +33,19 @@ const BLOCK_SLUGS: string[] = BLOCK_CATEGORIES.flatMap(
 );
 
 /**
- * The paid website templates, which every Pro license includes. Dashboard
- * kits are not among them: they sell on their own (`lib/kit-plans.ts`).
+ * The website templates every Pro license includes. The `soloOnly` ones and
+ * the dashboard kits (`lib/kit-plans.ts`) are not among them: they sell on
+ * their own.
  */
 export const PRO_TEMPLATES = SITE_TEMPLATES.filter(isProTemplate);
 
-/** The ones also sold on their own, each through its own checkout. */
-export const SINGLE_TEMPLATES = PRO_TEMPLATES.filter(isSoldAlone);
+/** The ones with a checkout of their own, with Pro or only that way. */
+export const SINGLE_TEMPLATES = SITE_TEMPLATES.filter(isSoldAlone);
+
+/** Every paid website template, however it is sold. */
+export const PAID_TEMPLATES = SITE_TEMPLATES.filter(
+  (template) => isProTemplate(template) || isSoldAlone(template),
+);
 
 /** The four landing page templates the Pro page shows, in its order. */
 const FEATURED_TEMPLATE_SLUGS = [
@@ -124,8 +130,8 @@ const SUPPORT_LINE = "Support replies within 48 hours";
 const COPY_LINE = "Copy and paste, or install with one command";
 const STACK_LINE = "Made with Next.js, React, Tailwind CSS, and Motion";
 const RESPONSIVE_LINE = "Responsive on every screen, and yours to restyle";
-const LIFETIME_UPDATES_LINE = "Updates to everything, for life";
-const FUTURE_LINE = "Every future release, at no extra cost";
+const LIFETIME_UPDATES_LINE = "Updates to everything in Pro, for life";
+const FUTURE_LINE = "Every future Pro release, at no extra cost";
 
 const FREE_TEMPLATE_LINE =
   FREE_TEMPLATES.length === 1

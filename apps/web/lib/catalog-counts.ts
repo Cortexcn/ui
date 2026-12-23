@@ -4,6 +4,7 @@ import { isProItem } from "@/lib/pro";
 import {
   isDashboardKit,
   isFreeTemplate,
+  isProTemplate,
   SITE_TEMPLATES,
 } from "@/lib/site-templates";
 
@@ -77,4 +78,6 @@ export const CATALOG_COUNTS = {
   kitFromPrice: Math.min(...KITS.map((kit) => kit.price)),
   templates: WEBSITE_TEMPLATES.length,
   freeTemplates: WEBSITE_TEMPLATES.filter(isFreeTemplate).length,
+  /** The ones every Pro license includes. */
+  proTemplates: WEBSITE_TEMPLATES.filter(isProTemplate).length,
 };
