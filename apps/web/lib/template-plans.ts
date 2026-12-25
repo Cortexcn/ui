@@ -68,6 +68,7 @@ export interface PickerItem {
 
 /** Shorter than the templates' own summaries, to compare them at a glance. */
 const LINES: Record<string, string> = {
+  treadle: "For a firm that builds AI agents for office work.",
   switchgrass: "For software that finds land where the power grid has room.",
   counterfoil: "For software that answers quote requests and follows them up.",
   shiplap:

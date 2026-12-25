@@ -295,6 +295,14 @@ import tradingKitScreenerDark from "@/assets/templates/trading-dashboard-kit/pag
 import tradingKitScreenerLight from "@/assets/templates/trading-dashboard-kit/page-screener-light.webp";
 import tradingKitTradeDark from "@/assets/templates/trading-dashboard-kit/page-trade-dark.webp";
 import tradingKitTradeLight from "@/assets/templates/trading-dashboard-kit/page-trade-light.webp";
+import treadleCard from "@/assets/templates/treadle/card-light.webp";
+import treadleDesktop from "@/assets/templates/treadle/desktop-light.webp";
+import treadleMobile from "@/assets/templates/treadle/mobile-light.webp";
+import treadleAbout from "@/assets/templates/treadle/page-about-light.webp";
+import treadleBlog from "@/assets/templates/treadle/page-blog-light.webp";
+import treadleCareers from "@/assets/templates/treadle/page-careers-light.webp";
+import treadleCaseStudies from "@/assets/templates/treadle/page-case-studies-light.webp";
+import treadleContact from "@/assets/templates/treadle/page-contact-light.webp";
 import windowseatCard from "@/assets/templates/windowseat/card-light.webp";
 import windowseatDesktop from "@/assets/templates/windowseat/desktop-light.webp";
 import windowseatMobile from "@/assets/templates/windowseat/mobile-light.webp";
@@ -431,6 +439,56 @@ function oneLook(image: StaticImageData): ThemedImage {
 }
 
 const ALL_TEMPLATES: SiteTemplate[] = [
+  {
+    slug: "treadle",
+    name: "Treadle",
+    summary:
+      "A 25-page website for a firm that builds AI agents for office work, with a headline set across an old foundry painting and a sewing machine you run by pushing its treadle",
+    price: 229,
+    soloOnly: true,
+    pages: 25,
+    categories: ["agency", "ai"],
+    released: "2026-12-24",
+    updated: "2026-12-24",
+    releasedAt: "2026-12-24T12:30:00Z",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
+    sections: [
+      "Home",
+      "Case studies",
+      "Case study",
+      "Notes",
+      "Note",
+      "About",
+      "Careers",
+      "Job opening",
+      "Contact",
+      "Privacy and terms",
+      "404",
+    ],
+    features: [
+      "25 pages: six case studies, eight notes, three job openings, about, contact, and legal pages.",
+      "A sewing machine drawn in code that you run by pushing its treadle, and a thread that sews itself down the page as you scroll.",
+      "An order you can play step by step, from the voicemail to the truck, and a phone queue where each item can be approved, held, or undone.",
+      "A calculator with two sliders for what the paperwork costs today, pricing with a switch between one payment and six, and three forms that check their fields, ready for your own endpoint.",
+      "Every word comes from the files in config/ and content/. The paintings are public domain, with each source listed, and the fonts are open.",
+      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
+    ],
+    customize:
+      "Change the name, menu, and company numbers in config/site.ts, the text, team, and case studies in content/, the pictures in public/images, and the colors at the top of app/globals.css.",
+    screenshots: {
+      card: oneLook(treadleCard),
+      desktop: oneLook(treadleDesktop),
+      mobile: oneLook(treadleMobile),
+    },
+    pageShots: [
+      { name: "Case studies", image: oneLook(treadleCaseStudies) },
+      { name: "About", image: oneLook(treadleAbout) },
+      { name: "Notes", image: oneLook(treadleBlog) },
+      { name: "Careers", image: oneLook(treadleCareers) },
+      { name: "Contact", image: oneLook(treadleContact) },
+    ],
+    previewUrl: "https://treadle.cortexcn.dev",
+  },
   {
     slug: "switchgrass",
     name: "Switchgrass",

@@ -44,6 +44,17 @@ const ASCII_REVEAL_URL = componentDocsUrl("ascii-reveal");
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-12-24",
+    kind: "site",
+    title: "Treadle",
+    summary:
+      "A 25-page website for a firm that builds AI agents for office work, with case studies, notes, job openings, and a sewing machine you run by pushing its treadle. It costs $229 on its own or counts as one of any three for $499, and comes with 2 months of free maintenance and help moving your data.",
+    items: [
+      { label: "Treadle", href: "/templates/treadle" },
+      { label: "All templates", href: "/templates" },
+    ],
+  },
+  {
     date: "2026-12-23",
     kind: "site",
     title: "One pricing page, and any three for $499",

@@ -17,6 +17,8 @@ interface EmailPayload {
   subject: string;
   html: string;
   text: string;
+  /** Resend delivers one email for each key in 24 hours, so a repeat is safe. */
+  key?: string;
 }
 
 /** One email through the Resend API. */
@@ -32,6 +34,7 @@ export async function sendEmail(payload: EmailPayload): Promise<SendResult> {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        ...(payload.key ? { "Idempotency-Key": payload.key } : {}),
       },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
