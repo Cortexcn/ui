@@ -68,20 +68,10 @@ export interface PickerItem {
 
 /** Shorter than the templates' own summaries, to compare them at a glance. */
 const LINES: Record<string, string> = {
-  treadle: "For a firm that builds AI agents for office work.",
-  switchgrass: "For software that finds land where the power grid has room.",
-  counterfoil: "For software that answers quote requests and follows them up.",
   shiplap:
     "For software that checks building plans before they go to the city.",
   "pennyweight-dashboard":
     "A spending dashboard for teams where people and AI agents both buy things.",
-  windowseat: "For software that takes the paperwork off senior living homes.",
-  shimstock:
-    "For teams that build hardware, with a drone that assembles as you scroll.",
-  pennyweight:
-    "For a company spending product with cards for people and AI agents.",
-  makegood: "For an AI agent that wins back denied health insurance claims.",
-  plumbline: "For a product that tracks what AI agent runs cost.",
   holdfast: "For an AI security product, with case studies and articles.",
   quayside: "For AI agents that run a freight back office.",
   crumbtrail: "For a company memory product, with three home page styles.",

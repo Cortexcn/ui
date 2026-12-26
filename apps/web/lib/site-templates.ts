@@ -7,14 +7,6 @@ import infraMobileDark from "@/assets/templates/ai-infra/mobile-dark.webp";
 import infraMobileLight from "@/assets/templates/ai-infra/mobile-light.webp";
 import infraContactDark from "@/assets/templates/ai-infra/page-contact-dark.webp";
 import infraContactLight from "@/assets/templates/ai-infra/page-contact-light.webp";
-import counterfoilCard from "@/assets/templates/counterfoil/card-light.webp";
-import counterfoilDesktop from "@/assets/templates/counterfoil/desktop-light.webp";
-import counterfoilMobile from "@/assets/templates/counterfoil/mobile-light.webp";
-import counterfoilAbout from "@/assets/templates/counterfoil/page-about-light.webp";
-import counterfoilBlog from "@/assets/templates/counterfoil/page-blog-light.webp";
-import counterfoilCustomers from "@/assets/templates/counterfoil/page-customers-light.webp";
-import counterfoilFeatures from "@/assets/templates/counterfoil/page-features-light.webp";
-import counterfoilPricing from "@/assets/templates/counterfoil/page-pricing-light.webp";
 import crumbtrailCard from "@/assets/templates/crumbtrail/card-light.webp";
 import crumbtrailDesktop from "@/assets/templates/crumbtrail/desktop-light.webp";
 import crumbtrailMobile from "@/assets/templates/crumbtrail/mobile-light.webp";
@@ -69,14 +61,6 @@ import holdfastBastion from "@/assets/templates/holdfast/page-bastion-light.webp
 import holdfastCases from "@/assets/templates/holdfast/page-cases-light.webp";
 import holdfastContact from "@/assets/templates/holdfast/page-contact-light.webp";
 import holdfastInsights from "@/assets/templates/holdfast/page-insights-light.webp";
-import makegoodCard from "@/assets/templates/makegood/card-light.webp";
-import makegoodDesktop from "@/assets/templates/makegood/desktop-light.webp";
-import makegoodMobile from "@/assets/templates/makegood/mobile-light.webp";
-import makegoodBlog from "@/assets/templates/makegood/page-blog-light.webp";
-import makegoodContact from "@/assets/templates/makegood/page-contact-light.webp";
-import makegoodPricing from "@/assets/templates/makegood/page-pricing-light.webp";
-import makegoodWaitlist from "@/assets/templates/makegood/page-waitlist-light.webp";
-import makegoodWorkflows from "@/assets/templates/makegood/page-workflows-light.webp";
 import miradorCardDark from "@/assets/templates/mirador/card-dark.webp";
 import miradorCardLight from "@/assets/templates/mirador/card-light.webp";
 import miradorDesktopDark from "@/assets/templates/mirador/desktop-dark.webp";
@@ -93,14 +77,6 @@ import miradorCostsDark from "@/assets/templates/mirador/page-costs-dark.webp";
 import miradorCostsLight from "@/assets/templates/mirador/page-costs-light.webp";
 import miradorLogsDark from "@/assets/templates/mirador/page-logs-dark.webp";
 import miradorLogsLight from "@/assets/templates/mirador/page-logs-light.webp";
-import pennyweightCard from "@/assets/templates/pennyweight/card-light.webp";
-import pennyweightDesktop from "@/assets/templates/pennyweight/desktop-light.webp";
-import pennyweightMobile from "@/assets/templates/pennyweight/mobile-light.webp";
-import pennyweightAbout from "@/assets/templates/pennyweight/page-about-light.webp";
-import pennyweightBlog from "@/assets/templates/pennyweight/page-blog-light.webp";
-import pennyweightIntegrations from "@/assets/templates/pennyweight/page-integrations-light.webp";
-import pennyweightPricing from "@/assets/templates/pennyweight/page-pricing-light.webp";
-import pennyweightStories from "@/assets/templates/pennyweight/page-stories-light.webp";
 import pwDashCardDark from "@/assets/templates/pennyweight-dashboard/card-dark.webp";
 import pwDashCardLight from "@/assets/templates/pennyweight-dashboard/card-light.webp";
 import pwDashDesktopDark from "@/assets/templates/pennyweight-dashboard/desktop-dark.webp";
@@ -133,14 +109,6 @@ import peopleKitTimeOffDark from "@/assets/templates/people-dashboard-kit/page-t
 import peopleKitTimeOffLight from "@/assets/templates/people-dashboard-kit/page-time-off-light.webp";
 import peopleKitTimesheetsDark from "@/assets/templates/people-dashboard-kit/page-timesheets-dark.webp";
 import peopleKitTimesheetsLight from "@/assets/templates/people-dashboard-kit/page-timesheets-light.webp";
-import plumblineCard from "@/assets/templates/plumbline/card-light.webp";
-import plumblineDesktop from "@/assets/templates/plumbline/desktop-light.webp";
-import plumblineMobile from "@/assets/templates/plumbline/mobile-light.webp";
-import plumblineCustomers from "@/assets/templates/plumbline/page-customers-light.webp";
-import plumblineIntegrations from "@/assets/templates/plumbline/page-integrations-light.webp";
-import plumblineJournal from "@/assets/templates/plumbline/page-journal-light.webp";
-import plumblinePricing from "@/assets/templates/plumbline/page-pricing-light.webp";
-import plumblineProduct from "@/assets/templates/plumbline/page-product-light.webp";
 import portfolioCardDark from "@/assets/templates/portfolio/card-dark.webp";
 import portfolioCardLight from "@/assets/templates/portfolio/card-light.webp";
 import portfolioDesktopDark from "@/assets/templates/portfolio/desktop-dark.webp";
@@ -203,22 +171,6 @@ import ringwiseCampaignsDark from "@/assets/templates/ringwise/page-campaigns-da
 import ringwiseCampaignsLight from "@/assets/templates/ringwise/page-campaigns-light.webp";
 import ringwiseLiveDark from "@/assets/templates/ringwise/page-live-dark.webp";
 import ringwiseLiveLight from "@/assets/templates/ringwise/page-live-light.webp";
-import shimstockCardDark from "@/assets/templates/shimstock/card-dark.webp";
-import shimstockCardLight from "@/assets/templates/shimstock/card-light.webp";
-import shimstockDesktopDark from "@/assets/templates/shimstock/desktop-dark.webp";
-import shimstockDesktopLight from "@/assets/templates/shimstock/desktop-light.webp";
-import shimstockMobileDark from "@/assets/templates/shimstock/mobile-dark.webp";
-import shimstockMobileLight from "@/assets/templates/shimstock/mobile-light.webp";
-import shimstockCustomersDark from "@/assets/templates/shimstock/page-customers-dark.webp";
-import shimstockCustomersLight from "@/assets/templates/shimstock/page-customers-light.webp";
-import shimstockEnterpriseDark from "@/assets/templates/shimstock/page-enterprise-dark.webp";
-import shimstockEnterpriseLight from "@/assets/templates/shimstock/page-enterprise-light.webp";
-import shimstockPricingDark from "@/assets/templates/shimstock/page-pricing-dark.webp";
-import shimstockPricingLight from "@/assets/templates/shimstock/page-pricing-light.webp";
-import shimstockProductDark from "@/assets/templates/shimstock/page-product-dark.webp";
-import shimstockProductLight from "@/assets/templates/shimstock/page-product-light.webp";
-import shimstockStartupsDark from "@/assets/templates/shimstock/page-startups-dark.webp";
-import shimstockStartupsLight from "@/assets/templates/shimstock/page-startups-light.webp";
 import shipkinCardDark from "@/assets/templates/shipkin/card-dark.webp";
 import shipkinCardLight from "@/assets/templates/shipkin/card-light.webp";
 import shipkinDesktopDark from "@/assets/templates/shipkin/desktop-dark.webp";
@@ -249,14 +201,6 @@ import saasDesktopDark from "@/assets/templates/simplistic-saas/desktop-dark.web
 import saasDesktopLight from "@/assets/templates/simplistic-saas/desktop-light.webp";
 import saasMobileDark from "@/assets/templates/simplistic-saas/mobile-dark.webp";
 import saasMobileLight from "@/assets/templates/simplistic-saas/mobile-light.webp";
-import switchgrassCard from "@/assets/templates/switchgrass/card-light.webp";
-import switchgrassDesktop from "@/assets/templates/switchgrass/desktop-light.webp";
-import switchgrassMobile from "@/assets/templates/switchgrass/mobile-light.webp";
-import switchgrassAbout from "@/assets/templates/switchgrass/page-about-light.webp";
-import switchgrassNotes from "@/assets/templates/switchgrass/page-notes-light.webp";
-import switchgrassPlatform from "@/assets/templates/switchgrass/page-platform-light.webp";
-import switchgrassPricing from "@/assets/templates/switchgrass/page-pricing-light.webp";
-import switchgrassSiteStudies from "@/assets/templates/switchgrass/page-site-studies-light.webp";
 import tansyCardDark from "@/assets/templates/tansy/card-dark.webp";
 import tansyCardLight from "@/assets/templates/tansy/card-light.webp";
 import tansyDesktopDark from "@/assets/templates/tansy/desktop-dark.webp";
@@ -295,22 +239,6 @@ import tradingKitScreenerDark from "@/assets/templates/trading-dashboard-kit/pag
 import tradingKitScreenerLight from "@/assets/templates/trading-dashboard-kit/page-screener-light.webp";
 import tradingKitTradeDark from "@/assets/templates/trading-dashboard-kit/page-trade-dark.webp";
 import tradingKitTradeLight from "@/assets/templates/trading-dashboard-kit/page-trade-light.webp";
-import treadleCard from "@/assets/templates/treadle/card-light.webp";
-import treadleDesktop from "@/assets/templates/treadle/desktop-light.webp";
-import treadleMobile from "@/assets/templates/treadle/mobile-light.webp";
-import treadleAbout from "@/assets/templates/treadle/page-about-light.webp";
-import treadleBlog from "@/assets/templates/treadle/page-blog-light.webp";
-import treadleCareers from "@/assets/templates/treadle/page-careers-light.webp";
-import treadleCaseStudies from "@/assets/templates/treadle/page-case-studies-light.webp";
-import treadleContact from "@/assets/templates/treadle/page-contact-light.webp";
-import windowseatCard from "@/assets/templates/windowseat/card-light.webp";
-import windowseatDesktop from "@/assets/templates/windowseat/desktop-light.webp";
-import windowseatMobile from "@/assets/templates/windowseat/mobile-light.webp";
-import windowseatAbout from "@/assets/templates/windowseat/page-about-light.webp";
-import windowseatCareers from "@/assets/templates/windowseat/page-careers-light.webp";
-import windowseatJournal from "@/assets/templates/windowseat/page-journal-light.webp";
-import windowseatPricing from "@/assets/templates/windowseat/page-pricing-light.webp";
-import windowseatProduct from "@/assets/templates/windowseat/page-product-light.webp";
 import { PRO_PRICING_PATH } from "@/lib/pro";
 import { formatUsd } from "@/lib/service-pricing";
 import { kitCheckoutUrl, templateCheckoutUrl } from "@/lib/site-config";
@@ -431,163 +359,19 @@ export interface SiteTemplate {
    * until the flag is removed.
    */
   hidden?: boolean;
+  /**
+   * When it was taken off sale, to the minute. Set only on the ones in
+   * lib/billing/off-sale-templates.ts, which their owners can still download.
+   */
+  offSaleAt?: string;
 }
 
 /** The same capture in light and dark, for a template with one fixed look. */
-function oneLook(image: StaticImageData): ThemedImage {
+export function oneLook(image: StaticImageData): ThemedImage {
   return { light: image, dark: image };
 }
 
 const ALL_TEMPLATES: SiteTemplate[] = [
-  {
-    slug: "treadle",
-    name: "Treadle",
-    summary:
-      "A 25-page website for a firm that builds AI agents for office work, with a headline set across an old foundry painting and a sewing machine you run by pushing its treadle",
-    price: 229,
-    soloOnly: true,
-    pages: 25,
-    categories: ["agency", "ai"],
-    released: "2026-12-24",
-    updated: "2026-12-24",
-    releasedAt: "2026-12-24T12:30:00Z",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
-    sections: [
-      "Home",
-      "Case studies",
-      "Case study",
-      "Notes",
-      "Note",
-      "About",
-      "Careers",
-      "Job opening",
-      "Contact",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "25 pages: six case studies, eight notes, three job openings, about, contact, and legal pages.",
-      "A sewing machine drawn in code that you run by pushing its treadle, and a thread that sews itself down the page as you scroll.",
-      "An order you can play step by step, from the voicemail to the truck, and a phone queue where each item can be approved, held, or undone.",
-      "A calculator with two sliders for what the paperwork costs today, pricing with a switch between one payment and six, and three forms that check their fields, ready for your own endpoint.",
-      "Every word comes from the files in config/ and content/. The paintings are public domain, with each source listed, and the fonts are open.",
-      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name, menu, and company numbers in config/site.ts, the text, team, and case studies in content/, the pictures in public/images, and the colors at the top of app/globals.css.",
-    screenshots: {
-      card: oneLook(treadleCard),
-      desktop: oneLook(treadleDesktop),
-      mobile: oneLook(treadleMobile),
-    },
-    pageShots: [
-      { name: "Case studies", image: oneLook(treadleCaseStudies) },
-      { name: "About", image: oneLook(treadleAbout) },
-      { name: "Notes", image: oneLook(treadleBlog) },
-      { name: "Careers", image: oneLook(treadleCareers) },
-      { name: "Contact", image: oneLook(treadleContact) },
-    ],
-    previewUrl: "https://treadle.cortexcn.dev",
-  },
-  {
-    slug: "switchgrass",
-    name: "Switchgrass",
-    summary:
-      "A 20-page website for software that finds land where the power grid has room, with an engraved landscape in the hero that lights up the parcels you could build on",
-    price: 259,
-    soloOnly: true,
-    pages: 20,
-    categories: ["saas", "ai"],
-    released: "2026-12-23",
-    updated: "2026-12-23",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
-    sections: [
-      "Home",
-      "Platform",
-      "Pricing",
-      "Site studies",
-      "Site study",
-      "Notes",
-      "Note",
-      "About",
-      "Contact",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "20 pages: a platform page, pricing, six site studies, five notes, about, contact, and legal pages.",
-      "A landscape in the hero drawn in short engraved lines, in code, with a power line crossing it. Parcels with room on the grid light up under the pointer, on a tap, or as you scroll.",
-      "A county map with layers you can switch, a project size to choose, and a ranked list of parcels, drawn from numbers you edit in one file.",
-      "Pricing with a monthly and yearly switch, a three-slider cost calculator, and a full comparison table.",
-      "Every word comes from the files in config/ and content/. The old maps and prints are public domain, with each source listed, and the fonts are open.",
-      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name and menus in config/site.ts, the text and the example county in content/, the pictures in public/images, and the colors at the top of app/globals.css.",
-    screenshots: {
-      card: oneLook(switchgrassCard),
-      desktop: oneLook(switchgrassDesktop),
-      mobile: oneLook(switchgrassMobile),
-    },
-    pageShots: [
-      { name: "Platform", image: oneLook(switchgrassPlatform) },
-      { name: "Site studies", image: oneLook(switchgrassSiteStudies) },
-      { name: "Pricing", image: oneLook(switchgrassPricing) },
-      { name: "Notes", image: oneLook(switchgrassNotes) },
-      { name: "About", image: oneLook(switchgrassAbout) },
-    ],
-    previewUrl: "https://switchgrass.cortexcn.dev",
-  },
-  {
-    slug: "counterfoil",
-    name: "Counterfoil",
-    summary:
-      "A 23-page website for software that answers quote requests and follows them up, with a quote ticket in the hero whose stub tears off as it is sent",
-    price: 239,
-    soloOnly: true,
-    pages: 23,
-    categories: ["saas", "ai"],
-    released: "2026-12-23",
-    updated: "2026-12-23",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
-    sections: [
-      "Home",
-      "Features",
-      "Feature",
-      "Pricing",
-      "Customer stories",
-      "Customer story",
-      "Blog",
-      "Blog post",
-      "About",
-      "Contact",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "23 pages: features with a page for each of three, pricing, four customer stories, a blog with seven posts, about, contact, and legal pages.",
-      "A quote ticket in the hero that tears along its perforation when it is sent. The stub stays on a rail and turns to won or lost.",
-      "Product screens built in HTML and CSS for reading a request, pricing a line, and following up, so there are no screenshots to replace. Totals add up from the lines you edit.",
-      "Pricing with a slider that sizes the plan, and a full comparison table.",
-      "Every word comes from the files in config/ and content/. The pictures are public domain or CC0, with each source listed, and the fonts are open.",
-      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name and menus in config/site.ts, the text and the quotes on the tickets in content/, the pictures in public/images, and the colors at the top of app/globals.css.",
-    screenshots: {
-      card: oneLook(counterfoilCard),
-      desktop: oneLook(counterfoilDesktop),
-      mobile: oneLook(counterfoilMobile),
-    },
-    pageShots: [
-      { name: "Features", image: oneLook(counterfoilFeatures) },
-      { name: "Customers", image: oneLook(counterfoilCustomers) },
-      { name: "Pricing", image: oneLook(counterfoilPricing) },
-      { name: "Blog", image: oneLook(counterfoilBlog) },
-      { name: "About", image: oneLook(counterfoilAbout) },
-    ],
-    previewUrl: "https://counterfoil.cortexcn.dev",
-  },
   {
     slug: "shiplap",
     name: "Shiplap",
@@ -710,278 +494,6 @@ const ALL_TEMPLATES: SiteTemplate[] = [
       },
     ],
     previewUrl: "https://pennyweight-dashboard.cortexcn.dev",
-  },
-  {
-    slug: "windowseat",
-    name: "Windowseat",
-    summary:
-      "A calm, 22-page website for software that takes the paperwork off senior living homes, with museum paintings and window light that moves with the time of day",
-    price: 249,
-    soloOnly: true,
-    pages: 22,
-    categories: ["saas", "ai"],
-    released: "2026-12-23",
-    updated: "2026-12-23",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "TypeScript"],
-    sections: [
-      "Home",
-      "Product",
-      "Pricing",
-      "Journal",
-      "Journal post",
-      "Changelog",
-      "About",
-      "Careers",
-      "Role",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "22 pages: product, pricing, a journal with nine posts, a changelog, about, a careers page with a page and an application form for each of four roles, and legal pages.",
-      "Soft window light falls across the page and follows the visitor's own time of day, from early morning to evening. Set it to one hour if you prefer.",
-      "Product screens built in HTML and CSS, such as the morning handover and the family letter, so there are no screenshots to replace.",
-      "Pricing with a resident slider, a monthly and yearly switch, and a full comparison table.",
-      "Every word comes from the files in config/ and content/. The paintings are public domain, with each source listed, and the fonts are open.",
-      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name and menus in config/site.ts, the text in content/, the paintings in public/images, and the colors at the top of app/globals.css.",
-    screenshots: {
-      card: oneLook(windowseatCard),
-      desktop: oneLook(windowseatDesktop),
-      mobile: oneLook(windowseatMobile),
-    },
-    pageShots: [
-      { name: "Product", image: oneLook(windowseatProduct) },
-      { name: "Pricing", image: oneLook(windowseatPricing) },
-      { name: "Journal", image: oneLook(windowseatJournal) },
-      { name: "About", image: oneLook(windowseatAbout) },
-      { name: "Careers", image: oneLook(windowseatCareers) },
-    ],
-    previewUrl: "https://windowseat.cortexcn.dev",
-  },
-  {
-    slug: "shimstock",
-    name: "Shimstock",
-    summary:
-      "A 24-page website for teams that build hardware, with a drone that assembles itself as you scroll, part drawings made in code, and a light and a dark mode",
-    price: 229,
-    soloOnly: true,
-    pages: 24,
-    categories: ["saas"],
-    released: "2026-12-23",
-    updated: "2026-12-23",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
-    sections: [
-      "Home",
-      "Product",
-      "Startups",
-      "Enterprise",
-      "Customers",
-      "Customer story",
-      "Pricing",
-      "Blog",
-      "Blog post",
-      "Changelog",
-      "About",
-      "Contact",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "24 pages: product, startups, enterprise, six customer stories, pricing, a blog with six posts, a changelog, about, contact, and legal pages.",
-      "A drone drawn in code that comes together part by part as the visitor scrolls, and stops when a supplier quotes the wrong revision.",
-      "Technical drawings of parts made as SVG components, so they stay sharp and follow the theme colors.",
-      "Product screens built in HTML and CSS from rows you edit: a parts tree, a build board, orders on hold, and test results.",
-      "Every word comes from the files in config/ and content/. Add a story or a post to its list and the page, the card, and the next link appear.",
-      "Light and dark mode, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name and menus in config/site.ts, the text and sample parts in content/, and the light and dark colors at the top of app/globals.css.",
-    screenshots: {
-      card: { light: shimstockCardLight, dark: shimstockCardDark },
-      desktop: { light: shimstockDesktopLight, dark: shimstockDesktopDark },
-      mobile: { light: shimstockMobileLight, dark: shimstockMobileDark },
-    },
-    pageShots: [
-      {
-        name: "Product",
-        image: { light: shimstockProductLight, dark: shimstockProductDark },
-      },
-      {
-        name: "Startups",
-        image: { light: shimstockStartupsLight, dark: shimstockStartupsDark },
-      },
-      {
-        name: "Enterprise",
-        image: {
-          light: shimstockEnterpriseLight,
-          dark: shimstockEnterpriseDark,
-        },
-      },
-      {
-        name: "Customers",
-        image: { light: shimstockCustomersLight, dark: shimstockCustomersDark },
-      },
-      {
-        name: "Pricing",
-        image: { light: shimstockPricingLight, dark: shimstockPricingDark },
-      },
-    ],
-    previewUrl: "https://shimstock.cortexcn.dev",
-  },
-  {
-    slug: "pennyweight",
-    name: "Pennyweight",
-    summary:
-      "A 33-page website for a company spending product where people and AI agents both have cards, with a balance scale in the hero that weighs each purchase",
-    price: 279,
-    soloOnly: true,
-    pages: 33,
-    categories: ["saas", "ai"],
-    released: "2026-12-23",
-    updated: "2026-12-23",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
-    sections: [
-      "Home",
-      "Feature",
-      "Solution",
-      "Integrations",
-      "Customer stories",
-      "Customer story",
-      "Pricing",
-      "Blog",
-      "Blog post",
-      "About",
-      "Contact",
-      "Sign up and log in",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "33 pages: three feature pages, two solution pages, eight customer stories, a blog with eight posts, integrations, pricing, about, contact, sign-up, log-in, and legal pages.",
-      "A balance scale in the hero: pick a purchase and it swings against what is left in the budget, from amounts you edit in one file.",
-      "Product screens built in HTML and CSS for agent cards, bills, and month-end close, so there are no screenshots to replace.",
-      "Search and category filters on the blog and integrations pages, and forms that check their fields, ready for your own endpoint.",
-      "Every word comes from the files in config/ and content/. The pictures are public domain or CC0, with each source listed, and the fonts are open.",
-      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name and menus in config/site.ts, the text and the purchases on the scale in content/, and the colors at the top of app/globals.css.",
-    screenshots: {
-      card: oneLook(pennyweightCard),
-      desktop: oneLook(pennyweightDesktop),
-      mobile: oneLook(pennyweightMobile),
-    },
-    pageShots: [
-      { name: "Integrations", image: oneLook(pennyweightIntegrations) },
-      { name: "Stories", image: oneLook(pennyweightStories) },
-      { name: "Pricing", image: oneLook(pennyweightPricing) },
-      { name: "About", image: oneLook(pennyweightAbout) },
-      { name: "Blog", image: oneLook(pennyweightBlog) },
-    ],
-    previewUrl: "https://pennyweight.cortexcn.dev",
-  },
-  {
-    slug: "makegood",
-    name: "Makegood",
-    summary:
-      "A warm, 20-page website for an AI agent that wins back denied health insurance claims, with a claim slip in the hero that turns from Denied to Paid",
-    price: 199,
-    soloOnly: true,
-    pages: 20,
-    categories: ["ai", "saas"],
-    released: "2026-12-23",
-    updated: "2026-12-23",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
-    sections: [
-      "Home",
-      "Workflows",
-      "Workflow",
-      "Pricing",
-      "Blog",
-      "Blog post",
-      "Contact",
-      "Waitlist",
-      "Thank you",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "20 pages: a workflows page with three workflow pages, pricing, a blog with eight posts, contact, a waitlist, a thank-you page, and legal pages.",
-      "A claim slip in the hero that plays through sample claims from Denied to Paid. Give it your own list, and visitors can pause it.",
-      "Three demos visitors can use: read an appeal letter with its sources and approve it, complete a prior authorization, and check payments against the contract.",
-      "Pricing with a full comparison table, a blog filter, and forms that check their fields, ready for your own endpoint.",
-      "Every word comes from the files in config/ and content/. The paintings are CC0, with each source listed, and the fonts are open.",
-      "One light look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name and links in config/site.ts, the text and sample claims in content/, and the colors at the top of app/globals.css.",
-    screenshots: {
-      card: oneLook(makegoodCard),
-      desktop: oneLook(makegoodDesktop),
-      mobile: oneLook(makegoodMobile),
-    },
-    pageShots: [
-      { name: "Workflows", image: oneLook(makegoodWorkflows) },
-      { name: "Pricing", image: oneLook(makegoodPricing) },
-      { name: "Blog", image: oneLook(makegoodBlog) },
-      { name: "Contact", image: oneLook(makegoodContact) },
-      { name: "Waitlist", image: oneLook(makegoodWaitlist) },
-    ],
-    previewUrl: "https://makegood.cortexcn.dev",
-  },
-  {
-    slug: "plumbline",
-    name: "Plumbline",
-    summary:
-      "A dark, 20-page website for a product that tracks what AI agent runs cost and whether they finished the job, with its dashboard drawn in the hero",
-    price: 180,
-    soldAlone: true,
-    pages: 20,
-    categories: ["saas", "ai"],
-    released: "2026-12-22",
-    updated: "2026-12-22",
-    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Motion", "TypeScript"],
-    sections: [
-      "Home",
-      "Product",
-      "Customers",
-      "Integrations",
-      "Pricing",
-      "Journal",
-      "Journal post",
-      "Changelog",
-      "About",
-      "Careers",
-      "Contact",
-      "Sign in",
-      "Privacy and terms",
-      "404",
-    ],
-    features: [
-      "20 pages from one design: product, customers, integrations, pricing, a journal with seven posts, a changelog, careers, contact, sign-in, and legal pages.",
-      "Product screens built in HTML and CSS, not screenshots. The dashboard adds its totals up from the agent rows, so you change the rows and the rest follows.",
-      "Every word, plan, quote, and number comes from the files in config/ and content/, so you never open a component to change text.",
-      "Pricing with a billing switch and a full comparison table, and forms that check their fields, ready for your own endpoint.",
-      "Public domain artwork with every source and license listed, and open fonts, so there is nothing else to license.",
-      "One dark look, laid out for phones and desktops, with reduced motion respected. Builds as a Next.js app or a static site for any host.",
-    ],
-    customize:
-      "Change the name and menus in config/site.ts, the text in content/, the sample numbers in content/demo.ts, and the colors in app/globals.css.",
-    screenshots: {
-      card: oneLook(plumblineCard),
-      desktop: oneLook(plumblineDesktop),
-      mobile: oneLook(plumblineMobile),
-    },
-    pageShots: [
-      { name: "Product", image: oneLook(plumblineProduct) },
-      { name: "Customers", image: oneLook(plumblineCustomers) },
-      { name: "Pricing", image: oneLook(plumblinePricing) },
-      { name: "Integrations", image: oneLook(plumblineIntegrations) },
-      { name: "Journal", image: oneLook(plumblineJournal) },
-    ],
-    previewUrl: "https://plumbline.cortexcn.dev",
   },
   {
     slug: "holdfast",
