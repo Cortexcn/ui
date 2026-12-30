@@ -80,4 +80,4 @@ Please read the [contributing guide](./CONTRIBUTING.md). Report security problem
 
 Licensed under the [MIT license](./LICENSE), except the items listed in [NOTICE.md](./NOTICE.md), which keep their original licenses.
 
-A product by Cortexcn. Building in public at [@SyedMoin](https://x.com/SyedMoin).
+A product by Cortexcn. Building in public at [@moinbuilds](https://x.com/moinbuilds).

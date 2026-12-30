@@ -4,15 +4,15 @@ import { cn } from "@/lib/utils";
 
 /** Where the work is shared as it happens. The handle matches the URL. */
 export const BUILD_IN_PUBLIC = {
-  handle: "@SyedMoin",
-  url: "https://x.com/SyedMoin",
+  handle: "@moinbuilds",
+  url: "https://x.com/moinbuilds",
 };
 
 const linkClassName =
   "font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary";
 
 /**
- * "Built by Syed Moinuddin", "Building in public at @SyedMoin", and the live
+ * "Built by Syed Moinuddin", "Building in public at @moinbuilds", and the live
  * status badge, for the footers.
  */
 export function ProductCredit({ className }: { className?: string }) {

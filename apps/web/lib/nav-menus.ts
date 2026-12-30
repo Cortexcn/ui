@@ -369,8 +369,8 @@ function resourcesMenu(): NavMenu {
       links: [
         { label: "llms.txt", href: "/llms.txt", icon: "IconCodeLines" },
         {
-          label: "X (@SyedMoin)",
-          href: "https://x.com/SyedMoin",
+          label: "X (@moinbuilds)",
+          href: "https://x.com/moinbuilds",
           icon: "IconTwitter",
         },
         { label: "Client work", href: "/services", icon: "IconSuitcaseWork" },

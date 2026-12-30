@@ -50,7 +50,7 @@ export const AUTHOR = {
 };
 
 /** The X account credited on large cards. */
-export const X_HANDLE = "@SyedMoin";
+export const X_HANDLE = "@moinbuilds";
 
 /** Square brand mark (356 x 356), crawlable, for structured data. */
 export const LOGO_URL = `${SITE_URL}/img/cortexcn/icon-light.png`;
