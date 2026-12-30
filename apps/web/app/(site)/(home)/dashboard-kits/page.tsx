@@ -31,7 +31,7 @@ const KITS = DASHBOARDS.filter((kit) => !isDirectTemplate(kit));
 const APPS = DASHBOARDS.filter(isDirectTemplate);
 
 const DESCRIPTION =
-  "Complete dashboards for Next.js, built from Cortexcn components. Each kit has every page, a typed data model, a demo workspace, and tests, so you swap in your data and ship it as your product's dashboard.";
+  "Complete dashboards for Next.js, from invoicing and trading to databases and online courses. Each one has every page, typed sample data, and tests, so you swap in your data and ship it as your product's dashboard.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dashboard kits for Next.js",
@@ -131,7 +131,7 @@ export default function DashboardKitsPage() {
             className="font-semibold text-xl tracking-tight"
             id="included-title"
           >
-            In every kit below
+            In every Cortexcn kit
           </h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {INCLUDED.map((item) => (

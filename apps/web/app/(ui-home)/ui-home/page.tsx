@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import { CtaSection } from "@/components/ui-home/cta-section";
 import { CustomWorkSection } from "@/components/ui-home/custom-work-section";
 import { FaqSection } from "@/components/ui-home/faq-section";
@@ -7,7 +8,7 @@ import { HomeMcpSection } from "@/components/ui-home/home-mcp-section";
 import { HomeNextSection } from "@/components/ui-home/home-next-section";
 import { HomeProductsSection } from "@/components/ui-home/home-products-section";
 import { InsightsSection } from "@/components/ui-home/insights-section";
-import { pageMetadata } from "@/lib/seo";
+import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { LIBRARY_HOME_ROUTE } from "@/lib/site-url";
 
 /** The Insights section's traffic numbers refresh every 30 minutes. */
@@ -33,6 +34,7 @@ export const metadata = pageMetadata({
 export default function LibraryHomePage() {
   return (
     <main className="flex flex-col">
+      <JsonLd data={homeJsonLd()} />
       <HeroSection />
       <HomeProductsSection />
       <HomeMcpSection />

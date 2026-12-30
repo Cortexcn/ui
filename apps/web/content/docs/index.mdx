@@ -1,67 +1,58 @@
 ---
 title: Introduction
-description: Cortexcn is a set of beautifully designed components and a code distribution platform. Works with your favorite React frameworks and AI models. Open Code.
+description: Cortexcn is a registry of charts, animated components, blocks, and backgrounds for React and shadcn/ui. Install one with a single command and the source file is yours.
 ---
 
-**This is not a component library you install. It is code you own and build on.**
+Cortexcn is a registry for projects that already use shadcn/ui, or could. It adds the parts shadcn/ui leaves to you: charts, motion, WebGL backgrounds, AI interfaces, and whole page sections. Each one arrives as a source file in your repo, so you can read it, change it, and keep it.
 
-You know how most traditional component libraries work: you install a package from npm, import the components, and use them in your app.
+## What is in it
 
-This approach works well until you need to customize a component to fit your design system or need one that isn't included in the library. **Often, you end up wrapping library components, writing workarounds to override styles, or mixing components from different libraries with incompatible APIs.**
+| Family | What you find there | Start here |
+| --- | --- | --- |
+| Charts | Area, bar, candlestick, sankey, sunburst, choropleth, and more, built from small parts you combine | [Charts](/docs/charts) |
+| Cortex | Originals such as Gooey Nav, Number Ticker, Payout Split, and Usage Receipt | [Cortex](/docs/cortex) |
+| Backgrounds | Animated WebGL scenes for heroes and sections | [Backgrounds](/docs/backgrounds) |
+| Components | The shadcn/ui set in the Cortexcn theme | [Components](/docs/components) |
+| Blocks | Finished page sections, dashboards, and AI chat pieces | [Blocks](/blocks) |
 
-This is what Cortexcn aims to solve. It is built around the following principles:
+The components and many of the blocks are free under the MIT license. The charts, the Cortex originals, the backgrounds, and the blocks marked Pro need a [Cortexcn Pro](https://www.cortexcn.dev/pro) license, paid once. Every page shows a live preview, so you can see a piece before you decide.
 
-- **Open Code:** The top layer of your component code is open for modification.
-- **Composition:** Every component uses a common, composable interface, making them predictable.
-- **Distribution:** A shadcn registry and a single CLI command bring components into any project.
-- **Beautiful Defaults:** Carefully chosen default styles, so you get great design out of the box.
-- **AI-Ready:** Open code for LLMs to read, understand, and improve.
+## Add your first component
 
-## Open Code
+You need a React project with Tailwind CSS and a `components.json` file, which `shadcn init` creates.
 
-Cortexcn hands you the actual component code. You have full control to customize and extend the components to your needs. This means:
+```bash
+npx shadcn@latest add @cortexcn/feature-bento-grid-01
+```
 
-- **Full Transparency:** You see exactly how each component is built.
-- **Easy Customization:** Modify any part of a component to fit your design and functionality requirements.
-- **AI Integration:** Access to the code makes it straightforward for LLMs to read, understand, and even improve your components.
+The command writes the block to your components folder, with the parts and packages it needs. Cortexcn is in the [shadcn registry directory](https://ui.shadcn.com/docs/directory), so there is nothing to set up first. [Installation](/docs/installation) covers new projects, Pro items, and other package managers.
 
-_In a typical library, if you need to change a component's behavior, you have to override styles or wrap the component. With Cortexcn, you edit the component code directly._
+## How the code is written
+
+- **Small parts, one parent.** A chart is a parent with its axes, grid, tooltip, and series as children. Leave out what you don't need and the rest still works.
+- **Your theme decides the look.** Colors, corners, and fonts come from the CSS variables shadcn/ui uses. Change them once and every component follows, in light and dark mode. See [Theming](/docs/theming).
+- **Nothing hidden.** Behind the file you get are open libraries such as `motion`, `d3`, `@visx`, and `three`, and you update them like any other package.
 
 <Accordions type="single">
-  <Accordion title="How do I pull upstream updates in an Open Code approach?">
+  <Accordion title="How do I get a newer version of a component?">
 
-Cortexcn components are built on well-maintained libraries such as `motion`, `d3`, and `@visx`. The core of your app receives fixes when you update those dependencies.
+Run the same `add` command again. The CLI asks before it overwrites a file you changed, so commit first and compare the two versions in your diff.
 
-The topmost layer, the one closest to your design system, is not coupled to the implementation of any library. It stays open for modification. When a component gets a new version, run the add command again and review the changes in your diff before you keep them.
+  </Accordion>
+  <Accordion title="Can I use it with an AI coding agent?">
+
+Yes. The [MCP server](/mcp-server) lets Claude Code, Codex, Cursor, and other agents search the registry and install from it. Every docs page also has a plain Markdown copy: add `.md` to its address.
+
+  </Accordion>
+  <Accordion title="Is it an alternative to shadcn/ui?">
+
+No, it builds on it. If you only need buttons, forms, and dialogs, shadcn/ui alone is enough. Cortexcn is for when you want a finished section, a chart, or an animated piece on top.
 
   </Accordion>
 </Accordions>
 
-## Composition
+## Where to go next
 
-Every component in Cortexcn shares a common, composable interface. **If a component does not exist, we build it, make it composable, and adjust its style to match and work with the rest of the design system.**
-
-_A shared, composable interface means it's predictable for both your team and LLMs. You are not learning a different API for every new component._
-
-## Distribution
-
-Cortexcn is also a code distribution system. It publishes every component to a registry that follows the shadcn registry schema, and you install components with the shadcn CLI.
-
-- **Schema:** A flat-file structure that defines each component, its dependencies, and its files.
-- **CLI:** A command-line tool that installs components and their dependencies into your project.
-
-_Cortexcn is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory), so `npx shadcn@latest add @cortexcn/<component>` works in any shadcn project with no setup. See [Installation](/docs/installation)._
-
-## Beautiful Defaults
-
-Cortexcn comes with a growing collection of components that have carefully chosen default styles. They are designed to look good on their own and to work well together as a consistent system:
-
-- **Good Out of the Box:** Your UI has a clean and minimal look without extra work.
-- **Unified Design:** Components naturally fit with one another. Each component is built to match the others, keeping your UI consistent.
-- **Easily Customizable:** Styles come from CSS variables and Tailwind classes, so it's simple to override and extend the defaults.
-
-## AI-Ready
-
-The design of Cortexcn makes it easy for AI tools to work with your code. Its open code and consistent API allow AI models to read, understand, and even generate new components.
-
-_An AI model can learn how your components work and suggest improvements or even create new components that integrate with your existing design._
+- [Install Cortexcn](/docs/installation) in a new or existing project.
+- Look through the [charts](/charts/area-chart) or the [blocks](/blocks).
+- Start from a whole [website or dashboard template](/templates).

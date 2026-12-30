@@ -50,6 +50,32 @@ function docsCrumbs(slugs: string[], title: string, url: string): Crumb[] {
   return crumbs;
 }
 
+/** What a component page is, by family, for its title in search results. */
+const TITLE_SUFFIX: Record<string, string> = {
+  Components: "shadcn/ui component for React",
+  Cortex: "animated React component for shadcn/ui",
+  Backgrounds: "animated React background for shadcn/ui",
+};
+
+const CHART_RE = /chart/i;
+
+/**
+ * A docs page's title for search engines, which says what it is as well as
+ * its name: "Button - shadcn/ui component for React", or "Sankey Chart for
+ * React and shadcn/ui".
+ */
+function searchTitle(title: string, url: string) {
+  const family = componentGroupOf(url);
+  if (!family || family.href === url) {
+    return title;
+  }
+  if (family.name === "Charts") {
+    const name = CHART_RE.test(title) ? title : `${title} chart`;
+    return `${name} for React and shadcn/ui`;
+  }
+  return `${title} - ${TITLE_SUFFIX[family.name]}`;
+}
+
 /**
  * What a docs page is shared with. The card is labeled with the page's
  * folder, such as "Docs / Cortex", and a component page shows its install
@@ -221,8 +247,12 @@ export async function generateMetadata(props: {
     notFound();
   }
 
+  const share = docsShare(params.slug ?? [], page);
   const metadata = pageMetadata({
-    ...docsShare(params.slug ?? [], page),
+    ...share,
+    title: searchTitle(share.title, page.url),
+    // The card keeps the short name.
+    image: { ...share.image, title: share.title },
     type: "article",
   });
   return {

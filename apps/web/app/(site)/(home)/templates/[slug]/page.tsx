@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { PRO_PRICING_PATH } from "@/lib/pro";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { formatUsd, PRO_LICENSE_PRICE } from "@/lib/service-pricing";
 import { PRICING_PATH } from "@/lib/site-config";
 import {
@@ -43,6 +43,7 @@ import {
   templatePartCount,
   templatePriceLabel,
 } from "@/lib/site-templates";
+import { DOCS_URL } from "@/lib/site-url";
 import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
 import { cn } from "@/lib/utils";
 
@@ -92,11 +93,17 @@ function howToGet(template: SiteTemplate) {
   return `${templatePriceLabel(template)} once, for as many sites as you like.`;
 }
 
-/** "Data Checks template for Next.js", or "Project Dashboard Kit for Next.js". */
+/**
+ * "Data Checks template for Next.js", "Project Dashboard Kit for Next.js", or
+ * "Sluicebase dashboard for Next.js".
+ */
 function templateTitle(template: SiteTemplate) {
-  return isDashboardKit(template)
+  if (!isDashboardKit(template)) {
+    return `${template.name} template for Next.js`;
+  }
+  return template.name.includes("Dashboard")
     ? `${template.name} for Next.js`
-    : `${template.name} template for Next.js`;
+    : `${template.name} dashboard for Next.js`;
 }
 
 /** What kind of site it is, for the Specs list. */
@@ -231,6 +238,24 @@ function ActionBar({ template }: { template: SiteTemplate }) {
   );
 }
 
+/** The price for search engines, on templates that can be had without Pro. */
+function PriceData({ template }: { template: SiteTemplate }) {
+  if (isProTemplate(template) && !isSoldAlone(template)) {
+    return null;
+  }
+  return (
+    <JsonLd
+      data={productJsonLd({
+        name: templateTitle(template),
+        description: `${template.summary}.`,
+        path: `/templates/${template.slug}`,
+        image: [new URL(template.screenshots.card.light.src, DOCS_URL).href],
+        price: template.price,
+      })}
+    />
+  );
+}
+
 export default async function TemplatePage({ params }: TemplatePageProps) {
   const template = getSiteTemplate((await params).slug);
   if (!template) {
@@ -289,6 +314,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
           { name: template.name, path: `/templates/${template.slug}` },
         ])}
       />
+      <PriceData template={template} />
 
       <section className="container mx-auto flex w-full flex-col gap-6 pt-10 pb-6 md:pt-14">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">

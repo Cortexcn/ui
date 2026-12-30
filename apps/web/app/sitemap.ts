@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOCK_CATEGORIES } from "@/blocks/categories";
 import { validChartSlugs } from "@/components/charts/chart-slugs";
+import { CHANGELOG } from "@/lib/changelog";
 import { SITE_TEMPLATES } from "@/lib/site-templates";
 import {
   canonicalUrlFor,
@@ -18,9 +19,14 @@ import { WORK } from "@/lib/work";
  * All three hosts belong to the same Search Console domain property, and
  * each host's robots.txt names this sitemap, so one sitemap can list them
  * all. Redirects such as /charts, /playground, and ui.cortexcn.dev/ are left
- * out. `lastmod` is omitted rather
- * than guessed, since Google only trusts it when it is accurate.
+ * out. `lastmod` is set only where the date is known, on the templates and the
+ * changelog, since Google only trusts it when it is accurate.
  */
+const NEWEST_TEMPLATE = SITE_TEMPLATES.reduce(
+  (newest, { updated }) => (updated > newest ? updated : newest),
+  "",
+);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
@@ -32,7 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     { url: `${DOCS_URL}/blocks`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${DOCS_URL}/changelog`, changeFrequency: "weekly", priority: 0.6 },
+    {
+      url: `${DOCS_URL}/changelog`,
+      lastModified: CHANGELOG[0]?.date,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
     { url: `${DOCS_URL}/new`, changeFrequency: "daily", priority: 0.7 },
     {
       url: `${DOCS_URL}/mcp-server`,
@@ -58,7 +69,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/refunds`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${DOCS_URL}/templates`, changeFrequency: "weekly", priority: 0.9 },
+    {
+      url: `${DOCS_URL}/templates`,
+      lastModified: NEWEST_TEMPLATE,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
     {
       url: `${DOCS_URL}/dashboard-kits`,
       changeFrequency: "weekly",
@@ -84,6 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const templateRoutes: MetadataRoute.Sitemap = SITE_TEMPLATES.map(
     (template) => ({
       url: `${DOCS_URL}/templates/${template.slug}`,
+      lastModified: template.updated,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     }),

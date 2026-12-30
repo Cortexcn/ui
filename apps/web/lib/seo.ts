@@ -146,7 +146,7 @@ const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const FOUNDER_ID = `${AUTHOR.url}/#person`;
 
-/** Home page graph: the site, the organization behind it, and its founder. */
+/** The www home page: the site, the organization behind it, and its founder. */
 export function homeJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -183,6 +183,60 @@ export function homeJsonLd() {
         url: AUTHOR.url,
       },
     ],
+  };
+}
+
+/** The Studio home page, which has a site name of its own in search results. */
+export function studioJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${STUDIO_URL}/#website`,
+    name: `${SITE_NAME} Studio`,
+    url: `${STUDIO_URL}/`,
+    description: HOME_DESCRIPTION,
+    inLanguage: "en",
+    publisher: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+}
+
+/** A template with a price, which can then show under its search result. */
+export function productJsonLd({
+  name,
+  description,
+  path,
+  image,
+  price,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  /** Absolute URLs of its pictures. */
+  image: string[];
+  /** In US dollars, paid once. */
+  price: number;
+}) {
+  const url = canonicalUrlFor(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    image,
+    url,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: {
+      "@type": "Offer",
+      price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url,
+    },
   };
 }
 
