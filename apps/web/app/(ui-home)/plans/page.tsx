@@ -29,7 +29,7 @@ const RANGE = `${formatUsd(SINGLE_TEMPLATE_PRICES.from)} to ${formatUsd(SINGLE_T
 
 export const metadata = pageMetadata({
   title: "Pricing",
-  description: `Buy one website template or dashboard for ${RANGE}, or any three for ${PACK} with every new one free for a year. Paid once, with no subscription and no team plan.`,
+  description: `Buy one website template or dashboard for ${RANGE}, or any three for ${PACK} with every new one we add here free for a year. Paid once, with no subscription and no team plan.`,
   path: PRICING_ROUTE,
   image: { title: "Pricing", section: "Templates and Pro" },
 });
@@ -43,7 +43,7 @@ const SINGLE_FEATURES = [
 ];
 
 const PACK_FEATURES = [
-  "Every new template we release for 1 year, free",
+  "Every new template we add to this page for 1 year, free",
   "Any three from the list, websites and dashboards",
   "1 year of updates to all of them",
   "Everything that comes with buying one template",
@@ -57,7 +57,7 @@ const YEAR_STEPS = [
   },
   {
     title: "For the next 12 months",
-    body: "Each time we release a website template or a dashboard, it is added to your purchases page at no cost.",
+    body: "Each time we add a website template or a dashboard to this page, it is added to your purchases page at no cost.",
   },
   {
     title: "After the year",

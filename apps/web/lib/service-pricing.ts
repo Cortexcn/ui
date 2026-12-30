@@ -117,12 +117,13 @@ export const COMPONENT_PLANS: PricedPackage[] = [
   },
   {
     name: "Any three",
-    summary: "Three websites or dashboards, and every new one for a year.",
+    summary:
+      "Three websites or dashboards, and every new one on the list for a year.",
     price: TEMPLATE_PACK_PRICE,
     cadence: "once",
     tag: "Paid once",
     features: [
-      "Every new template we release for 1 year, free",
+      "Every new template we add to the list for 1 year, free",
       "Any three, websites and dashboards",
       "1 year of updates to all of them",
       "Everything that comes with one template",

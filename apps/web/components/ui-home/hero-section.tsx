@@ -7,6 +7,9 @@ import { ChevronRightIcon, PrimaryLink, SecondaryLink } from "./primitives";
 import { HeadingWords } from "./reveal";
 import { StackTicker } from "./stack-ticker";
 
+/** A release with more templates than this gives their count, not the names. */
+const MOST_NAMED = 3;
+
 const TEMPLATE_HREF_RE = /^\/templates\/([\w-]+)$/;
 
 /**
@@ -21,6 +24,12 @@ function newestTemplates() {
     });
     const [first] = templates;
     if (first) {
+      if (templates.length > MOST_NAMED) {
+        return {
+          text: `${templates.length} new templates, with ${first.name} and ${templates[1]?.name}`,
+          href: "/templates",
+        };
+      }
       const noun = templates.every(isDashboardKit) ? "dashboard" : "website";
       return templates.length === 1
         ? {

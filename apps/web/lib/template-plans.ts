@@ -1,6 +1,7 @@
 import { SINGLE_TEMPLATE_PRICES } from "@/lib/service-pricing";
 import {
   isDashboardKit,
+  isDirectTemplate,
   isProTemplate,
   isSoldAlone,
   SITE_TEMPLATES,
@@ -15,12 +16,19 @@ import { TEMPLATE_PACK_PRICE, TEMPLATE_PACK_SIZE } from "@/lib/template-pack";
  * and the 3-pack's price and rules are in `lib/template-pack.ts`.
  */
 
-/** Every dashboard for sale, in the template list's order. */
-export const DASHBOARD_KITS = SITE_TEMPLATES.filter(isDashboardKit);
+/** Every dashboard sold at the checkout here, in the template list's order. */
+export const DASHBOARD_KITS = SITE_TEMPLATES.filter(
+  (template) => isDashboardKit(template) && !isDirectTemplate(template),
+);
 
-/** Every website and dashboard with a price of its own. */
+/**
+ * Every website and dashboard sold at the checkout here. The ones with a Dodo
+ * checkout of their own (`checkoutUrl`) are bought from their own pages.
+ */
 export const SINGLE_PRODUCTS = SITE_TEMPLATES.filter(
-  (template) => isDashboardKit(template) || isSoldAlone(template),
+  (template) =>
+    !isDirectTemplate(template) &&
+    (isDashboardKit(template) || isSoldAlone(template)),
 );
 
 /** The ones that come with free maintenance and help moving data. */

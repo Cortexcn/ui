@@ -239,13 +239,18 @@ import tradingKitScreenerDark from "@/assets/templates/trading-dashboard-kit/pag
 import tradingKitScreenerLight from "@/assets/templates/trading-dashboard-kit/page-screener-light.webp";
 import tradingKitTradeDark from "@/assets/templates/trading-dashboard-kit/page-trade-dark.webp";
 import tradingKitTradeLight from "@/assets/templates/trading-dashboard-kit/page-trade-light.webp";
+import { DIRECT_TEMPLATES } from "@/lib/direct-templates";
 import { PRO_PRICING_PATH } from "@/lib/pro";
 import { formatUsd } from "@/lib/service-pricing";
 import { kitCheckoutUrl, templateCheckoutUrl } from "@/lib/site-config";
 
+/** An imported picture, or a file in public with its size. */
+export type TemplateImage = Pick<StaticImageData, "src" | "width" | "height"> &
+  Partial<StaticImageData>;
+
 export interface ThemedImage {
-  light: StaticImageData;
-  dark: StaticImageData;
+  light: TemplateImage;
+  dark: TemplateImage;
 }
 
 /**
@@ -311,6 +316,12 @@ export interface SiteTemplate {
    * needs a Dodo product too.
    */
   soloOnly?: boolean;
+  /**
+   * Its own Dodo Payments checkout, which takes the payment and hands over
+   * the zip. Set only on the ones in lib/direct-templates.ts: no Pro license,
+   * 3-pack, or purchases page here includes them.
+   */
+  checkoutUrl?: string;
   /** How many pages a multi-page website has; its `sections` list them by kind. */
   pages?: number;
   /**
@@ -340,7 +351,7 @@ export interface SiteTemplate {
     /** The whole page on a desktop. */
     desktop: ThemedImage;
     /** The whole page on a phone. */
-    mobile: ThemedImage;
+    mobile?: ThemedImage;
   };
   /**
    * The first screen of other pages, for multi-page templates. The listing
@@ -1561,9 +1572,10 @@ const ALL_TEMPLATES: SiteTemplate[] = [
   },
 ];
 
-export const SITE_TEMPLATES: SiteTemplate[] = ALL_TEMPLATES.filter(
-  (template) => !template.hidden,
-);
+export const SITE_TEMPLATES: SiteTemplate[] = [
+  ...DIRECT_TEMPLATES,
+  ...ALL_TEMPLATES,
+].filter((template) => !template.hidden);
 
 export function getSiteTemplate(slug: string) {
   return SITE_TEMPLATES.find((template) => template.slug === slug);
@@ -1589,6 +1601,11 @@ export function isFreeTemplate(template: SiteTemplate) {
   return template.price === 0;
 }
 
+/** Sold through its own Dodo checkout, apart from Pro and the 3-pack. */
+export function isDirectTemplate(template: SiteTemplate) {
+  return template.checkoutUrl !== undefined;
+}
+
 /**
  * A paid website template that comes with every Cortexcn Pro license. Some
  * are sold on their own too (`isSoldAlone`), and the `soloOnly` ones are not
@@ -1598,6 +1615,7 @@ export function isProTemplate(template: SiteTemplate) {
   return !(
     isFreeTemplate(template) ||
     isDashboardKit(template) ||
+    isDirectTemplate(template) ||
     template.soloOnly
   );
 }
@@ -1631,6 +1649,9 @@ export function templateLicenseLabel(template: SiteTemplate) {
   if (isFreeTemplate(template)) {
     return "MIT licensed";
   }
+  if (isDirectTemplate(template)) {
+    return "Cortexcn Template License";
+  }
   return isProTemplate(template) && !isSoldAlone(template)
     ? "Cortexcn Pro license"
     : "Cortexcn template license";
@@ -1638,6 +1659,9 @@ export function templateLicenseLabel(template: SiteTemplate) {
 
 /** Folder name inside the zip, and the zip's file name. */
 export function templateArchiveName(template: SiteTemplate) {
+  if (isDirectTemplate(template)) {
+    return template.slug;
+  }
   return `cortexcn-${template.slug}`;
 }
 
@@ -1647,6 +1671,9 @@ export function templateDownloadPath(template: SiteTemplate) {
 
 /** Where Buy goes: its own checkout, or the Pro licenses for a Pro template. */
 export function templateBuyHref(template: SiteTemplate) {
+  if (template.checkoutUrl) {
+    return template.checkoutUrl;
+  }
   if (isSoldAlone(template)) {
     return templateCheckoutUrl(template.slug);
   }

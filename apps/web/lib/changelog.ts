@@ -44,6 +44,29 @@ const ASCII_REVEAL_URL = componentDocsUrl("ascii-reveal");
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-12-30",
+    kind: "site",
+    title: "14 new templates",
+    summary:
+      "Twelve websites and two full-screen dashboards: a Postgres platform, a learning app, speech AI, farm finance, AI agents, studios, and more. Each has a live preview and its own checkout, and you get the full Next.js source right after you pay.",
+    items: [
+      { label: "Sluicebase", href: "/templates/sluicebase" },
+      { label: "Tilthbook", href: "/templates/tilthbook" },
+      { label: "Dinproof", href: "/templates/dinproof" },
+      { label: "Moothall", href: "/templates/moothall" },
+      { label: "Fishtape", href: "/templates/fishtape" },
+      { label: "Emberyard", href: "/templates/emberyard" },
+      { label: "Rivetmoor", href: "/templates/rivetmoor" },
+      { label: "Yardmaple", href: "/templates/yardmaple" },
+      { label: "Saltlick", href: "/templates/saltlick" },
+      { label: "Embosswell", href: "/templates/embosswell" },
+      { label: "Hawkstall", href: "/templates/hawkstall" },
+      { label: "Cribwork", href: "/templates/cribwork" },
+      { label: "Crewline", href: "/templates/crewline" },
+      { label: "Ballast", href: "/templates/ballast" },
+    ],
+  },
+  {
     date: "2026-12-23",
     kind: "site",
     title: "One pricing page, and any three for $499",

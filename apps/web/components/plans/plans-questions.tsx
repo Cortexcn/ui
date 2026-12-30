@@ -18,7 +18,7 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
   {
     question: `Which new templates are free with the $${TEMPLATE_PACK_PRICE} pack?`,
     answer:
-      "Every website template and dashboard we release in the 12 months after you buy. We don't promise a number, and templates that are already out are not part of it.",
+      "Every website template and dashboard we add to this page in the 12 months after you buy. We don't promise a number. Templates that are already out, and the ones with a checkout of their own, such as Sluicebase, are not part of it.",
   },
   {
     question: "Can I buy a fourth template for less?",

@@ -6,6 +6,7 @@ import {
   isFreeTemplate,
   isProTemplate,
   SITE_TEMPLATES,
+  templatePartCount,
 } from "@/lib/site-templates";
 
 /*
@@ -73,8 +74,8 @@ export const CATALOG_COUNTS = {
     slug.startsWith("ai-integration-"),
   ).length,
   kits: KITS.length,
-  /** Every page across the kits; a kit's `sections` are its pages. */
-  kitPages: KITS.reduce((count, kit) => count + kit.sections.length, 0),
+  /** Every page across the kits. */
+  kitPages: KITS.reduce((count, kit) => count + templatePartCount(kit), 0),
   kitFromPrice: Math.min(...KITS.map((kit) => kit.price)),
   templates: WEBSITE_TEMPLATES.length,
   freeTemplates: WEBSITE_TEMPLATES.filter(isFreeTemplate).length,

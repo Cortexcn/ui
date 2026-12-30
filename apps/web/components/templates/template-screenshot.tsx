@@ -1,6 +1,16 @@
 import Image from "next/image";
-import type { ThemedImage } from "@/lib/site-templates";
+import type { TemplateImage, ThemedImage } from "@/lib/site-templates";
 import { cn } from "@/lib/utils";
+
+/** The picture's props, with a blurred stand-in when it has one. */
+function picture(image: TemplateImage) {
+  const { src, blurDataURL } = image;
+  return {
+    src,
+    placeholder: blurDataURL ? ("blur" as const) : ("empty" as const),
+    blurDataURL,
+  };
+}
 
 /**
  * The light or dark capture of a template, following the site theme. The
@@ -22,16 +32,18 @@ export function TemplateScreenshot({
       <Image
         alt={alt}
         className={cn("h-auto w-full dark:hidden", className)}
-        placeholder="blur"
+        {...picture(image.light)}
+        height={image.light.height}
         sizes={sizes}
-        src={image.light}
+        width={image.light.width}
       />
       <Image
         alt={alt}
         className={cn("hidden h-auto w-full dark:block", className)}
-        placeholder="blur"
+        {...picture(image.dark)}
+        height={image.dark.height}
         sizes={sizes}
-        src={image.dark}
+        width={image.dark.width}
       />
     </>
   );
@@ -57,18 +69,16 @@ export function TemplateScreenshotCrop({
         alt=""
         className="object-cover dark:hidden"
         fill
-        placeholder="blur"
+        {...picture(image.light)}
         sizes={sizes}
-        src={image.light}
         style={{ objectPosition: position }}
       />
       <Image
         alt=""
         className="hidden object-cover dark:block"
         fill
-        placeholder="blur"
+        {...picture(image.dark)}
         sizes={sizes}
-        src={image.dark}
         style={{ objectPosition: position }}
       />
     </>

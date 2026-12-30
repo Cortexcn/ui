@@ -28,6 +28,7 @@ import {
   formatTemplateDate,
   getSiteTemplate,
   isDashboardKit,
+  isDirectTemplate,
   isFreeTemplate,
   isProTemplate,
   isSoldAlone,
@@ -192,7 +193,13 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           Preview demo
         </Button>
       ) : null}
-      {isDashboardKit(template) || isSoldAlone(template) ? (
+      {isDirectTemplate(template) ? (
+        <p className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm">
+          Dodo Payments takes the payment and gives you the zip right after
+        </p>
+      ) : null}
+      {!isDirectTemplate(template) &&
+      (isDashboardKit(template) || isSoldAlone(template)) ? (
         <Link
           className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
           href={`${PRICING_PATH}#pick`}
@@ -231,6 +238,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
   }
 
   const free = isFreeTemplate(template);
+  const direct = isDirectTemplate(template);
   const folder = templateArchiveName(template);
   const steps = [
     free
@@ -244,12 +252,18 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
         },
     {
       title: "Install and run it",
-      body: "Use pnpm, npm, or any package manager you like.",
-      code: `cd ${folder}\npnpm install\npnpm dev`,
+      body: direct
+        ? "You need Bun and Node.js 20.9 or newer."
+        : "Use pnpm, npm, or any package manager you like.",
+      code: direct
+        ? `cd ${folder}\nbun install\nbun run dev`
+        : `cd ${folder}\npnpm install\npnpm dev`,
     },
     {
       title: "Make it yours",
-      body: template.customize,
+      body: direct
+        ? `${template.customize} The README lists every file, and the two lines to remove so search engines can find your site.`
+        : template.customize,
     },
     {
       title: "Deploy",
@@ -346,10 +360,12 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
                 <Icon className="size-4" name="IconCheckmark1" />
                 Next.js, included
               </li>
-              <li className="flex items-center gap-2 text-muted-foreground">
-                <Icon className="size-4" name="IconClock" />
-                Astro and Angular, coming soon
-              </li>
+              {direct ? null : (
+                <li className="flex items-center gap-2 text-muted-foreground">
+                  <Icon className="size-4" name="IconClock" />
+                  Astro and Angular, coming soon
+                </li>
+              )}
             </ul>
           </SideSection>
           <SideSection title="Specs">
@@ -419,12 +435,19 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
               <p className="text-muted-foreground text-sm">
                 {isProTemplate(template) && !isSoldAlone(template)
                   ? "Included with Cortexcn Pro, with updates."
-                  : `${templatePriceLabel(template)} once, with updates.`}{" "}
+                  : `${templatePriceLabel(template)} once${direct ? "" : ", with updates"}.`}{" "}
                 Use it for as many sites as you like, for yourself or your
                 clients, and change anything. Please don't resell or share the
                 template itself.
               </p>
             )}
+            {direct ? (
+              <p className="text-muted-foreground text-sm">
+                Sold on its own. Cortexcn Pro and the pack of three do not
+                include it. The company and its numbers are made up for the
+                demo.
+              </p>
+            ) : null}
             {template.soloOnly ? (
               <p className="text-muted-foreground text-sm">
                 Sold on its own or as one of any three for{" "}

@@ -121,7 +121,7 @@ function orderNote(picks: PickerItem[], order: OrderPrice) {
     rest.length > 0
       ? ` ${names} ${rest.length > 1 ? "are" : "is"} full price.`
       : "";
-  return `You save ${USD.format(order.full - order.total)}, and every new template is free for 1 year.${restNote}`;
+  return `You save ${USD.format(order.full - order.total)}, and every new template on this page is free for 1 year.${restNote}`;
 }
 
 function buyLabel(count: number, total: number) {

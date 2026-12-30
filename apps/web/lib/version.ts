@@ -17,7 +17,14 @@ const MAJOR = { number: 1, since: "2026-09-20" };
 /** Fix-only deploys since the latest release. Back to 0 with the next entry. */
 const PATCH = 0;
 
-const MINOR = CHANGELOG.filter((release) => release.date >= MAJOR.since).length;
+/**
+ * Releases since the current major began whose entry was later taken out of the
+ * changelog. They still count, so the version never goes backwards.
+ */
+const REMOVED = 2;
+
+const MINOR =
+  CHANGELOG.filter((release) => release.date >= MAJOR.since).length + REMOVED;
 
 export const VERSION = `${MAJOR.number}.${MINOR}.${PATCH}`;
 

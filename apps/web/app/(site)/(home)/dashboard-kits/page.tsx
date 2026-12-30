@@ -15,10 +15,20 @@ import {
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { formatUsd } from "@/lib/service-pricing";
 import { PRICING_PATH } from "@/lib/site-config";
-import { isDashboardKit, SITE_TEMPLATES } from "@/lib/site-templates";
+import {
+  isDashboardKit,
+  isDirectTemplate,
+  SITE_TEMPLATES,
+} from "@/lib/site-templates";
 import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
 
-const KITS = SITE_TEMPLATES.filter(isDashboardKit);
+const DASHBOARDS = SITE_TEMPLATES.filter(isDashboardKit);
+
+/** The kits built from Cortexcn components, which a pack of three can hold. */
+const KITS = DASHBOARDS.filter((kit) => !isDirectTemplate(kit));
+
+/** Full-screen apps with code of their own, each with its own checkout. */
+const APPS = DASHBOARDS.filter(isDirectTemplate);
 
 const DESCRIPTION =
   "Complete dashboards for Next.js, built from Cortexcn components. Each kit has every page, a typed data model, a demo workspace, and tests, so you swap in your data and ship it as your product's dashboard.";
@@ -29,7 +39,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/dashboard-kits",
 });
 
-/** What every kit ships with, beside the kit itself. */
+/** What every kit in `KITS` ships with, beside the kit itself. */
 const INCLUDED = [
   {
     icon: "IconBlocks",
@@ -74,7 +84,8 @@ export default function DashboardKitsPage() {
                 >
                   any three for {formatUsd(TEMPLATE_PACK_PRICE)}
                 </Link>
-                . Looking for a landing page instead? See the{" "}
+                . The full-screen apps are sold on their own. Looking for a
+                landing page instead? See the{" "}
                 <Link
                   className="text-foreground underline underline-offset-4 hover:no-underline"
                   href="/templates"
@@ -103,6 +114,15 @@ export default function DashboardKitsPage() {
       </section>
 
       <section
+        aria-label="Full-screen apps"
+        className="container mx-auto w-full divide-y"
+      >
+        {APPS.map((app) => (
+          <TemplateRow key={app.slug} template={app} />
+        ))}
+      </section>
+
+      <section
         aria-labelledby="included-title"
         className="border-y bg-muted/30"
       >
@@ -111,7 +131,7 @@ export default function DashboardKitsPage() {
             className="font-semibold text-xl tracking-tight"
             id="included-title"
           >
-            In every kit
+            In every kit below
           </h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {INCLUDED.map((item) => (
