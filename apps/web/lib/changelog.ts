@@ -46,6 +46,23 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2026-12-30",
     kind: "site",
+    title: "Eight websites are back",
+    summary:
+      "Treadle, Switchgrass, Counterfoil, Windowseat, Shimstock, Pennyweight, Makegood, and Plumbline are on sale again, each a multi-page website with a live preview. Buy one on its own, or count it as one of any three for $499.",
+    items: [
+      { label: "Treadle", href: "/templates/treadle" },
+      { label: "Switchgrass", href: "/templates/switchgrass" },
+      { label: "Counterfoil", href: "/templates/counterfoil" },
+      { label: "Windowseat", href: "/templates/windowseat" },
+      { label: "Shimstock", href: "/templates/shimstock" },
+      { label: "Pennyweight", href: "/templates/pennyweight" },
+      { label: "Makegood", href: "/templates/makegood" },
+      { label: "Plumbline", href: "/templates/plumbline" },
+    ],
+  },
+  {
+    date: "2026-12-30",
+    kind: "site",
     title: "14 new templates",
     summary:
       "Twelve websites and two full-screen dashboards: a Postgres platform, a learning app, speech AI, farm finance, AI agents, studios, and more. Each has a live preview and its own checkout, and you get the full Next.js source right after you pay.",
@@ -67,6 +84,17 @@ export const CHANGELOG: ChangelogRelease[] = [
     ],
   },
   {
+    date: "2026-12-24",
+    kind: "site",
+    title: "Treadle",
+    summary:
+      "A 25-page website for a firm that builds AI agents for office work, with case studies, notes, job openings, and a sewing machine you run by pushing its treadle. It costs $229 on its own or counts as one of any three for $499, and comes with 2 months of free maintenance and help moving your data.",
+    items: [
+      { label: "Treadle", href: "/templates/treadle" },
+      { label: "All templates", href: "/templates" },
+    ],
+  },
+  {
     date: "2026-12-23",
     kind: "site",
     title: "One pricing page, and any three for $499",
@@ -80,10 +108,12 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2026-12-23",
     kind: "site",
-    title: "Shiplap",
+    title: "Switchgrass, Counterfoil, and Shiplap",
     summary:
-      "A multi-page website for software that handles building permits, with a live preview. It is sold only on its own, with 2 months of free maintenance and help migrating your data, so no Pro license includes it.",
+      "Three more multi-page websites, each with a live preview: Switchgrass for finding land where the power grid has room, Counterfoil for quotes that get followed up, and Shiplap for building permits. Each is sold only on its own, with 2 months of free maintenance and help migrating your data, so no Pro license includes them.",
     items: [
+      { label: "Switchgrass", href: "/templates/switchgrass" },
+      { label: "Counterfoil", href: "/templates/counterfoil" },
       { label: "Shiplap", href: "/templates/shiplap" },
       { label: "All templates", href: "/templates" },
     ],
@@ -103,12 +133,27 @@ export const CHANGELOG: ChangelogRelease[] = [
     ],
   },
   {
+    date: "2026-12-23",
+    kind: "site",
+    title: "Windowseat, Shimstock, Pennyweight, and Makegood",
+    summary:
+      "Four more multi-page websites, each with a live preview: Windowseat for senior living homes, Shimstock for teams that build hardware, Pennyweight for company spending by people and AI agents, and Makegood for winning back denied health claims. Each is sold only on its own, with 2 months of free maintenance and help migrating your data.",
+    items: [
+      { label: "Windowseat", href: "/templates/windowseat" },
+      { label: "Shimstock", href: "/templates/shimstock" },
+      { label: "Pennyweight", href: "/templates/pennyweight" },
+      { label: "Makegood", href: "/templates/makegood" },
+      { label: "All templates", href: "/templates" },
+    ],
+  },
+  {
     date: "2026-12-22",
     kind: "site",
-    title: "Holdfast, Quayside, and Crumbtrail",
+    title: "Plumbline, Holdfast, Quayside, and Crumbtrail",
     summary:
-      "Three multi-page websites for AI and SaaS products, each with a live preview: Holdfast for AI security, Quayside for freight back-office agents, and Crumbtrail for company memory, with its home page in three styles. They are the first website templates you can buy on their own. Every Pro license includes them.",
+      "Four multi-page websites for AI and SaaS products, each with a live preview: Plumbline for tracking what AI agent runs cost, Holdfast for AI security, Quayside for freight back-office agents, and Crumbtrail for company memory, with its home page in three styles. They are the first website templates you can buy on their own. Every Pro license includes them.",
     items: [
+      { label: "Plumbline", href: "/templates/plumbline" },
       { label: "Holdfast", href: "/templates/holdfast" },
       { label: "Quayside", href: "/templates/quayside" },
       { label: "Crumbtrail", href: "/templates/crumbtrail" },
