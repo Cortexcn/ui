@@ -9,6 +9,9 @@ export default defineConfig({
   mdxOptions: {
     rehypeCodeOptions: {
       themes: codeThemes,
+      // No limit: at Shiki's 500 ms a line, a build on a busy machine gave the
+      // rest of a line one color.
+      tokenizeTimeLimit: 0,
     },
   },
 });
