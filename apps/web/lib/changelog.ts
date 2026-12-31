@@ -1,4 +1,5 @@
 import { componentDocsUrl } from "@/lib/component-families";
+import { SITE_URL } from "@/lib/site-url";
 
 /**
  * Every Cortexcn release, newest first. The /changelog page on the component
@@ -43,6 +44,14 @@ const AI_ASSISTANT_BLOCK_LINKS: ChangelogLink[] = [
 const ASCII_REVEAL_URL = componentDocsUrl("ascii-reveal");
 
 export const CHANGELOG: ChangelogRelease[] = [
+  {
+    date: "2026-12-31",
+    kind: "site",
+    title: "A sponsor wall, and a headline that moves",
+    summary:
+      "The home page has a sponsor wall with 10 spots. Type a name to see it on a brick, pay once, and it stays up for 12 months with a link to your site. The headline now switches between what you can ship and the agent you ask for it.",
+    items: [{ label: "Sponsor wall", href: `${SITE_URL}/#sponsors` }],
+  },
   {
     date: "2026-12-30",
     kind: "site",

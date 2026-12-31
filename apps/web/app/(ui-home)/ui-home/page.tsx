@@ -8,6 +8,7 @@ import { HomeMcpSection } from "@/components/ui-home/home-mcp-section";
 import { HomeNextSection } from "@/components/ui-home/home-next-section";
 import { HomeProductsSection } from "@/components/ui-home/home-products-section";
 import { InsightsSection } from "@/components/ui-home/insights-section";
+import { SponsorSection } from "@/components/ui-home/sponsor-section";
 import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { LIBRARY_HOME_ROUTE } from "@/lib/site-url";
 
@@ -21,7 +22,6 @@ export const metadata = pageMetadata({
     "Ready-made UI for landing pages and dashboards: components, blocks, charts, AI interfaces, dashboard kits, and website templates for shadcn/ui. Install them with the shadcn CLI or your AI agent, and own the code.",
   path: LIBRARY_HOME_ROUTE,
   absoluteTitle: true,
-  // The hero's headline, on the library card.
   image: { title: "Landing pages and dashboards, one prompt away." },
 });
 
@@ -41,6 +41,7 @@ export default function LibraryHomePage() {
       <HomeNextSection />
       <FeaturesSection />
       <InsightsSection />
+      <SponsorSection />
       <CustomWorkSection source="home" />
       <FaqSection />
       <CtaSection />

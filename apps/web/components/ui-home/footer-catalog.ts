@@ -13,6 +13,7 @@ import { PRICING_PATH } from "@/lib/site-config";
 import { isDashboardKit, SITE_TEMPLATES } from "@/lib/site-templates";
 import { SITE_URL, STUDIO_URL } from "@/lib/site-url";
 import { source } from "@/lib/source";
+import { SPONSOR_SECTION_ID } from "@/lib/sponsors";
 
 /*
  * Everything the library holds, for the footer's columns: every original,
@@ -162,6 +163,7 @@ export const FOOTER_CATALOG: CatalogColumn[] = [
         { label: "Installation", href: "/docs/installation" },
         { label: "MCP server", href: "/mcp-server" },
         { label: "Changelog", href: "/changelog" },
+        { label: "Sponsors", href: `${SITE_URL}/#${SPONSOR_SECTION_ID}` },
         { label: "Registry index", href: "/r/registry.json" },
         { label: "llms.txt", href: "/llms.txt" },
       ],

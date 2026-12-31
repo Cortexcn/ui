@@ -3,8 +3,8 @@ import { CHANGELOG } from "@/lib/changelog";
 import { getSiteTemplate, isDashboardKit } from "@/lib/site-templates";
 import { cn } from "@/lib/utils";
 
+import { HeroHeadline } from "./hero-headline";
 import { ChevronRightIcon, PrimaryLink, SecondaryLink } from "./primitives";
-import { HeadingWords } from "./reveal";
 import { StackTicker } from "./stack-ticker";
 
 /** A release with more templates than this gives their count, not the names. */
@@ -47,11 +47,6 @@ function newestTemplates() {
 
 const ANNOUNCEMENT = { tag: "New", ...newestTemplates() };
 
-const HEADLINE = [
-  { text: "Landing pages and dashboards," },
-  { text: "one prompt away.", muted: true },
-];
-
 /** CSS-only entrance, so the copy animates in before hydration finishes. */
 const enterClassName =
   "animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-700 ease-out motion-reduce:animate-none";
@@ -82,19 +77,11 @@ export function HeroSection() {
           </Link>
 
           {/*
-              Two rows, each kept whole from sm up. The wider, "Landing pages
-              and dashboards,", is about 14 times the font size wide, so the
-              size follows the screen width and stops at 3.25rem. On phones
-              the first row may wrap, so the type stays readable.
+              Two rows that never wrap. The widest either one gets, "by asking
+              VS Code" with its pill, is about 10 times the font size, so the
+              size follows the screen width and stops at 4.75rem.
             */}
-          <h1 className="font-light font-sentient text-[min(3.25rem,calc((100vw-3rem)/7.9))] leading-[1.08] tracking-[-0.05em] sm:whitespace-nowrap sm:text-[min(3.25rem,calc((100vw-3rem)/14.5))]">
-            <HeadingWords
-              breakLines
-              enterOnLoad
-              lines={HEADLINE}
-              mutedClassName="text-body"
-            />
-          </h1>
+          <HeroHeadline className="font-light font-sentient text-[min(4.75rem,calc((100vw-2rem)/10.4))] leading-none tracking-[-0.05em]" />
 
           <p
             className={cn(
