@@ -30,7 +30,11 @@ export interface Sponsor {
 }
 
 /** A name on the wall. Someone who paid us directly may have no link. */
-export type WallSponsor = Pick<Sponsor, "name"> & Partial<Sponsor>;
+export type WallSponsor = Pick<Sponsor, "name"> &
+  Partial<Sponsor> & {
+    /** What they paid, in US dollars, when the wall shows it. */
+    amount?: number;
+  };
 
 const HAS_SCHEME_RE = /^[a-z][a-z\d+.-]*:/i;
 const HOST_AND_PORT_RE = /^[\w.-]+:\d+(?:\/|$)/;
