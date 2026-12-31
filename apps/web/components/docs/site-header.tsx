@@ -395,7 +395,7 @@ function MobileMenu({ items, cta, isOpen, onClose }: MobileMenuProps) {
       <div
         aria-hidden="true"
         className={cn(
-          "fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 xl:hidden",
           isOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0",
@@ -407,7 +407,7 @@ function MobileMenu({ items, cta, isOpen, onClose }: MobileMenuProps) {
       <div
         className={cn(
           // The header's black theme carries into its menu, in both page themes.
-          "dark fixed inset-x-2 top-[calc(var(--site-header-height)+0.5rem)] bottom-2 z-50 flex flex-col overflow-hidden rounded-shell-xl border border-border bg-popover text-popover-foreground shadow-2xl transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none lg:hidden",
+          "dark fixed inset-x-2 top-[calc(var(--site-header-height)+0.5rem)] bottom-2 z-50 flex flex-col overflow-hidden rounded-shell-xl border border-border bg-popover text-popover-foreground shadow-2xl transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none xl:hidden",
           isOpen
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0",
@@ -510,7 +510,7 @@ function MobileMenuButton({
     <Button
       aria-expanded={open}
       aria-label={open ? "Close menu" : "Open menu"}
-      className="rounded-shell-sm lg:hidden"
+      className="rounded-shell-sm xl:hidden"
       onClick={onToggle}
       size="icon"
       variant="ghost"
@@ -523,7 +523,7 @@ function MobileMenuButton({
 /**
  * The header on every page of both sites: the logo, the nav with its menus,
  * search on the docs, the theme toggle, the account menu, and one call to
- * action. Below lg the nav moves into a menu sheet.
+ * action. Below xl the nav moves into a menu sheet.
  */
 export function SiteHeader({
   items: siteItems = [],
@@ -575,7 +575,7 @@ export function SiteHeader({
           // everything inside it, the site's dark tokens.
           "dark fixed top-0 right-0 left-0 z-50 border-border border-b bg-background/95 text-foreground backdrop-blur-xl",
           isLanding && "syntiq",
-          mobileMenuOpen && "max-lg:bg-background",
+          mobileMenuOpen && "max-xl:bg-background",
         )}
         ref={headerRef}
       >
@@ -590,9 +590,9 @@ export function SiteHeader({
             <CortexcnLogo size={22} theme="dark" />
             <span>Cortexcn</span>
           </Link>
-          {/* The library's version. Left out on Studio, and at lg, where the nav needs the room. */}
+          {/* The library's version. Left out on Studio, and at xl, where the nav needs the room. */}
           {isLanding ? null : (
-            <VersionTag className="-ml-2 hidden sm:inline-flex lg:hidden xl:inline-flex" />
+            <VersionTag className="-ml-2 hidden sm:inline-flex xl:hidden 2xl:inline-flex" />
           )}
 
           <HeaderNav
@@ -604,7 +604,7 @@ export function SiteHeader({
           <div className="ml-auto flex items-center gap-1.5">
             {(search || hasDocsSearch(pathname)) && (
               <DocsSearchTrigger
-                className="hidden w-44 md:inline-flex xl:w-52"
+                className="hidden w-44 md:inline-flex xl:max-[90rem]:w-9 min-[90rem]:w-52"
                 hideIfDisabled
               />
             )}
@@ -612,7 +612,7 @@ export function SiteHeader({
             <UserMenu />
             {cta ? (
               <Link
-                className="ml-1.5 hidden h-9 items-center rounded-shell-sm bg-[var(--cta,var(--foreground))] px-4 font-medium text-[var(--cta-foreground,var(--background))] text-sm shadow-sm outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:inline-flex"
+                className="ml-1.5 hidden h-9 shrink-0 items-center whitespace-nowrap rounded-shell-sm bg-[var(--cta,var(--foreground))] px-4 font-medium text-[var(--cta-foreground,var(--background))] text-sm shadow-sm outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:inline-flex"
                 href={cta.href}
               >
                 {cta.label}

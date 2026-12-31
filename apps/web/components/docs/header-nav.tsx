@@ -343,7 +343,7 @@ export function HeaderNav({
   className?: string;
 }) {
   return (
-    <NavigationMenu.Root className={cn("hidden lg:block", className)}>
+    <NavigationMenu.Root className={cn("hidden xl:block", className)}>
       <NavigationMenu.List className="m-0 flex list-none items-center gap-0.5 p-0">
         {items.map((item) => {
           if (item.kind === "new") {
