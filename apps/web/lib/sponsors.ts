@@ -29,6 +29,9 @@ export interface Sponsor {
   url: string;
 }
 
+/** A name on the wall. Someone who paid us directly may have no link. */
+export type WallSponsor = Pick<Sponsor, "name"> & Partial<Sponsor>;
+
 const HAS_SCHEME_RE = /^[a-z][a-z\d+.-]*:/i;
 const HOST_AND_PORT_RE = /^[\w.-]+:\d+(?:\/|$)/;
 const WWW_RE = /^www\./;
