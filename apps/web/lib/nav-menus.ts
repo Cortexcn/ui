@@ -291,7 +291,7 @@ function galleryMenu(): NavMenu {
       title: "Block categories",
       links: BLOCK_CATEGORIES.map((category) => ({
         label: category.name,
-        href: `/blocks?category=${category.slug}`,
+        href: `/blocks/${category.slug}`,
         meta: String(category.blocks.length),
       })),
     },

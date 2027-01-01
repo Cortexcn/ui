@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Displays a button or a component that looks like a button.
+description: A React button with six variants, text and icon sizes, invalid styling and asChild for links, styled with Tailwind CSS.
 ---
 
 import { ButtonVariantsAndSizes, ButtonIconRight, ButtonIconLeft, ButtonIconOnly, ButtonInvalidStates, ButtonExamples } from "@cortexcn/ui/examples/button";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/button.code";
 <ComponentPreview>
   <ButtonVariantsAndSizes />
 </ComponentPreview>
+
+Button triggers an action: submit a form, open a dialog, save a change. `variant` sets the emphasis and `size` sets the height, including square sizes for icons.
+
+When the control navigates somewhere, render a real link through `asChild`. For an on or off state use [Toggle](/docs/components/toggle), and to join several buttons use [Button Group](/docs/components/button-group).
 
 ## Installation
 
@@ -20,9 +24,23 @@ import { code } from "@cortexcn/ui/examples/button.code";
 import { Button, buttonVariants } from "@/components/button";
 ```
 
+```tsx
+<div className="flex gap-2">
+  <Button type="submit">Save</Button>
+  <Button variant="outline" size="sm" asChild>
+    <a href="/docs">Read the docs</a>
+  </Button>
+  <Button variant="ghost" size="icon" aria-label="Close">
+    <XIcon />
+  </Button>
+</div>
+```
+
 ## Examples
 
 ### Variants and sizes
+
+Every `variant` at the `xs`, `sm`, default and `lg` sizes.
 
 <ComponentShowcase code={code.ButtonVariantsAndSizes}>
   <ButtonVariantsAndSizes />
@@ -30,11 +48,15 @@ import { Button, buttonVariants } from "@/components/button";
 
 ### Icon right
 
+A trailing icon marked with `data-icon="inline-end"`, which tightens the padding on that side.
+
 <ComponentShowcase code={code.ButtonIconRight}>
   <ButtonIconRight />
 </ComponentShowcase>
 
 ### Icon left
+
+A leading icon marked with `data-icon="inline-start"`.
 
 <ComponentShowcase code={code.ButtonIconLeft}>
   <ButtonIconLeft />
@@ -42,11 +64,15 @@ import { Button, buttonVariants } from "@/components/button";
 
 ### Icon only
 
+The square sizes `icon-xs`, `icon-sm`, `icon` and `icon-lg`. In your app, give each one an `aria-label`.
+
 <ComponentShowcase code={code.ButtonIconOnly}>
   <ButtonIconOnly />
 </ComponentShowcase>
 
 ### Invalid states
+
+`aria-invalid="true"` draws a destructive border and ring, for a button that stands in for a form field.
 
 <ComponentShowcase code={code.ButtonInvalidStates}>
   <ButtonInvalidStates />
@@ -54,6 +80,30 @@ import { Button, buttonVariants } from "@/components/button";
 
 ### Examples
 
+Common pairs: cancel with submit, and delete beside an icon button.
+
 <ComponentShowcase code={code.ButtonExamples}>
   <ButtonExamples />
 </ComponentShowcase>
+
+## Accessibility
+
+The component renders a native `button`, so `Enter` and `Space` work and there is a visible focus ring. It does not set `type`, and a button inside a `form` submits it by default: pass `type="button"` for other actions. `disabled` has no effect on a link rendered with `asChild`.
+
+## API Reference
+
+### Button
+
+| Prop      | Type                                                                                               | Default     | Description                          |
+| --------- | -------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------ |
+| `variant` | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`                    | `"default"` | Color style                          |
+| `size`    | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"`             | `"default"` | Height and padding                   |
+| `asChild` | `boolean`                                                                                          | `false`     | Renders the child instead of a button |
+
+Other `button` props, such as `onClick` and `disabled`, pass through. `buttonVariants({ variant, size })` returns the classes for your own elements.
+
+## Related
+
+- [Button Group](/docs/components/button-group): buttons joined into one control.
+- [Toggle](/docs/components/toggle): a button that stays pressed.
+- [Badge](/docs/components/badge): a similar look for non-interactive labels.

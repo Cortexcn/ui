@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: For sighted users to preview content available behind a link.
+description: React hover card for previewing a link or profile on hover or focus. Built on Radix UI HoverCard, with side, alignment and delay props.
 ---
 
 import { HoverCardSides, HoverCardInDialog } from "@cortexcn/ui/examples/hover-card";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/hover-card.code";
 <ComponentPreview>
   <HoverCardSides />
 </ComponentPreview>
+
+A hover card shows extra detail about a link, such as a user or page preview, without a click. Keep it optional: it does not open from touch, and nothing essential should live only inside it.
+
+For a short text hint on a button, use a [Tooltip](/docs/components/tooltip). If the content has controls the user must reach, use a [Popover](/docs/components/popover).
 
 ## Installation
 
@@ -20,9 +24,23 @@ import { code } from "@cortexcn/ui/examples/hover-card.code";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/hover-card";
 ```
 
+```tsx
+<HoverCard openDelay={100} closeDelay={100}>
+  <HoverCardTrigger asChild>
+    <a href="/users/ada">@ada</a>
+  </HoverCardTrigger>
+  <HoverCardContent side="top" align="start">
+    <p>Ada Lovelace</p>
+    <p>Writes about analytical engines.</p>
+  </HoverCardContent>
+</HoverCard>
+```
+
 ## Examples
 
 ### Sides
+
+Four triggers that set `side` on `HoverCardContent` to `top`, `right`, `bottom` and `left`, with 100 ms open and close delays.
 
 <ComponentShowcase code={code.HoverCardSides}>
   <HoverCardSides />
@@ -30,6 +48,42 @@ import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/hove
 
 ### In dialog
 
+A hover card on a button inside a [Dialog](/docs/components/dialog). The content is portaled, so the dialog does not clip it.
+
 <ComponentShowcase code={code.HoverCardInDialog}>
   <HoverCardInDialog />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix designs the hover card for sighted pointer users. Focusing the trigger opens it, but the card's content is not a reliable way to reach keyboard or screen reader users. Make the trigger a real link whose destination holds the same information.
+
+## API Reference
+
+Built on the [Radix UI Hover Card](https://www.radix-ui.com/primitives/docs/components/hover-card).
+
+### HoverCard
+
+| Prop           | Type                      | Default | Description                      |
+| -------------- | ------------------------- | ------- | -------------------------------- |
+| `open`         | `boolean`                 | -       | Controlled open state            |
+| `defaultOpen`  | `boolean`                 | -       | Open on first render             |
+| `onOpenChange` | `(open: boolean) => void` | -       | Called when the card opens or closes |
+| `openDelay`    | `number`                  | `700`   | Milliseconds before opening      |
+| `closeDelay`   | `number`                  | `300`   | Milliseconds before closing      |
+
+### HoverCardContent
+
+| Prop         | Type                                         | Default    | Description                     |
+| ------------ | -------------------------------------------- | ---------- | ------------------------------- |
+| `side`       | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Preferred side of the trigger   |
+| `align`      | `"start" \| "center" \| "end"`              | `"center"` | Alignment along that side       |
+| `sideOffset` | `number`                                     | `4`        | Gap from the trigger in pixels  |
+| `className`  | `string`                                     | -          | Extra classes, for example width (`w-64` by default) |
+
+`HoverCardTrigger` passes its props to the Radix trigger, which renders a link unless you use `asChild`.
+
+## Related
+
+- [Tooltip](/docs/components/tooltip): a short label for a control.
+- [Popover](/docs/components/popover): opens on click and can hold forms.

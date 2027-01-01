@@ -1,6 +1,6 @@
 ---
 title: Command
-description: A fast, composable command menu for React.
+description: A React command palette built on cmdk, with fuzzy filtering, keyboard navigation, groups, shortcuts and a dialog mode.
 ---
 
 import { CommandInline, CommandBasic, CommandWithShortcuts, CommandWithGroups, CommandManyItems } from "@cortexcn/ui/examples/command";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/command.code";
 <ComponentPreview>
   <CommandInline />
 </ComponentPreview>
+
+Command is a search box over a list of actions. It works inline in a panel or inside `CommandDialog` as a palette, and filters items as the user types.
+
+To choose a form value from a list, use [Combobox](/docs/components/combobox). For a short menu attached to a button, use [Dropdown Menu](/docs/components/dropdown-menu).
 
 ## Installation
 
@@ -20,9 +24,42 @@ import { code } from "@cortexcn/ui/examples/command.code";
 import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator } from "@/components/command";
 ```
 
+```tsx
+function Palette() {
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "k" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setOpen((value) => !value);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <CommandDialog open={open} onOpenChange={setOpen}>
+      <Command>
+        <CommandInput placeholder="Type a command..." />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Actions">
+            <CommandItem onSelect={() => setOpen(false)}>New file</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    </CommandDialog>
+  );
+}
+```
+
 ## Examples
 
 ### Inline
+
+The palette placed directly in the page, with two groups, a separator and shortcut hints.
 
 <ComponentShowcase code={code.CommandInline}>
   <CommandInline />
@@ -30,11 +67,15 @@ import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, Comman
 
 ### Basic
 
+A button opens `CommandDialog`, which wraps a `Command` with one group.
+
 <ComponentShowcase code={code.CommandBasic}>
   <CommandBasic />
 </ComponentShowcase>
 
 ### With shortcuts
+
+`CommandShortcut` shows key hints at the end of each row. It only displays text.
 
 <ComponentShowcase code={code.CommandWithShortcuts}>
   <CommandWithShortcuts />
@@ -42,12 +83,49 @@ import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, Comman
 
 ### With groups
 
+Two `CommandGroup` headings divided by a `CommandSeparator`.
+
 <ComponentShowcase code={code.CommandWithGroups}>
   <CommandWithGroups />
 </ComponentShowcase>
 
 ### Many groups and items
 
+A long list in several groups that scrolls inside `CommandList`.
+
 <ComponentShowcase code={code.CommandManyItems}>
   <CommandManyItems />
 </ComponentShowcase>
+
+`CommandDialog` does not add `Command` around its children, so include it as above. No global shortcut is registered; the example binds `Ctrl` or `Cmd` + `K` itself.
+
+## Keyboard
+
+| Key                       | Action                     |
+| ------------------------- | -------------------------- |
+| `ArrowDown` / `ArrowUp`   | Next or previous item      |
+| `Home` / `End`            | First or last item         |
+| `Enter`                   | Runs the item's `onSelect` |
+| `Escape`                  | Closes `CommandDialog`     |
+
+Pass `label` to `Command` to name the search input for screen readers.
+
+## API Reference
+
+`Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem` and `CommandSeparator` pass their props to [cmdk](https://github.com/dip/cmdk). Useful ones are `filter`, `shouldFilter` and `loop` on `Command`, `heading` on `CommandGroup`, and `value`, `keywords`, `disabled` and `onSelect` on `CommandItem`. `CommandShortcut` is a `span`.
+
+### CommandDialog
+
+| Prop              | Type      | Default                          |
+| ----------------- | --------- | -------------------------------- |
+| `title`           | `string`  | `"Command Palette"`              |
+| `description`     | `string`  | `"Search for a command to run..."` |
+| `showCloseButton` | `boolean` | `false`                          |
+
+It also takes the [Dialog](/docs/components/dialog) root props such as `open` and `onOpenChange`. The title and description are visually hidden.
+
+## Related
+
+- [Combobox](/docs/components/combobox): filtering that sets a value.
+- [Dialog](/docs/components/dialog): the modal used by `CommandDialog`.
+- [Kbd](/docs/components/kbd): styled keys for shortcut hints elsewhere.

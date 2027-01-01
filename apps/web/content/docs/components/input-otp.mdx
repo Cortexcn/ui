@@ -1,6 +1,6 @@
 ---
 title: Input OTP
-description: An accessible one-time password input with copy and paste support.
+description: One-time password input for React with separate digit slots, paste support and patterns. Built on the input-otp library for shadcn/ui.
 ---
 
 import { InputOTPForm, InputOTPSimple, InputOTPPattern, InputOTPWithSeparator, InputOTPAlphanumeric, InputOTPDisabled, InputOTPFourDigits, InputOTPInvalid } from "@cortexcn/ui/examples/input-otp";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/input-otp.code";
 <ComponentPreview>
   <InputOTPForm />
 </ComponentPreview>
+
+Input OTP collects short codes such as email verification, two-factor or PIN entry. It looks like a row of boxes but is one real input underneath, so typing, deleting and pasting a whole code behave as in any text field.
+
+For codes of unknown length or ordinary passwords, use an [Input](/docs/components/input).
 
 ## Installation
 
@@ -20,9 +24,33 @@ import { code } from "@cortexcn/ui/examples/input-otp.code";
 import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/components/input-otp";
 ```
 
+```tsx
+<InputOTP
+  maxLength={6}
+  aria-label="Verification code"
+  onComplete={(code) => verify(code)}
+>
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+`verify` is your own function. Render one `InputOTPSlot` per character, with `index` counting from 0.
+
 ## Examples
 
 ### Form
+
+A verification card with a label, a resend button, two groups of three larger slots and a submit button.
 
 <ComponentShowcase code={code.InputOTPForm}>
   <InputOTPForm />
@@ -30,11 +58,15 @@ import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/comp
 
 ### Simple
 
+Six slots split into two groups by `InputOTPSeparator`.
+
 <ComponentShowcase code={code.InputOTPSimple}>
   <InputOTPSimple />
 </ComponentShowcase>
 
 ### Digits only
+
+`pattern={REGEXP_ONLY_DIGITS}` from `input-otp` rejects anything but numbers.
 
 <ComponentShowcase code={code.InputOTPPattern}>
   <InputOTPPattern />
@@ -42,11 +74,15 @@ import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/comp
 
 ### With separator
 
+Three pairs with two separators, controlled through `value` and `onChange`.
+
 <ComponentShowcase code={code.InputOTPWithSeparator}>
   <InputOTPWithSeparator />
 </ComponentShowcase>
 
 ### Alphanumeric
+
+`pattern={REGEXP_ONLY_DIGITS_AND_CHARS}` accepts letters and numbers.
 
 <ComponentShowcase code={code.InputOTPAlphanumeric}>
   <InputOTPAlphanumeric />
@@ -54,11 +90,15 @@ import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/comp
 
 ### Disabled
 
+The `disabled` prop on `InputOTP` blocks input and fades the slots.
+
 <ComponentShowcase code={code.InputOTPDisabled}>
   <InputOTPDisabled />
 </ComponentShowcase>
 
 ### 4 digits
+
+`maxLength={4}` with four slots, the usual shape for a PIN.
 
 <ComponentShowcase code={code.InputOTPFourDigits}>
   <InputOTPFourDigits />
@@ -66,6 +106,39 @@ import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/comp
 
 ### Invalid state
 
+`aria-invalid` on each slot turns the borders red, and `FieldError` shows the message.
+
 <ComponentShowcase code={code.InputOTPInvalid}>
   <InputOTPInvalid />
 </ComponentShowcase>
+
+## Accessibility
+
+The library renders a single `input` with `autocomplete="one-time-code"` and a numeric `inputmode` by default, so set `inputMode="text"` for letter codes. The slots only draw the characters. Name the input with a `label` or `aria-label`. To expose an error to screen readers, also set `aria-invalid` on `InputOTP` and describe the message with `aria-describedby`, because `aria-invalid` on a slot is only visual. `InputOTPSeparator` has `role="separator"`.
+
+## API Reference
+
+### InputOTP
+
+| Prop                 | Type                      | Default     | Description                              |
+| -------------------- | ------------------------- | ----------- | ---------------------------------------- |
+| `maxLength`          | `number`                  | required    | Number of characters in the code         |
+| `value`              | `string`                  | -           | Controlled value                         |
+| `onChange`           | `(value: string) => void` | -           | Called with the new value                |
+| `onComplete`         | `(value: string) => void` | -           | Called when all characters are filled    |
+| `pattern`            | `string`                  | -           | Regular expression the value must match  |
+| `inputMode`          | `string`                  | `"numeric"` | On-screen keyboard type                  |
+| `containerClassName` | `string`                  | -           | Classes for the wrapper around the slots |
+
+### InputOTPSlot
+
+| Prop    | Type     | Default  | Description                        |
+| ------- | -------- | -------- | ---------------------------------- |
+| `index` | `number` | required | Position of the character to show  |
+
+`InputOTPGroup` and `InputOTPSeparator` pass props to a `div`.
+
+## Related
+
+- [Input](/docs/components/input): one box for any text or password.
+- [Field](/docs/components/field): label, description and error around the code.

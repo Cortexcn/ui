@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Displays a list of options for the user to pick from, triggered by a button.
+description: A React dropdown select for shadcn/ui projects with groups, labels, icons and two sizes, built on Radix Select.
 ---
 
 import { SelectBasic, SelectWithIcons, SelectWithGroups, SelectLargeList, SelectSizes, SelectPlan, SelectWithButton, SelectItemAligned, SelectWithField, SelectInvalid, SelectInline, SelectDisabled, SelectInDialog } from "@cortexcn/ui/examples/select";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/select.code";
 <ComponentPreview>
   <SelectBasic />
 </ComponentPreview>
+
+Select shows one chosen value in a button and opens a styled list to change it. Use it when options need icons, groups or two lines of text. For a plain list that should use the platform's own picker, use [Native Select](/docs/components/native-select). When people need to type to filter a long list, use [Combobox](/docs/components/combobox).
 
 ## Installation
 
@@ -20,9 +22,26 @@ import { code } from "@cortexcn/ui/examples/select.code";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue } from "@/components/select";
 ```
 
+```tsx
+<Select name="fruit" defaultValue="apple">
+  <SelectTrigger aria-label="Fruit" className="w-48">
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectLabel>Fruits</SelectLabel>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</Select>
+```
+
 ## Examples
 
 ### Basic
+
+A placeholder in `SelectValue` and one disabled `SelectItem`.
 
 <ComponentShowcase code={code.SelectBasic}>
   <SelectBasic />
@@ -30,11 +49,15 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScro
 
 ### With icons
 
+Icons sit inside each `SelectItem` and in the placeholder. The two triggers compare `size="sm"` with the default.
+
 <ComponentShowcase code={code.SelectWithIcons}>
   <SelectWithIcons />
 </ComponentShowcase>
 
 ### With groups and labels
+
+`SelectGroup` with `SelectLabel` names each section, and `SelectSeparator` draws the line between them.
 
 <ComponentShowcase code={code.SelectWithGroups}>
   <SelectWithGroups />
@@ -42,11 +65,15 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScro
 
 ### Large list
 
+A hundred items. `SelectContent` already includes the scroll up and scroll down buttons.
+
 <ComponentShowcase code={code.SelectLargeList}>
   <SelectLargeList />
 </ComponentShowcase>
 
 ### Sizes
+
+`size` on `SelectTrigger` is either `"sm"` or `"default"`.
 
 <ComponentShowcase code={code.SelectSizes}>
   <SelectSizes />
@@ -54,11 +81,15 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScro
 
 ### Subscription plan
 
+A controlled select (`value` and `onValueChange`) that draws a name and description both in the list and in the trigger.
+
 <ComponentShowcase code={code.SelectPlan}>
   <SelectPlan />
 </ComponentShowcase>
 
 ### With button
+
+Each trigger size next to a [Button](/docs/components/button) of the matching size.
 
 <ComponentShowcase code={code.SelectWithButton}>
   <SelectWithButton />
@@ -66,11 +97,15 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScro
 
 ### Popper
 
+`position="popper"` on `SelectContent` opens the list against the trigger instead of lining the selected item up over it.
+
 <ComponentShowcase code={code.SelectItemAligned}>
   <SelectItemAligned />
 </ComponentShowcase>
 
 ### With field
+
+[Field](/docs/components/field) adds a label and help text. The `htmlFor` of the label matches the `id` of the trigger.
 
 <ComponentShowcase code={code.SelectWithField}>
   <SelectWithField />
@@ -78,11 +113,15 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScro
 
 ### Invalid
 
+`aria-invalid` on the trigger shows the error style, and `FieldError` shows the message.
+
 <ComponentShowcase code={code.SelectInvalid}>
   <SelectInvalid />
 </ComponentShowcase>
 
 ### Inline with input and NativeSelect
+
+A search [Input](/docs/components/input), a `Select` and a `NativeSelect` in one toolbar row.
 
 <ComponentShowcase code={code.SelectInline}>
   <SelectInline />
@@ -90,12 +129,64 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScro
 
 ### Disabled
 
+`disabled` on `Select` turns off the whole control.
+
 <ComponentShowcase code={code.SelectDisabled}>
   <SelectDisabled />
 </ComponentShowcase>
 
 ### In dialog
 
+A select inside a [Dialog](/docs/components/dialog). The list is rendered in a portal, so the dialog does not clip it.
+
 <ComponentShowcase code={code.SelectInDialog}>
   <SelectInDialog />
 </ComponentShowcase>
+
+## Keyboard
+
+With the trigger focused, `Enter`, `Space`, `ArrowUp` or `ArrowDown` opens the list. Arrow keys move through the items, typing letters jumps to a match, `Enter` selects and `Escape` closes. Radix handles the ARIA roles. Give the trigger a name with a `<label htmlFor>` or `aria-label`, because the placeholder alone is not a label.
+
+## API Reference
+
+### Select
+
+Props go to the [Radix Select](https://www.radix-ui.com/primitives/docs/components/select) root.
+
+| Prop            | Type                      | Default | Description                      |
+| --------------- | ------------------------- | ------- | -------------------------------- |
+| `value`         | `string`                  | -       | Controlled selected value        |
+| `defaultValue`  | `string`                  | -       | Value selected on first render   |
+| `onValueChange` | `(value: string) => void` | -       | Called when the value changes    |
+| `name`          | `string`                  | -       | Field name in a form submission  |
+| `disabled`      | `boolean`                 | `false` | Turns off the control            |
+
+### SelectTrigger
+
+| Prop        | Type                | Default     |
+| ----------- | ------------------- | ----------- |
+| `size`      | `"sm" \| "default"` | `"default"` |
+| `className` | `string`            | -           |
+
+### SelectContent
+
+| Prop       | Type                            | Default          |
+| ---------- | ------------------------------- | ---------------- |
+| `position` | `"item-aligned" \| "popper"`    | `"item-aligned"` |
+| `align`    | `"start" \| "center" \| "end"`   | `"center"`       |
+
+### SelectItem
+
+| Prop       | Type      | Default  |
+| ---------- | --------- | -------- |
+| `value`    | `string`  | required |
+| `disabled` | `boolean` | `false`  |
+
+`SelectValue` takes a `placeholder`. `SelectGroup`, `SelectLabel`, `SelectSeparator` and the scroll buttons pass their props to the Radix part of the same name.
+
+## Related
+
+- [Native Select](/docs/components/native-select): a styled HTML `select`.
+- [Combobox](/docs/components/combobox): a list with a text filter.
+- [Radio Group](/docs/components/radio-group): all options stay visible.
+- [Dropdown Menu](/docs/components/dropdown-menu): runs actions instead of holding a value.

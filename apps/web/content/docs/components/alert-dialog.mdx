@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: A modal dialog that interrupts the user with important content and expects a response.
+description: A React confirmation dialog on Radix UI that blocks the page until the user chooses to confirm or cancel an action.
 ---
 
 import { AlertDialogBasic, AlertDialogSmall, AlertDialogWithMedia, AlertDialogSmallWithMedia, AlertDialogDestructive, AlertDialogInDialog } from "@cortexcn/ui/examples/alert-dialog";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/alert-dialog.code";
 <ComponentPreview>
   <AlertDialogBasic />
 </ComponentPreview>
+
+Alert Dialog asks a question the user has to answer, such as before deleting data. A click on the overlay does not close it, and focus starts on the cancel button, so a destructive action is not triggered by accident.
+
+For forms, settings or content the user can dismiss freely, use [Dialog](/docs/components/dialog). For a message that needs no answer, use [Alert](/docs/components/alert).
 
 ## Installation
 
@@ -20,9 +24,36 @@ import { code } from "@cortexcn/ui/examples/alert-dialog.code";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger } from "@/components/alert-dialog";
 ```
 
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This cannot be undone.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Keep it</AlertDialogCancel>
+      <AlertDialogAction
+        variant="destructive"
+        onClick={() => console.log("deleted")}
+      >
+        Delete
+      </AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
 ## Examples
 
 ### Basic
+
+A title, a description and the two footer buttons, opened from an `AlertDialogTrigger` with `asChild`.
 
 <ComponentShowcase code={code.AlertDialogBasic}>
   <AlertDialogBasic />
@@ -30,11 +61,15 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 ### Small
 
+Pass `size="sm"` to `AlertDialogContent` for a narrow panel where the footer buttons share the width in two columns.
+
 <ComponentShowcase code={code.AlertDialogSmall}>
   <AlertDialogSmall />
 </ComponentShowcase>
 
 ### With media
+
+`AlertDialogMedia` adds an icon tile to the header. On wider screens it sits beside the title and description.
 
 <ComponentShowcase code={code.AlertDialogWithMedia}>
   <AlertDialogWithMedia />
@@ -42,11 +77,15 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 ### Small with media
 
+With `size="sm"`, the icon from `AlertDialogMedia` stays centered above the title.
+
 <ComponentShowcase code={code.AlertDialogSmallWithMedia}>
   <AlertDialogSmallWithMedia />
 </ComponentShowcase>
 
 ### Destructive
+
+A delete confirmation that sets `variant="destructive"` on the trigger and the action, and `variant="ghost"` on cancel.
 
 <ComponentShowcase code={code.AlertDialogDestructive}>
   <AlertDialogDestructive />
@@ -54,6 +93,39 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 ### In dialog
 
+An alert dialog opened from the footer of a [Dialog](/docs/components/dialog), layered on top of it.
+
 <ComponentShowcase code={code.AlertDialogInDialog}>
   <AlertDialogInDialog />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix UI renders the content with `role="alertdialog"`, traps focus inside it and returns focus to the trigger on close. `Escape` closes it, which counts as cancelling. Include `AlertDialogTitle` and `AlertDialogDescription` in every alert dialog, because they give it its accessible name and description.
+
+## API Reference
+
+`AlertDialog` is the [Radix UI Alert Dialog](https://www.radix-ui.com/primitives/docs/components/alert-dialog) root and takes `open`, `defaultOpen` and `onOpenChange`. `AlertDialogContent` already renders the portal and overlay, so `AlertDialogPortal` and `AlertDialogOverlay` are only needed for a custom layout.
+
+### AlertDialogContent
+
+| Prop   | Type                | Default     | Description                  |
+| ------ | ------------------- | ----------- | ---------------------------- |
+| `size` | `"default" \| "sm"` | `"default"` | Panel width and footer layout |
+
+### AlertDialogAction and AlertDialogCancel
+
+Both render a [Button](/docs/components/button) and close the dialog when clicked.
+
+| Prop      | Type             | Default                                 |
+| --------- | ---------------- | --------------------------------------- |
+| `variant` | Button `variant` | `"default"` (action), `"outline"` (cancel) |
+| `size`    | Button `size`    | `"default"`                             |
+
+`AlertDialogTrigger`, `AlertDialogTitle` and `AlertDialogDescription` pass their props to the matching Radix part. `AlertDialogHeader`, `AlertDialogFooter` and `AlertDialogMedia` are `div` elements.
+
+## Related
+
+- [Dialog](/docs/components/dialog): closes on outside click, for forms and general content.
+- [Drawer](/docs/components/drawer): a panel that slides from an edge and can be dragged away.
+- [Sonner](/docs/components/sonner): toasts, for messages that should not block the page.

@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: A control that allows the user to toggle between on and off.
+description: An accessible React on/off switch in two sizes, controlled or uncontrolled, built on Radix Switch.
 ---
 
 import { SwitchBasic, SwitchWithDescription, SwitchWithLabel, SwitchDisabled, SwitchSizes } from "@cortexcn/ui/examples/switch";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/switch.code";
 <ComponentPreview>
   <SwitchBasic />
 </ComponentPreview>
+
+Switch turns one setting on or off, and people expect the change to apply at once. Use it in settings panels. When the choice is only saved after submitting a form, or several items can be ticked, use [Checkbox](/docs/components/checkbox). For a pressed state in a toolbar, use [Toggle](/docs/components/toggle).
 
 ## Installation
 
@@ -20,9 +22,23 @@ import { code } from "@cortexcn/ui/examples/switch.code";
 import { Switch } from "@/components/switch";
 ```
 
+```tsx
+<div className="flex items-center gap-2">
+  <Switch
+    id="emails"
+    name="emails"
+    defaultChecked
+    onCheckedChange={(checked) => console.log(checked)}
+  />
+  <label htmlFor="emails">Email notifications</label>
+</div>
+```
+
 ## Examples
 
 ### Basic
+
+A switch and `FieldLabel` in a horizontal [Field](/docs/components/field).
 
 <ComponentShowcase code={code.SwitchBasic}>
   <SwitchBasic />
@@ -30,11 +46,15 @@ import { Switch } from "@/components/switch";
 
 ### With description
 
+`FieldLabel` wraps the whole `Field`, so clicking the title or description also flips the switch.
+
 <ComponentShowcase code={code.SwitchWithDescription}>
   <SwitchWithDescription />
 </ComponentShowcase>
 
 ### With label
+
+`defaultChecked` starts it on, and `Label` names it through `htmlFor`.
 
 <ComponentShowcase code={code.SwitchWithLabel}>
   <SwitchWithLabel />
@@ -42,12 +62,41 @@ import { Switch } from "@/components/switch";
 
 ### Disabled
 
+`disabled` in both the off and on positions.
+
 <ComponentShowcase code={code.SwitchDisabled}>
   <SwitchDisabled />
 </ComponentShowcase>
 
 ### Sizes
 
+`size="sm"` next to the default size.
+
 <ComponentShowcase code={code.SwitchSizes}>
   <SwitchSizes />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix renders a `button` with `role="switch"` and `aria-checked`, toggled with `Space` or `Enter`. It has no text of its own, so connect a label or set `aria-label`. Keep the label the same in both states and let the switch say whether it is on.
+
+## API Reference
+
+### Switch
+
+Other props go to the [Radix Switch](https://www.radix-ui.com/primitives/docs/components/switch) root.
+
+| Prop              | Type                         | Default     | Description                     |
+| ----------------- | ---------------------------- | ----------- | ------------------------------- |
+| `size`            | `"sm" \| "default"`          | `"default"` | Track and thumb size            |
+| `checked`         | `boolean`                    | -           | Controlled state                |
+| `defaultChecked`  | `boolean`                    | `false`     | State on first render           |
+| `onCheckedChange` | `(checked: boolean) => void` | -           | Called when it flips            |
+| `disabled`        | `boolean`                    | `false`     | Turns off the control           |
+| `name`            | `string`                     | -           | Field name in a form submission |
+
+## Related
+
+- [Checkbox](/docs/components/checkbox): for consent and multiple selection.
+- [Toggle](/docs/components/toggle): a button that stays pressed.
+- [Field](/docs/components/field): label, description and error layout.

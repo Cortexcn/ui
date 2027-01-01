@@ -1,6 +1,6 @@
 ---
 title: Dropdown Menu
-description: Displays a menu of actions or functions, triggered by a button.
+description: A React dropdown menu on Radix UI with groups, submenus, checkbox and radio items, shortcuts and destructive actions.
 ---
 
 import { DropdownMenuBasic, DropdownMenuComplex, DropdownMenuWithIcons, DropdownMenuWithShortcuts, DropdownMenuWithSubmenu, DropdownMenuWithCheckboxes, DropdownMenuWithCheckboxesIcons, DropdownMenuWithRadio, DropdownMenuWithRadioIcons, DropdownMenuWithDestructive, DropdownMenuWithAvatar, DropdownMenuInDialog, DropdownMenuWithInset } from "@cortexcn/ui/examples/dropdown-menu";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/dropdown-menu.code";
 <ComponentPreview>
   <DropdownMenuBasic />
 </ComponentPreview>
+
+Dropdown Menu lists actions behind a button: account menus, row actions in a table or a "more" button. Items can also hold toggles and single choices.
+
+To pick a form value, use [Select](/docs/components/select). For actions on right click, use [Context Menu](/docs/components/context-menu), and for site navigation use [Navigation Menu](/docs/components/navigation-menu).
 
 ## Installation
 
@@ -20,9 +24,27 @@ import { code } from "@cortexcn/ui/examples/dropdown-menu.code";
 import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent } from "@/components/dropdown-menu";
 ```
 
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Account</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent className="w-48">
+    <DropdownMenuLabel>My account</DropdownMenuLabel>
+    <DropdownMenuItem onSelect={() => console.log("profile")}>
+      Profile
+    </DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
 ## Examples
 
 ### Basic
+
+A labelled group, a separator and a `disabled` item.
 
 <ComponentShowcase code={code.DropdownMenuBasic}>
   <DropdownMenuBasic />
@@ -30,11 +52,15 @@ import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuCont
 
 ### Complex
 
+Groups with checkbox items, a submenu and a destructive action in one menu.
+
 <ComponentShowcase code={code.DropdownMenuComplex}>
   <DropdownMenuComplex />
 </ComponentShowcase>
 
 ### With icons
+
+Icons before labels, sized automatically by the item.
 
 <ComponentShowcase code={code.DropdownMenuWithIcons}>
   <DropdownMenuWithIcons />
@@ -42,11 +68,15 @@ import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuCont
 
 ### With shortcuts
 
+`DropdownMenuShortcut` shows key hints without binding them.
+
 <ComponentShowcase code={code.DropdownMenuWithShortcuts}>
   <DropdownMenuWithShortcuts />
 </ComponentShowcase>
 
 ### With submenu
+
+A second level with `DropdownMenuSub`, placed in a `DropdownMenuPortal`.
 
 <ComponentShowcase code={code.DropdownMenuWithSubmenu}>
   <DropdownMenuWithSubmenu />
@@ -54,11 +84,15 @@ import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuCont
 
 ### With checkboxes
 
+`DropdownMenuCheckboxItem` for appearance settings, one of them disabled.
+
 <ComponentShowcase code={code.DropdownMenuWithCheckboxes}>
   <DropdownMenuWithCheckboxes />
 </ComponentShowcase>
 
 ### Checkboxes with icons
+
+Notification preferences as checkbox items that also carry icons.
 
 <ComponentShowcase code={code.DropdownMenuWithCheckboxesIcons}>
   <DropdownMenuWithCheckboxesIcons />
@@ -66,11 +100,15 @@ import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuCont
 
 ### With radio group
 
+`DropdownMenuRadioGroup` picks one panel position.
+
 <ComponentShowcase code={code.DropdownMenuWithRadio}>
   <DropdownMenuWithRadio />
 </ComponentShowcase>
 
 ### Radio with icons
+
+A payment method chooser with an icon on each radio item.
 
 <ComponentShowcase code={code.DropdownMenuWithRadioIcons}>
   <DropdownMenuWithRadioIcons />
@@ -78,11 +116,15 @@ import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuCont
 
 ### With destructive items
 
+`variant="destructive"` marks actions that remove things.
+
 <ComponentShowcase code={code.DropdownMenuWithDestructive}>
   <DropdownMenuWithDestructive />
 </ComponentShowcase>
 
 ### With avatar
+
+Account menus opened from buttons that contain an [Avatar](/docs/components/avatar).
 
 <ComponentShowcase code={code.DropdownMenuWithAvatar}>
   <DropdownMenuWithAvatar />
@@ -90,12 +132,49 @@ import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuCont
 
 ### In dialog
 
+A menu with a submenu opened from inside a dialog.
+
 <ComponentShowcase code={code.DropdownMenuInDialog}>
   <DropdownMenuInDialog />
 </ComponentShowcase>
 
 ### With inset
 
+`inset` aligns plain rows with rows that have an icon or indicator.
+
 <ComponentShowcase code={code.DropdownMenuWithInset}>
   <DropdownMenuWithInset />
 </ComponentShowcase>
+
+The content is as wide as the trigger, with an `8rem` minimum. Set a width class on `DropdownMenuContent` when the trigger is narrow.
+
+## Keyboard
+
+`Enter`, `Space` or `ArrowDown` on the trigger opens the menu. Arrow keys move between items, typing jumps to a match, `ArrowRight` and `ArrowLeft` open and close submenus, and `Escape` closes and returns focus. Label icon-only triggers with `aria-label`.
+
+## API Reference
+
+Parts wrap the [Radix UI Dropdown Menu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu), so the root takes `open`, `onOpenChange` and `modal`.
+
+### DropdownMenuContent
+
+| Prop         | Type                             | Default   |
+| ------------ | -------------------------------- | --------- |
+| `align`      | `"start" \| "center" \| "end"`    | `"start"` |
+| `sideOffset` | `number`                         | `4`       |
+
+### DropdownMenuItem
+
+| Prop       | Type                         | Default     |
+| ---------- | ---------------------------- | ----------- |
+| `variant`  | `"default" \| "destructive"` | `"default"` |
+| `inset`    | `boolean`                    | -           |
+| `onSelect` | `(event: Event) => void`     | -           |
+
+`DropdownMenuCheckboxItem`, `DropdownMenuRadioItem`, `DropdownMenuSubTrigger` and `DropdownMenuLabel` accept `inset` too. `DropdownMenuShortcut` is a `span`.
+
+## Related
+
+- [Context Menu](/docs/components/context-menu): the same items on right click.
+- [Menubar](/docs/components/menubar): several menus in an application bar.
+- [Select](/docs/components/select): choosing a value in a form.

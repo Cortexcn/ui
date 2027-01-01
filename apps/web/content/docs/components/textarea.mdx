@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: Displays a form textarea or a component that looks like a textarea.
+description: A styled native textarea for React that grows with its content and has focus, invalid and disabled states.
 ---
 
 import { TextareaBasic, TextareaInvalid, TextareaWithLabel, TextareaWithDescription, TextareaDisabled } from "@cortexcn/ui/examples/textarea";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/textarea.code";
 <ComponentPreview>
   <TextareaBasic />
 </ComponentPreview>
+
+Textarea is the HTML `textarea` with shadcn/ui input styling. It uses the CSS `field-sizing: content` rule, so in browsers that support it the box grows as people type, from a minimum height of `min-h-16`. Use it for messages and descriptions. For a single line, use [Input](/docs/components/input), and to add buttons or counters inside the border, use [Input Group](/docs/components/input-group).
 
 ## Installation
 
@@ -20,9 +22,19 @@ import { code } from "@cortexcn/ui/examples/textarea.code";
 import { Textarea } from "@/components/textarea";
 ```
 
+```tsx
+<form>
+  <label htmlFor="bio">Bio</label>
+  <Textarea id="bio" name="bio" maxLength={280} className="min-h-32 max-h-64" />
+  <button type="submit">Save</button>
+</form>
+```
+
 ## Examples
 
 ### Basic
+
+A textarea with a `placeholder` and no other props.
 
 <ComponentShowcase code={code.TextareaBasic}>
   <TextareaBasic />
@@ -30,11 +42,15 @@ import { Textarea } from "@/components/textarea";
 
 ### Invalid
 
+`aria-invalid="true"` switches the border and ring to the destructive color.
+
 <ComponentShowcase code={code.TextareaInvalid}>
   <TextareaInvalid />
 </ComponentShowcase>
 
 ### With label
+
+`FieldLabel` is linked by `id`, and `rows={6}` sets the height where `field-sizing` is not supported.
 
 <ComponentShowcase code={code.TextareaWithLabel}>
   <TextareaWithLabel />
@@ -42,12 +58,36 @@ import { Textarea } from "@/components/textarea";
 
 ### With description
 
+`FieldDescription` adds help text under the box.
+
 <ComponentShowcase code={code.TextareaWithDescription}>
   <TextareaWithDescription />
 </ComponentShowcase>
 
 ### Disabled
 
+`disabled` blocks typing and fades the field.
+
 <ComponentShowcase code={code.TextareaDisabled}>
   <TextareaDisabled />
 </ComponentShowcase>
+
+## Sizing
+
+Where `field-sizing` is supported, `rows` does not set the height. Use a `min-h-*` class for a taller start and `max-h-*` to stop it growing.
+
+## Accessibility
+
+A placeholder is not a label: connect a `label` with `htmlFor`. When you set `aria-invalid`, also show the error text and point to it with `aria-describedby`.
+
+## API Reference
+
+### Textarea
+
+All native `textarea` props go to the element, including `value`, `defaultValue`, `onChange`, `name`, `maxLength`, `required` and `disabled`. There are no variants, style it with `className`.
+
+## Related
+
+- [Input](/docs/components/input): single line text.
+- [Input Group](/docs/components/input-group): textarea with addons inside one border.
+- [Field](/docs/components/field): label, help and error layout.

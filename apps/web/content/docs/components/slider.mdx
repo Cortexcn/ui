@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: An input where the user selects a value from within a given range.
+description: A React range slider with one or several thumbs, horizontal or vertical, controlled or not, built on Radix Slider.
 ---
 
 import { SliderBasic, SliderRange, SliderMultiple, SliderVertical, SliderControlled, SliderDisabled } from "@cortexcn/ui/examples/slider";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/slider.code";
 <ComponentPreview>
   <SliderBasic />
 </ComponentPreview>
+
+Slider lets people pick a number, or a range, by dragging along a track. Use it when the rough position matters more than the exact figure, such as volume or a price filter. When people need to type an exact number, use an [Input](/docs/components/input) with `type="number"`.
 
 ## Installation
 
@@ -20,9 +22,17 @@ import { code } from "@cortexcn/ui/examples/slider.code";
 import { Slider } from "@/components/slider";
 ```
 
+```tsx
+<form>
+  <Slider name="price" defaultValue={[20, 80]} min={0} max={100} step={5} />
+</form>
+```
+
 ## Examples
 
 ### Basic
+
+One thumb, set by a `defaultValue` array with a single number.
 
 <ComponentShowcase code={code.SliderBasic}>
   <SliderBasic />
@@ -30,11 +40,15 @@ import { Slider } from "@/components/slider";
 
 ### Range
 
+Two numbers give two thumbs with the filled range between them.
+
 <ComponentShowcase code={code.SliderRange}>
   <SliderRange />
 </ComponentShowcase>
 
 ### Multiple thumbs
+
+Three values give three thumbs, snapping in steps of 10.
 
 <ComponentShowcase code={code.SliderMultiple}>
   <SliderMultiple />
@@ -42,11 +56,15 @@ import { Slider } from "@/components/slider";
 
 ### Vertical
 
+`orientation="vertical"` with a height class such as `h-40`.
+
 <ComponentShowcase code={code.SliderVertical}>
   <SliderVertical />
 </ComponentShowcase>
 
 ### Controlled
+
+`value` and `onValueChange` keep the two temperatures in React state and print them above the track.
 
 <ComponentShowcase code={code.SliderControlled}>
   <SliderControlled />
@@ -54,6 +72,42 @@ import { Slider } from "@/components/slider";
 
 ### Disabled
 
+`disabled` blocks input and fades the control.
+
 <ComponentShowcase code={code.SliderDisabled}>
   <SliderDisabled />
 </ComponentShowcase>
+
+## Values
+
+Always pass `value` or `defaultValue` as an array. The wrapper draws one thumb per entry, and with neither prop it draws two.
+
+## Keyboard
+
+Arrow keys move the focused thumb by one `step`. `PageUp`, `PageDown` and `Shift` with an arrow move in larger jumps, and `Home` and `End` go to the limits.
+
+Each thumb has `role="slider"`. With two thumbs Radix labels them "Minimum" and "Maximum", with three or more "Value 1 of 3" and so on. A single thumb gets no name, and `aria-label` on `Slider` lands on the root, not the thumb. Edit the copied component to pass a label to `SliderPrimitive.Thumb` when you use it.
+
+## API Reference
+
+### Slider
+
+Other props go to the [Radix Slider](https://www.radix-ui.com/primitives/docs/components/slider) root.
+
+| Prop            | Type                          | Default        | Description                            |
+| --------------- | ----------------------------- | -------------- | -------------------------------------- |
+| `value`         | `number[]`                    | -              | Controlled values, one per thumb       |
+| `defaultValue`  | `number[]`                    | -              | Values on first render                 |
+| `onValueChange` | `(value: number[]) => void`   | -              | Called while the value changes         |
+| `onValueCommit` | `(value: number[]) => void`   | -              | Called when the change is finished     |
+| `min`           | `number`                      | `0`            | Lowest value                           |
+| `max`           | `number`                      | `100`          | Highest value                          |
+| `step`          | `number`                      | `1`            | Size of one increment                  |
+| `orientation`   | `"horizontal" \| "vertical"`  | `"horizontal"` | Direction of the track                 |
+| `disabled`      | `boolean`                     | `false`        | Turns off the control                  |
+
+## Related
+
+- [Input](/docs/components/input): for typed, exact values.
+- [Progress](/docs/components/progress): shows a value the user cannot change.
+- [Radio Group](/docs/components/radio-group): for a few named steps.

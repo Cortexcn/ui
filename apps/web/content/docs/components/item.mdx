@@ -1,6 +1,6 @@
 ---
 title: Item
-description: A versatile row for displaying media, a title, a description, and actions.
+description: React list row component with slots for media, title, description and actions. Three variants and three sizes, styled with Tailwind CSS.
 ---
 
 import { DefaultVariantItems, OutlineVariantItems, MutedVariantItems, DefaultVariantItemsSmall, OutlineVariantItemsSmall, MutedVariantItemsSmall, DefaultVariantItemsExtraSmall, OutlineVariantItemsExtraSmall, MutedVariantItemsExtraSmall, DefaultLinkItems, OutlineLinkItems, MutedLinkItems, DefaultItemGroup, OutlineItemGroup, MutedItemGroup, ItemSeparatorExample, ItemHeaderExamples, ItemFooterExamples, ItemHeaderAndFooterExamples, ItemWithDrawer, DefaultVariantItemsWithImage, OutlineVariantItemsWithImage, OutlineVariantItemsWithImageSmall, OutlineVariantItemsWithImageExtraSmall, MutedVariantItemsWithImage } from "@cortexcn/ui/examples/item";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/item.code";
 <ComponentPreview>
   <DefaultVariantItems />
 </ComponentPreview>
+
+Item lays out one row of a settings list, search result, file list or notification: something on the left, text in the middle, actions on the right. It can also become a link or a button with `asChild`.
+
+For a larger block with its own header and footer sections, use a [Card](/docs/components/card). For a form control with a label and error, use [Field](/docs/components/field). Data with columns belongs in a [Table](/docs/components/table).
 
 ## Installation
 
@@ -20,9 +24,30 @@ import { code } from "@cortexcn/ui/examples/item.code";
 import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, ItemTitle, ItemDescription, ItemHeader, ItemFooter } from "@/components/item";
 ```
 
+```tsx
+<ItemGroup>
+  <div role="listitem">
+    <Item variant="outline">
+      <ItemMedia variant="icon">
+        <InboxIcon />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>Inbox</ItemTitle>
+        <ItemDescription>View all incoming messages.</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button size="sm">Open</Button>
+      </ItemActions>
+    </Item>
+  </div>
+</ItemGroup>
+```
+
 ## Examples
 
 ### Default
+
+Rows with a transparent border, from a title alone up to media, description and two actions.
 
 <ComponentShowcase code={code.DefaultVariantItems}>
   <DefaultVariantItems />
@@ -30,11 +55,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Outline
 
+`variant="outline"` gives every row a visible border.
+
 <ComponentShowcase code={code.OutlineVariantItems}>
   <OutlineVariantItems />
 </ComponentShowcase>
 
 ### Muted
+
+`variant="muted"` fills the row with a soft background instead of a border.
 
 <ComponentShowcase code={code.MutedVariantItems}>
   <MutedVariantItems />
@@ -42,11 +71,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Small
 
+`size="sm"` reduces the padding and gap of the default variant.
+
 <ComponentShowcase code={code.DefaultVariantItemsSmall}>
   <DefaultVariantItemsSmall />
 </ComponentShowcase>
 
 ### Outline, small
+
+Bordered rows at `size="sm"`.
 
 <ComponentShowcase code={code.OutlineVariantItemsSmall}>
   <OutlineVariantItemsSmall />
@@ -54,11 +87,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Muted, small
 
+Filled rows at `size="sm"`.
+
 <ComponentShowcase code={code.MutedVariantItemsSmall}>
   <MutedVariantItemsSmall />
 </ComponentShowcase>
 
 ### Extra small
+
+`size="xs"`, the tightest spacing, suited to dense lists.
 
 <ComponentShowcase code={code.DefaultVariantItemsExtraSmall}>
   <DefaultVariantItemsExtraSmall />
@@ -66,11 +103,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Outline, extra small
 
+The `outline` variant combined with `size="xs"`.
+
 <ComponentShowcase code={code.OutlineVariantItemsExtraSmall}>
   <OutlineVariantItemsExtraSmall />
 </ComponentShowcase>
 
 ### Muted, extra small
+
+The `muted` variant combined with `size="xs"`.
 
 <ComponentShowcase code={code.MutedVariantItemsExtraSmall}>
   <MutedVariantItemsExtraSmall />
@@ -78,11 +119,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### asChild
 
+`asChild` renders each row as an `a` element, so the whole row is a link with a hover background.
+
 <ComponentShowcase code={code.DefaultLinkItems}>
   <DefaultLinkItems />
 </ComponentShowcase>
 
 ### Outline, asChild
+
+Bordered link rows made with `asChild` and `variant="outline"`.
 
 <ComponentShowcase code={code.OutlineLinkItems}>
   <OutlineLinkItems />
@@ -90,11 +135,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Muted, asChild
 
+Link rows on the muted background.
+
 <ComponentShowcase code={code.MutedLinkItems}>
   <MutedLinkItems />
 </ComponentShowcase>
 
 ### ItemGroup
+
+`ItemGroup` stacks rows with a consistent gap that tightens for smaller sizes.
 
 <ComponentShowcase code={code.DefaultItemGroup}>
   <DefaultItemGroup />
@@ -102,11 +151,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Outline, ItemGroup
 
+A group of bordered rows.
+
 <ComponentShowcase code={code.OutlineItemGroup}>
   <OutlineItemGroup />
 </ComponentShowcase>
 
 ### Muted, ItemGroup
+
+A group of filled rows.
 
 <ComponentShowcase code={code.MutedItemGroup}>
   <MutedItemGroup />
@@ -114,11 +167,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### ItemSeparator
 
+`ItemSeparator` draws a horizontal line between the rows of a group.
+
 <ComponentShowcase code={code.ItemSeparatorExample}>
   <ItemSeparatorExample />
 </ComponentShowcase>
 
 ### ItemHeader
+
+`ItemHeader` takes the full width above the content, here for a category name.
 
 <ComponentShowcase code={code.ItemHeaderExamples}>
   <ItemHeaderExamples />
@@ -126,11 +183,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### ItemFooter
 
+`ItemFooter` adds a full-width line below the content for dates, authors or counts.
+
 <ComponentShowcase code={code.ItemFooterExamples}>
   <ItemFooterExamples />
 </ComponentShowcase>
 
 ### ItemHeader and ItemFooter
+
+Both parts on the same row: category on top, status underneath.
 
 <ComponentShowcase code={code.ItemHeaderAndFooterExamples}>
   <ItemHeaderAndFooterExamples />
@@ -138,11 +199,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Item with drawer
 
+An `Item` used as a `DrawerTrigger` through `asChild`, opening a [Drawer](/docs/components/drawer) that lists files.
+
 <ComponentShowcase code={code.ItemWithDrawer}>
   <ItemWithDrawer />
 </ComponentShowcase>
 
 ### Default, ItemMedia image
+
+`ItemMedia variant="image"` crops an image into a square thumbnail.
 
 <ComponentShowcase code={code.DefaultVariantItemsWithImage}>
   <DefaultVariantItemsWithImage />
@@ -150,11 +215,15 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Outline, ItemMedia image
 
+Thumbnails in bordered rows.
+
 <ComponentShowcase code={code.OutlineVariantItemsWithImage}>
   <OutlineVariantItemsWithImage />
 </ComponentShowcase>
 
 ### Outline, ItemMedia image, small
+
+At `size="sm"` the thumbnail shrinks with the row.
 
 <ComponentShowcase code={code.OutlineVariantItemsWithImageSmall}>
   <OutlineVariantItemsWithImageSmall />
@@ -162,12 +231,44 @@ import { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, It
 
 ### Outline, ItemMedia image, extra small
 
+The smallest thumbnail size, with a title and optional action.
+
 <ComponentShowcase code={code.OutlineVariantItemsWithImageExtraSmall}>
   <OutlineVariantItemsWithImageExtraSmall />
 </ComponentShowcase>
 
 ### Muted, ItemMedia image
 
+Thumbnails in rows with the muted fill.
+
 <ComponentShowcase code={code.MutedVariantItemsWithImage}>
   <MutedVariantItemsWithImage />
 </ComponentShowcase>
+
+## Accessibility
+
+`Item` renders a `div` with no role. `ItemGroup` has `role="list"`, but items do not set `role="listitem"`, so wrap each one in an element with that role (or render your own list). For a clickable row, use `asChild` with a real `a` or `button`, and do not nest other buttons or links inside it. `ItemTitle` is a `div`, not a heading, and both title and description are clamped (one and two lines).
+
+## API Reference
+
+### Item
+
+| Prop      | Type                                    | Default     | Description                        |
+| --------- | --------------------------------------- | ----------- | ---------------------------------- |
+| `variant` | `"default" \| "outline" \| "muted"`     | `"default"` | Border and background style        |
+| `size`    | `"default" \| "sm" \| "xs"`             | `"default"` | Padding and gap                    |
+| `asChild` | `boolean`                               | `false`     | Render the child element as the row |
+
+### ItemMedia
+
+| Prop      | Type                                | Default     | Description                           |
+| --------- | ----------------------------------- | ----------- | ------------------------------------- |
+| `variant` | `"default" \| "icon" \| "image"`     | `"default"` | `icon` sizes icons, `image` crops images |
+
+`ItemSeparator` passes its props to [Separator](/docs/components/separator). `ItemGroup`, `ItemContent`, `ItemTitle`, `ItemActions`, `ItemHeader` and `ItemFooter` are `div` elements, and `ItemDescription` is a `p`.
+
+## Related
+
+- [Card](/docs/components/card): a bigger container with header and footer.
+- [Field](/docs/components/field): rows built around a form control.
+- [Table](/docs/components/table): records with several columns.

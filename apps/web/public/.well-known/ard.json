@@ -1,0 +1,28 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:cortexcn.dev:mcp",
+      "displayName": "Cortexcn MCP server",
+      "description": "Search, read, and install shadcn/ui components, blocks, and charts from the Cortexcn registry. Hosted, read-only, and free, with no sign-in.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://ui.cortexcn.dev/mcp-server-card.json",
+      "representativeQueries": [
+        "Find a shadcn/ui hero section with a product preview",
+        "Which React charts can I use for a dashboard?",
+        "Install the Cortexcn button and dialog in my project"
+      ]
+    },
+    {
+      "identifier": "urn:air:cortexcn.dev:agent-skills",
+      "displayName": "Cortexcn agent skills",
+      "description": "Skills that teach a coding agent to find, install, and style Cortexcn items.",
+      "type": "application/agent-skills+json",
+      "url": "https://ui.cortexcn.dev/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "How do I build a page with Cortexcn components?",
+        "Follow the Cortexcn design system in this project"
+      ]
+    }
+  ]
+}

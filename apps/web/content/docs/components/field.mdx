@@ -1,6 +1,6 @@
 ---
 title: Field
-description: Combines labels, controls, and help text into accessible form fields.
+description: "React form field parts for shadcn/ui: label, description, error message and fieldset layout around any input, in vertical or horizontal rows."
 ---
 
 import { InputFields, TextareaFields, SelectFields, CheckboxFields, RadioFields, SwitchFields, SliderFields, NativeSelectFields, InputOTPFields, HorizontalFields } from "@cortexcn/ui/examples/field";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/field.code";
 <ComponentPreview>
   <InputFields />
 </ComponentPreview>
+
+Field wraps one control with its label, help text and error, and `FieldGroup` and `FieldSet` arrange several of them. It manages no form state or validation, so it works with plain forms or any form library.
+
+If you only need a caption for one control, [Label](/docs/components/label) is enough. To attach icons or buttons to an input itself, use [Input Group](/docs/components/input-group).
 
 ## Installation
 
@@ -20,9 +24,34 @@ import { code } from "@cortexcn/ui/examples/field.code";
 import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegend, FieldSeparator, FieldSet, FieldContent, FieldTitle } from "@/components/field";
 ```
 
+```tsx
+<FieldSet>
+  <FieldLegend>Account</FieldLegend>
+  <FieldGroup>
+    <Field data-invalid={!!error}>
+      <FieldLabel htmlFor="email">Email</FieldLabel>
+      <Input
+        id="email"
+        type="email"
+        aria-invalid={!!error}
+        aria-describedby="email-help"
+      />
+      <FieldDescription id="email-help">
+        Used for sign in.
+      </FieldDescription>
+      <FieldError>{error}</FieldError>
+    </Field>
+  </FieldGroup>
+</FieldSet>
+```
+
+`Input` comes from [Input](/docs/components/input), and `error` is a string from your own validation.
+
 ## Examples
 
 ### Input fields
+
+Stacked fields with `FieldDescription` above or below the input, a required mark, a [Badge](/docs/components/badge) in the label, and invalid and disabled states.
 
 <ComponentShowcase code={code.InputFields}>
   <InputFields />
@@ -30,11 +59,15 @@ import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegen
 
 ### Textarea fields
 
+The same structure around a [Textarea](/docs/components/textarea), with `data-invalid` and `data-disabled` set on `Field`.
+
 <ComponentShowcase code={code.TextareaFields}>
   <TextareaFields />
 </ComponentShowcase>
 
 ### Select fields
+
+`FieldLabel htmlFor` points at the `id` of each `SelectTrigger`. Invalid state goes on the trigger as `aria-invalid`.
 
 <ComponentShowcase code={code.SelectFields}>
   <SelectFields />
@@ -42,11 +75,15 @@ import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegen
 
 ### Checkbox fields
 
+`orientation="horizontal"` puts the box beside its label. Wrapping a whole `Field` in `FieldLabel` makes a clickable card, and `FieldSet` groups related boxes.
+
 <ComponentShowcase code={code.CheckboxFields}>
   <CheckboxFields />
 </ComponentShowcase>
 
 ### Radio fields
+
+Each [Radio Group](/docs/components/radio-group) sits in a `FieldSet` or uses `FieldContent` and `FieldTitle` for two-line options.
 
 <ComponentShowcase code={code.RadioFields}>
   <RadioFields />
@@ -54,11 +91,15 @@ import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegen
 
 ### Switch fields
 
+Horizontal rows where `FieldContent` holds the label and description next to a [Switch](/docs/components/switch).
+
 <ComponentShowcase code={code.SwitchFields}>
   <SwitchFields />
 </ComponentShowcase>
 
 ### Slider fields
+
+Sliders under a `FieldLabel`, with a `FieldDescription` that shows the current value.
 
 <ComponentShowcase code={code.SliderFields}>
   <SliderFields />
@@ -66,11 +107,15 @@ import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegen
 
 ### Native select fields
 
+A [Native Select](/docs/components/native-select) in each field, including grouped options and error states.
+
 <ComponentShowcase code={code.NativeSelectFields}>
   <NativeSelectFields />
 </ComponentShowcase>
 
 ### OTP input fields
+
+[Input OTP](/docs/components/input-otp) with a label and description for codes and a 4-digit PIN.
 
 <ComponentShowcase code={code.InputOTPFields}>
   <InputOTPFields />
@@ -78,6 +123,46 @@ import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegen
 
 ### Horizontal fields
 
+`orientation="horizontal"` with `FieldContent` places the text on the left and the control on the right.
+
 <ComponentShowcase code={code.HorizontalFields}>
   <HorizontalFields />
 </ComponentShowcase>
+
+## Accessibility
+
+`Field` renders a `div` with `role="group"`, `FieldSet` a native `fieldset` and `FieldLegend` a `legend`. `FieldError` has `role="alert"` and renders nothing when there is no message.
+
+Some links are yours to add: match `htmlFor` with the control `id`, set `aria-invalid` on the control (`data-invalid` on `Field` only changes colour), and point `aria-describedby` at the description or error.
+
+## API Reference
+
+### Field
+
+| Prop          | Type                                           | Default      | Description                                                            |
+| ------------- | ---------------------------------------------- | ------------ | ---------------------------------------------------------------------- |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | `responsive` switches to a row when the `FieldGroup` is wide enough    |
+| `className`   | `string`                                       | -            | Extra classes                                                          |
+
+### FieldLegend
+
+| Prop      | Type                  | Default    | Description                   |
+| --------- | --------------------- | ---------- | ----------------------------- |
+| `variant` | `"legend" \| "label"` | `"legend"` | `label` uses the smaller text |
+
+### FieldError
+
+| Prop       | Type                      | Default | Description                                                              |
+| ---------- | ------------------------- | ------- | ------------------------------------------------------------------------ |
+| `errors`   | `Array<{ message?: string }>` | - | Shows one message, or a list when messages differ. Ignored with children |
+| `children` | `React.ReactNode`         | -       | Custom error content                                                     |
+
+### FieldSeparator
+
+Draws a [Separator](/docs/components/separator), with optional `children` as text in the middle. `FieldLabel` passes its props to `Label`. `FieldGroup`, `FieldContent` and `FieldTitle` are `div` elements, and `FieldDescription` is a `p`.
+
+## Related
+
+- [Label](/docs/components/label): the caption alone, without layout or error parts.
+- [Input Group](/docs/components/input-group): addons inside the border of one input.
+- [Input](/docs/components/input): the basic text control to put in a field.

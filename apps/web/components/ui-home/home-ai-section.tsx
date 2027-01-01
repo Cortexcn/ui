@@ -23,7 +23,7 @@ export function HomeAiSection() {
       reverse
       secondary={{
         label: "See the blocks",
-        href: "/blocks?category=ai-assistant",
+        href: "/blocks/ai-assistant",
       }}
       stage={<AiStageLoader />}
       stageLabel="The Reasoning block streaming an assistant's thinking into a chat."

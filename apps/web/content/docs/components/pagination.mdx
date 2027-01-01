@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: Page navigation with next and previous links.
+description: "Pagination links for React lists and tables: page numbers, previous, next and ellipsis as real anchors in a labelled nav. For shadcn/ui."
 ---
 
 import { PaginationBasic, PaginationSimple, PaginationIconsOnly } from "@cortexcn/ui/examples/pagination";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/pagination.code";
 <ComponentPreview>
   <PaginationBasic />
 </ComponentPreview>
+
+Pagination renders the controls for moving through pages of results. You work out which page numbers to show and which is current: the component only draws them.
+
+The links are real `a` elements, which suits pages addressed by URL. For a slideshow of items use [Carousel](/docs/components/carousel), and for scrolling inside a fixed box use [Scroll Area](/docs/components/scroll-area).
 
 ## Installation
 
@@ -20,9 +24,32 @@ import { code } from "@cortexcn/ui/examples/pagination.code";
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/pagination";
 ```
 
+```tsx
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="/posts?page=1" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="/posts?page=1">1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="/posts?page=2" isActive>
+        2
+      </PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="/posts?page=3" />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
 ## Examples
 
 ### Basic
+
+Previous and next around three page numbers and an ellipsis, with `isActive` on page 2.
 
 <ComponentShowcase code={code.PaginationBasic}>
   <PaginationBasic />
@@ -30,12 +57,43 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, Pagi
 
 ### Simple
 
+Only page numbers, five `PaginationLink` items.
+
 <ComponentShowcase code={code.PaginationSimple}>
   <PaginationSimple />
 </ComponentShowcase>
 
 ### With select
 
+A rows per page [Select](/docs/components/select) beside previous and next links.
+
 <ComponentShowcase code={code.PaginationIconsOnly}>
   <PaginationIconsOnly />
 </ComponentShowcase>
+
+## Accessibility
+
+`Pagination` renders a `nav` with `aria-label="pagination"` around a list. The active link gets `aria-current="page"`. Previous and next carry their own `aria-label`, which stays when their text is hidden on small screens. Links move with `Tab` and open with `Enter`. An anchor cannot be `disabled`, so on the first or last page leave out the control instead. The ellipsis is hidden from screen readers.
+
+## API Reference
+
+### PaginationLink
+
+| Prop       | Type      | Default  | Description                                 |
+| ---------- | --------- | -------- | ------------------------------------------- |
+| `isActive` | `boolean` | -        | Outline style and `aria-current="page"`     |
+| `size`     | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"icon"` | [Button](/docs/components/button) size |
+| `href`     | `string`  | -        | Target of the link                          |
+
+### PaginationPrevious and PaginationNext
+
+| Prop   | Type     | Default                   | Description                   |
+| ------ | -------- | ------------------------- | ----------------------------- |
+| `text` | `string` | `"Previous"` or `"Next"` | Visible text from the `sm` breakpoint |
+
+`PaginationContent`, `PaginationItem` and `PaginationEllipsis` pass props to a `ul`, `li` and `span`.
+
+## Related
+
+- [Table](/docs/components/table): the data that is often paged.
+- [Breadcrumb](/docs/components/breadcrumb): position in a page hierarchy, not in a list.

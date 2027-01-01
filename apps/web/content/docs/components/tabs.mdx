@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: A set of layered sections of content, shown one at a time.
+description: React tabs with a pill or line style and a vertical layout, showing one panel at a time. Built on Radix Tabs.
 ---
 
 import { TabsBasic, TabsLine, TabsVariantsComparison, TabsDisabled, TabsWithIcons, TabsIconOnly, TabsMultiple, TabsWithContent, TabsLineWithContent, TabsLineDisabled, TabsWithDropdown, TabsVertical, TabsWithInputAndButton } from "@cortexcn/ui/examples/tabs";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/tabs.code";
 <ComponentPreview>
   <TabsBasic />
 </ComponentPreview>
+
+Tabs switch between related views in the same place without leaving the page. Use them when people read one view at a time. If several sections should be open together, use [Accordion](/docs/components/accordion). If each view needs its own URL, use real links, for example in a [Navigation Menu](/docs/components/navigation-menu).
 
 ## Installation
 
@@ -20,9 +22,22 @@ import { code } from "@cortexcn/ui/examples/tabs.code";
 import { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "@/components/tabs";
 ```
 
+```tsx
+<Tabs defaultValue="account">
+  <TabsList variant="line" aria-label="Settings">
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Profile fields go here.</TabsContent>
+  <TabsContent value="password">Password fields go here.</TabsContent>
+</Tabs>
+```
+
 ## Examples
 
 ### Basic
+
+A `TabsList` with two triggers, opened on `defaultValue`.
 
 <ComponentShowcase code={code.TabsBasic}>
   <TabsBasic />
@@ -30,11 +45,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "@/co
 
 ### Line
 
+`variant="line"` on `TabsList` swaps the filled background for an underline.
+
 <ComponentShowcase code={code.TabsLine}>
   <TabsLine />
 </ComponentShowcase>
 
 ### Variants alignment
+
+The default and line lists side by side to compare their height and spacing.
 
 <ComponentShowcase code={code.TabsVariantsComparison}>
   <TabsVariantsComparison />
@@ -42,11 +61,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "@/co
 
 ### Disabled
 
+`disabled` on a `TabsTrigger`.
+
 <ComponentShowcase code={code.TabsDisabled}>
   <TabsDisabled />
 </ComponentShowcase>
 
 ### With icons
+
+An icon with `data-icon="inline-start"` before each label.
 
 <ComponentShowcase code={code.TabsWithIcons}>
   <TabsWithIcons />
@@ -54,11 +77,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "@/co
 
 ### Icon only
 
+Triggers that hold just an icon. Add `aria-label` to each one in your own code.
+
 <ComponentShowcase code={code.TabsIconOnly}>
   <TabsIconOnly />
 </ComponentShowcase>
 
 ### Multiple
+
+Four triggers in one list.
 
 <ComponentShowcase code={code.TabsMultiple}>
   <TabsMultiple />
@@ -66,11 +93,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "@/co
 
 ### With content
 
+Each `TabsContent` has the same `value` as the trigger that shows it.
+
 <ComponentShowcase code={code.TabsWithContent}>
   <TabsWithContent />
 </ComponentShowcase>
 
 ### Line with content
+
+The line variant above a bordered panel.
 
 <ComponentShowcase code={code.TabsLineWithContent}>
   <TabsLineWithContent />
@@ -78,11 +109,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "@/co
 
 ### Line disabled
 
+A disabled trigger in the line variant.
+
 <ComponentShowcase code={code.TabsLineDisabled}>
   <TabsLineDisabled />
 </ComponentShowcase>
 
 ### With dropdown
+
+A [Dropdown Menu](/docs/components/dropdown-menu) for extra actions sits beside the list, outside it.
 
 <ComponentShowcase code={code.TabsWithDropdown}>
   <TabsWithDropdown />
@@ -90,12 +125,48 @@ import { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "@/co
 
 ### Vertical
 
+`orientation="vertical"` stacks the triggers beside the content.
+
 <ComponentShowcase code={code.TabsVertical}>
   <TabsVertical />
 </ComponentShowcase>
 
 ### With input and button
 
+A search field and a button share the row with the list.
+
 <ComponentShowcase code={code.TabsWithInputAndButton}>
   <TabsWithInputAndButton />
 </ComponentShowcase>
+
+## Keyboard
+
+`Tab` moves focus to the active trigger. `ArrowLeft` and `ArrowRight` move between triggers and select them as they go, and `Home` and `End` jump to the first and last. Radix sets the `tablist`, `tab` and `tabpanel` roles.
+
+`orientation="vertical"` changes the layout only. The wrapper does not forward it to Radix, so the arrow keys stay left and right.
+
+## API Reference
+
+### Tabs
+
+| Prop             | Type                         | Default        | Description                             |
+| ---------------- | ---------------------------- | -------------- | --------------------------------------- |
+| `value`          | `string`                     | -              | Controlled active tab                   |
+| `defaultValue`   | `string`                     | -              | Tab shown on first render               |
+| `onValueChange`  | `(value: string) => void`    | -              | Called when the tab changes             |
+| `orientation`    | `"horizontal" \| "vertical"` | `"horizontal"` | Layout direction                        |
+| `activationMode` | `"automatic" \| "manual"`    | `"automatic"`  | `manual` waits for `Enter` or `Space`   |
+
+### TabsList
+
+| Prop      | Type                   | Default     |
+| --------- | ---------------------- | ----------- |
+| `variant` | `"default" \| "line"`  | `"default"` |
+
+`TabsTrigger` and `TabsContent` require a `value` and pass other props to the [Radix Tabs](https://www.radix-ui.com/primitives/docs/components/tabs) parts. `tabsListVariants` is exported for styling other elements.
+
+## Related
+
+- [Accordion](/docs/components/accordion): stacked sections, one or many open.
+- [Toggle Group](/docs/components/toggle-group): picks a value without swapping panels.
+- [Navigation Menu](/docs/components/navigation-menu): links between pages.

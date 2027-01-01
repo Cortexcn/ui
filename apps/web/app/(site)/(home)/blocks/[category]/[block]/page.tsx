@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBlockElement } from "@/blocks";
+import { BLOCK_ABOUT } from "@/blocks/about";
 import { BLOCK_CATEGORIES } from "@/blocks/categories";
 import { AccessTag } from "@/components/blocks/access-tag";
 import { FeaturedBlocks } from "@/components/blocks/featured-blocks";
+import { DocsCodeBlock } from "@/components/docs/docs-code-block";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,8 +15,11 @@ import {
   type GalleryBlock,
   getAdjacentBlocks,
   getGalleryBlock,
+  getGalleryBlocks,
 } from "@/lib/blocks/gallery";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { PRO_PATH } from "@/lib/pro";
+import { shadcnAddItem } from "@/lib/registry-links";
+import { breadcrumbJsonLd, HOME_CRUMB, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 interface BlockPageProps {
@@ -43,15 +48,104 @@ export async function generateMetadata({
 }: BlockPageProps): Promise<Metadata> {
   const block = await findBlock(params);
   return pageMetadata({
-    title: `${block.title} ${block.categoryName.toLowerCase()} block`,
-    description: block.description,
+    title: `shadcn/ui ${lowerFirst(BLOCK_ABOUT[block.slug].kind)}`,
+    description: BLOCK_ABOUT[block.slug].search,
     path: block.href,
     image: {
       title: block.title,
       section: `Blocks / ${block.categoryName}`,
       item: block.slug,
     },
+    markdown: true,
   });
+}
+
+const PLAIN_WORD_RE = /^[A-Z][a-z]+(?:[-\s]|$)/;
+
+/** "Hero section" to "hero section", but "SaaS" and "AI" keep their capitals. */
+function lowerFirst(text: string) {
+  return PLAIN_WORD_RE.test(text)
+    ? text.charAt(0).toLowerCase() + text.slice(1)
+    : text;
+}
+
+/** What the block is for, what it does, and what to change first. */
+function AboutBlock({ block }: { block: GalleryBlock }) {
+  const about = BLOCK_ABOUT[block.slug];
+  const others = getGalleryBlocks().filter(
+    ({ categorySlug, slug }) =>
+      categorySlug === block.categorySlug && slug !== block.slug,
+  );
+  return (
+    <section className="container mx-auto grid w-full gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-4">
+        <h2 className="text-balance font-light font-sentient text-3xl tracking-[-0.04em] md:text-4xl">
+          {about.kind}
+        </h2>
+        <p className="max-w-2xl text-pretty text-lg text-muted-foreground leading-relaxed">
+          {about.text}
+        </p>
+        <ul className="flex max-w-2xl list-disc flex-col gap-2 pl-5 text-muted-foreground leading-relaxed marker:text-foreground/30">
+          {about.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex min-w-0 flex-col gap-8">
+        <div className="flex flex-col gap-2">
+          <h2 className="font-medium text-lg">Make it yours</h2>
+          <p className="text-muted-foreground leading-relaxed">{about.edit}</p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h2 className="font-medium text-lg">Add it to your project</h2>
+          {block.pro ? (
+            <p className="text-muted-foreground leading-relaxed">
+              The source comes with{" "}
+              <Link
+                className="text-foreground underline underline-offset-4 hover:no-underline"
+                href={PRO_PATH}
+              >
+                Cortexcn Pro
+              </Link>
+              , paid once. It needs React, Tailwind CSS 4, and a project set up
+              with shadcn/ui.
+            </p>
+          ) : (
+            <>
+              <p className="text-muted-foreground leading-relaxed">
+                Free and MIT licensed. In a React project set up with shadcn/ui,
+                run:
+              </p>
+              <DocsCodeBlock
+                className="rounded-lg border"
+                code={`npx shadcn@latest add ${shadcnAddItem(block.slug)}`}
+                lang="bash"
+              />
+            </>
+          )}
+        </div>
+        {others.length > 0 ? (
+          <div className="flex flex-col gap-2">
+            <h2 className="font-medium text-lg">
+              More {block.categoryName.toLowerCase()} blocks
+            </h2>
+            <ul className="flex flex-col gap-1.5">
+              {others.slice(0, 6).map((other) => (
+                <li key={other.slug}>
+                  <Link
+                    className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                    href={other.href}
+                  >
+                    {other.title}: {lowerFirst(BLOCK_ABOUT[other.slug].kind)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
 }
 
 /** One of the previous and next links under the block, in A to Z order. */
@@ -98,14 +192,14 @@ function NeighborLink({
 
 export default async function BlockPage({ params }: BlockPageProps) {
   const block = await findBlock(params);
-  const categoryHref = `/blocks?category=${block.categorySlug}`;
+  const categoryHref = `/blocks/${block.categorySlug}`;
   const { previous, next } = getAdjacentBlocks(block.slug);
 
   return (
     <main className="flex flex-1 flex-col gap-10 md:gap-12">
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
+          HOME_CRUMB,
           { name: "Blocks", path: "/blocks" },
           { name: block.categoryName, path: categoryHref },
           {
@@ -172,6 +266,8 @@ export default async function BlockPage({ params }: BlockPageProps) {
           <FeaturedBlocks blocks={[getBlockElement(block.slug)]} />
         </div>
       </section>
+
+      <AboutBlock block={block} />
 
       {previous && next ? (
         <nav

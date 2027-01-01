@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: Extends the dialog to show content that complements the main content of the screen.
+description: A React side panel that slides in from the top, right, bottom or left of the screen, built on Radix Dialog.
 ---
 
 import { SheetWithForm, SheetNoCloseButton, SheetWithSides } from "@cortexcn/ui/examples/sheet";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/sheet.code";
 <ComponentPreview>
   <SheetWithForm />
 </ComponentPreview>
+
+Sheet is a modal panel attached to one edge of the window. Use it for filters, settings or an edit form that should keep the page in view behind it. For a short question in the middle of the screen, use [Dialog](/docs/components/dialog). For a bottom panel that people drag to close on a phone, use [Drawer](/docs/components/drawer).
 
 ## Installation
 
@@ -20,9 +22,30 @@ import { code } from "@cortexcn/ui/examples/sheet.code";
 import { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription } from "@/components/sheet";
 ```
 
+```tsx
+<Sheet>
+  <SheetTrigger asChild>
+    <button type="button">Filters</button>
+  </SheetTrigger>
+  <SheetContent side="left">
+    <SheetHeader>
+      <SheetTitle>Filters</SheetTitle>
+      <SheetDescription>Narrow down the list.</SheetDescription>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose asChild>
+        <button type="button">Done</button>
+      </SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
 ## Examples
 
 ### With form
+
+An edit profile form between `SheetHeader` and `SheetFooter`, with `SheetClose` on the second button.
 
 <ComponentShowcase code={code.SheetWithForm}>
   <SheetWithForm />
@@ -30,12 +53,44 @@ import { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter
 
 ### No close button
 
+`showCloseButton={false}` removes the icon button in the corner. `Escape` and a click on the overlay still close the sheet.
+
 <ComponentShowcase code={code.SheetNoCloseButton}>
   <SheetNoCloseButton />
 </ComponentShowcase>
 
 ### Sides
 
+The `side` prop on `SheetContent` picks the edge. The long body shows a scrolling area above the footer.
+
 <ComponentShowcase code={code.SheetWithSides}>
   <SheetWithSides />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix Dialog keeps focus inside the open sheet, closes it on `Escape` and returns focus to the trigger. Always render a `SheetTitle`, hidden with `sr-only` if the design has no heading, and add a `SheetDescription` when there is something to explain. The built-in close button is labelled "Close" for screen readers.
+
+## API Reference
+
+### Sheet
+
+Takes the Radix Dialog root props: `open`, `defaultOpen`, `onOpenChange` and `modal`.
+
+### SheetContent
+
+Renders the portal and overlay for you. Left and right sheets are three quarters of the width, capped at `sm:max-w-sm`. To make one wider, override with the same selector, for example `data-[side=right]:sm:max-w-lg`.
+
+| Prop              | Type                                       | Default   | Description                     |
+| ----------------- | ------------------------------------------ | --------- | ------------------------------- |
+| `side`            | `"top" \| "right" \| "bottom" \| "left"`    | `"right"` | Edge the sheet slides in from   |
+| `showCloseButton` | `boolean`                                  | `true`    | Shows the close button          |
+| `className`       | `string`                                   | -         | Extra classes for the panel     |
+
+`SheetTrigger`, `SheetClose`, `SheetTitle` and `SheetDescription` pass their props to the Radix Dialog parts. `SheetHeader` and `SheetFooter` are `div` elements.
+
+## Related
+
+- [Dialog](/docs/components/dialog): centered modal.
+- [Drawer](/docs/components/drawer): swipeable panel built on vaul.
+- [Sidebar](/docs/components/sidebar): permanent navigation that becomes a sheet on small screens.

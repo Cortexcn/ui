@@ -1,6 +1,6 @@
 ---
 title: Empty
-description: Displays an empty state, with media, a title, a description, and actions.
+description: React empty state component for shadcn/ui projects, with slots for an icon, title, description and actions. Styled with Tailwind CSS.
 ---
 
 import { EmptyBasic, EmptyWithMutedBackground, EmptyWithBorder, EmptyWithIcon, EmptyWithMutedBackgroundAlt, EmptyInCard } from "@cortexcn/ui/examples/empty";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/empty.code";
 <ComponentPreview>
   <EmptyBasic />
 </ComponentPreview>
+
+Use Empty when a list, search or page has nothing to show yet, and tell the user what to do next with a button or link in `EmptyContent`. The parts are plain layout elements with no state.
+
+While data is still loading, show a [Skeleton](/docs/components/skeleton) or [Spinner](/docs/components/spinner) instead. For a message that sits next to existing content, use an [Alert](/docs/components/alert).
 
 ## Installation
 
@@ -20,9 +24,26 @@ import { code } from "@cortexcn/ui/examples/empty.code";
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia } from "@/components/empty";
 ```
 
+```tsx
+<Empty className="border">
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <FolderIcon />
+    </EmptyMedia>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>Create a project to see it here.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>Create project</Button>
+  </EmptyContent>
+</Empty>
+```
+
 ## Examples
 
 ### Basic
+
+A title and description in `EmptyHeader`, then two buttons and a link in `EmptyContent`.
 
 <ComponentShowcase code={code.EmptyBasic}>
   <EmptyBasic />
@@ -30,11 +51,15 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMe
 
 ### With muted background
 
+`className="bg-muted"` on `Empty` fills the area, here for a search with no results.
+
 <ComponentShowcase code={code.EmptyWithMutedBackground}>
   <EmptyWithMutedBackground />
 </ComponentShowcase>
 
 ### With border
+
+`Empty` already sets a dashed border style, so adding `className="border"` draws it. The content holds a search [Input Group](/docs/components/input-group) for a 404 page.
 
 <ComponentShowcase code={code.EmptyWithBorder}>
   <EmptyWithBorder />
@@ -42,11 +67,15 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMe
 
 ### With icon
 
+`EmptyMedia variant="icon"` puts the icon in a small muted tile above the title.
+
 <ComponentShowcase code={code.EmptyWithIcon}>
   <EmptyWithIcon />
 </ComponentShowcase>
 
 ### With muted background alt
+
+The 404 layout again with the lighter `bg-muted/50` fill and no border.
 
 <ComponentShowcase code={code.EmptyWithMutedBackgroundAlt}>
   <EmptyWithMutedBackgroundAlt />
@@ -54,6 +83,29 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMe
 
 ### In card
 
+An icon, title and actions with no border or background of its own, so a surrounding container can provide the frame.
+
 <ComponentShowcase code={code.EmptyInCard}>
   <EmptyInCard />
 </ComponentShowcase>
+
+## Accessibility
+
+Every part renders a `div` and adds no ARIA role. `EmptyTitle` is not a heading, so if the empty state is the main content of a page, put your own `h1` or `h2` inside it. When results disappear after a search or filter, add `role="status"` or a live region of your own if the change should be announced. Label any input you place in `EmptyContent`.
+
+## API Reference
+
+### EmptyMedia
+
+| Prop        | Type                  | Default     | Description                              |
+| ----------- | --------------------- | ----------- | ---------------------------------------- |
+| `variant`   | `"default" \| "icon"` | `"default"` | `icon` draws a muted square around icons |
+| `className` | `string`              | -           | Extra classes                            |
+
+`Empty`, `EmptyHeader`, `EmptyTitle`, `EmptyDescription` and `EmptyContent` pass `className` and all other props to their `div`.
+
+## Related
+
+- [Skeleton](/docs/components/skeleton): placeholder shapes while content loads.
+- [Alert](/docs/components/alert): a callout shown alongside content, not in place of it.
+- [Card](/docs/components/card): a container to frame an empty state.

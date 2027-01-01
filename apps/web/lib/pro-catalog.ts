@@ -51,7 +51,7 @@ const BLOCKS: ProCatalogEntry[] = BLOCK_CATEGORIES.flatMap((category) =>
 export const PRO_CATALOG = [...CHARTS, ...BLOCKS];
 
 /** The block gallery, filtered to the category that holds the Pro blocks. */
-export const PRO_BLOCKS_HREF = `/blocks?category=${
+export const PRO_BLOCKS_HREF = `/blocks/${
   BLOCK_CATEGORIES.find((category) => category.blocks.some(isProItem))?.slug ??
   ""
 }`;

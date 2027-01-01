@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: An image element with a fallback for representing the user.
+description: A React user avatar on Radix UI with an image, a text fallback, a status badge, three sizes and overlapping groups.
 ---
 
 import { AvatarSizes, AvatarWithBadge, AvatarWithBadgeIcon, AvatarGroupExample, AvatarGroupWithCount, AvatarGroupWithIconCount, AvatarInEmpty } from "@cortexcn/ui/examples/avatar";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/avatar.code";
 <ComponentPreview>
   <AvatarSizes />
 </ComponentPreview>
+
+Avatar shows a person or account as a small round picture. `AvatarFallback` is rendered until the image has loaded, and stays if the image is missing or fails, which makes initials a sensible fallback.
+
+Add `AvatarBadge` for a status dot and `AvatarGroup` for a row of members. For pictures that are not people and need a set proportion, use [Aspect Ratio](/docs/components/aspect-ratio).
 
 ## Installation
 
@@ -20,9 +24,25 @@ import { code } from "@cortexcn/ui/examples/avatar.code";
 import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarBadge } from "@/components/avatar";
 ```
 
+```tsx
+<AvatarGroup>
+  <Avatar>
+    <AvatarImage src="/ada.png" alt="Ada Lovelace" />
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+  <Avatar>
+    <AvatarImage src="/alan.png" alt="Alan Turing" />
+    <AvatarFallback>AT</AvatarFallback>
+  </Avatar>
+  <AvatarGroupCount>+3</AvatarGroupCount>
+</AvatarGroup>
+```
+
 ## Examples
 
 ### Sizes
+
+The `size` prop takes `"sm"`, `"default"` and `"lg"`, shown with images and with fallback initials.
 
 <ComponentShowcase code={code.AvatarSizes}>
   <AvatarSizes />
@@ -30,11 +50,15 @@ import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, Ava
 
 ### Badge
 
+`AvatarBadge` draws a dot in the bottom right corner and scales with the avatar size.
+
 <ComponentShowcase code={code.AvatarWithBadge}>
   <AvatarWithBadge />
 </ComponentShowcase>
 
 ### Badge with icon
+
+An icon inside `AvatarBadge`. The icon is hidden at `size="sm"`, where the badge is only a dot.
 
 <ComponentShowcase code={code.AvatarWithBadgeIcon}>
   <AvatarWithBadgeIcon />
@@ -42,11 +66,15 @@ import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, Ava
 
 ### Group
 
+`AvatarGroup` overlaps its avatars and rings each one so they stay distinct.
+
 <ComponentShowcase code={code.AvatarGroupExample}>
   <AvatarGroupExample />
 </ComponentShowcase>
 
 ### Group with count
+
+`AvatarGroupCount` ends the row with the number of people not shown, and matches the avatar size.
 
 <ComponentShowcase code={code.AvatarGroupWithCount}>
   <AvatarGroupWithCount />
@@ -54,12 +82,49 @@ import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, Ava
 
 ### Group with icon count
 
+The count slot also accepts an icon, here a plus sign.
+
 <ComponentShowcase code={code.AvatarGroupWithIconCount}>
   <AvatarGroupWithIconCount />
 </ComponentShowcase>
 
 ### In empty
 
+A large avatar group used as the media of an [Empty](/docs/components/empty) state, above an invite button.
+
 <ComponentShowcase code={code.AvatarInEmpty}>
   <AvatarInEmpty />
 </ComponentShowcase>
+
+## Accessibility
+
+Set `alt` on `AvatarImage`. The fallback is ordinary text, so screen readers read the initials: add an `aria-label` or visually hidden text when the full name matters. `AvatarBadge` is a `span` with no meaning of its own, so describe a status such as online in hidden text. `AvatarGroupCount` with only an icon needs a label too, and an avatar that opens something should sit inside a button or link.
+
+## API Reference
+
+### Avatar
+
+| Prop   | Type                           | Default     | Description            |
+| ------ | ------------------------------ | ----------- | ---------------------- |
+| `size` | `"default" \| "sm" \| "lg"`    | `"default"` | 32px, 24px or 40px     |
+
+### AvatarImage
+
+| Prop                    | Type               | Description                        |
+| ----------------------- | ------------------ | ---------------------------------- |
+| `src`, `alt`            | `string`           | The image and its text alternative |
+| `onLoadingStatusChange` | `(status) => void` | Reports loading, loaded or error   |
+
+### AvatarFallback
+
+| Prop      | Type     | Description                                        |
+| --------- | -------- | -------------------------------------------------- |
+| `delayMs` | `number` | Waits before showing, to avoid a flash on fast loads |
+
+`AvatarBadge` is a `span`; `AvatarGroup` and `AvatarGroupCount` are `div` elements.
+
+## Related
+
+- [Badge](/docs/components/badge): a text label, not a picture.
+- [Hover Card](/docs/components/hover-card): a profile preview when hovering a name or avatar.
+- [Item](/docs/components/item): a row with media, title and description.

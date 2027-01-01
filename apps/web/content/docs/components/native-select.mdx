@@ -1,6 +1,6 @@
 ---
 title: Native Select
-description: A styled native HTML select element.
+description: A styled native HTML select for React, with option groups, two sizes and invalid states. Uses the browser's own picker, no popup library.
 ---
 
 import { NativeSelectBasic, NativeSelectWithGroups, NativeSelectSizes, NativeSelectWithField, NativeSelectDisabled, NativeSelectInvalid } from "@cortexcn/ui/examples/native-select";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/native-select.code";
 <ComponentPreview>
   <NativeSelectBasic />
 </ComponentPreview>
+
+Native Select keeps the browser's `select` element and restyles its closed state with Tailwind CSS. The option list is drawn by the browser or phone, and the value is submitted with a normal form.
+
+Choose [Select](/docs/components/select) when the list itself needs custom styling or content, and [Combobox](/docs/components/combobox) when users should search the options.
 
 ## Installation
 
@@ -20,9 +24,22 @@ import { code } from "@cortexcn/ui/examples/native-select.code";
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/native-select";
 ```
 
+```tsx
+<label htmlFor="country">Country</label>
+<NativeSelect id="country" name="country" defaultValue="">
+  <NativeSelectOption value="">Select a country</NativeSelectOption>
+  <NativeSelectOptGroup label="Europe">
+    <NativeSelectOption value="fr">France</NativeSelectOption>
+    <NativeSelectOption value="de">Germany</NativeSelectOption>
+  </NativeSelectOptGroup>
+</NativeSelect>
+```
+
 ## Examples
 
 ### Basic
+
+A list of fruit options where one `NativeSelectOption` is `disabled`.
 
 <ComponentShowcase code={code.NativeSelectBasic}>
   <NativeSelectBasic />
@@ -30,11 +47,15 @@ import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/compon
 
 ### With groups
 
+`NativeSelectOptGroup` with a `label` separates fruits from vegetables.
+
 <ComponentShowcase code={code.NativeSelectWithGroups}>
   <NativeSelectWithGroups />
 </ComponentShowcase>
 
 ### Sizes
+
+`size="sm"` next to the default height.
 
 <ComponentShowcase code={code.NativeSelectSizes}>
   <NativeSelectSizes />
@@ -42,11 +63,15 @@ import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/compon
 
 ### With field
 
+Inside a [Field](/docs/components/field) with a label tied to the `id` and a description below.
+
 <ComponentShowcase code={code.NativeSelectWithField}>
   <NativeSelectWithField />
 </ComponentShowcase>
 
 ### Disabled
+
+`disabled` on `NativeSelect` fades the control and stops it opening.
 
 <ComponentShowcase code={code.NativeSelectDisabled}>
   <NativeSelectDisabled />
@@ -54,6 +79,29 @@ import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/compon
 
 ### Invalid
 
+`aria-invalid="true"` draws the destructive border and ring.
+
 <ComponentShowcase code={code.NativeSelectInvalid}>
   <NativeSelectInvalid />
 </ComponentShowcase>
+
+## Accessibility
+
+Keyboard and screen reader behaviour come from the native `select`, `option` and `optgroup` elements. You only need to add a `label` (or `aria-label`). The chevron icon is hidden from assistive technology.
+
+## API Reference
+
+### NativeSelect
+
+| Prop        | Type                  | Default     | Description                                    |
+| ----------- | --------------------- | ----------- | ---------------------------------------------- |
+| `size`      | `"sm" \| "default"`   | `"default"` | Height of the control. Replaces the HTML `size` attribute |
+| `className` | `string`              | -           | Classes for the wrapper `div`, such as width   |
+
+All other props go to the `select` element. `NativeSelectOption` and `NativeSelectOptGroup` pass theirs to `option` and `optgroup`.
+
+## Related
+
+- [Select](/docs/components/select): a custom popup list built in React.
+- [Combobox](/docs/components/combobox): a list you can filter by typing.
+- [Radio Group](/docs/components/radio-group): a few options that stay visible.

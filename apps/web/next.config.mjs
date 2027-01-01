@@ -165,6 +165,22 @@ const nextConfig = {
         destination: "/docs/integration/skills",
         permanent: true,
       },
+      {
+        source: "/docs/skills.md",
+        destination: "/docs/integration/skills.md",
+        permanent: true,
+      },
+      // Addresses Google still asks for that never had a page here.
+      {
+        source: "/docs/integration",
+        destination: "/docs/integration/mcp",
+        permanent: true,
+      },
+      {
+        source: "/studio",
+        destination: "https://studio.cortexcn.dev/",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
@@ -173,6 +189,17 @@ const nextConfig = {
       beforeFiles: [
         { source: "/docs.md", destination: "/llms.md" },
         { source: "/docs/:path*.md", destination: "/llms.md/:path*" },
+        // The same for the block and template pages.
+        ...["blocks", "templates"].flatMap((section) => [
+          {
+            source: `/${section}.md`,
+            destination: `/page.md/${section}`,
+          },
+          {
+            source: `/${section}/:path*.md`,
+            destination: `/page.md/${section}/:path*`,
+          },
+        ]),
       ],
       // Template live previews are static exports in public/previews/<slug>.
       // Multi-page ones, such as the dashboard kits, keep each page in its
@@ -214,6 +241,11 @@ const nextConfig = {
           },
           { key: "X-Robots-Tag", value: "noindex" },
         ],
+      },
+      {
+        // Registry files are for the shadcn CLI, not for search results.
+        source: "/r/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       {
         // The previews are sample sites; keep them out of search results.

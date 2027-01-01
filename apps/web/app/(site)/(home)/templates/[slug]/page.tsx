@@ -21,7 +21,12 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { PRO_PRICING_PATH } from "@/lib/pro";
-import { breadcrumbJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  HOME_CRUMB,
+  pageMetadata,
+  productJsonLd,
+} from "@/lib/seo";
 import { formatUsd, PRO_LICENSE_PRICE } from "@/lib/service-pricing";
 import { PRICING_PATH } from "@/lib/site-config";
 import {
@@ -45,6 +50,13 @@ import {
 } from "@/lib/site-templates";
 import { DOCS_URL } from "@/lib/site-url";
 import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
+import {
+  relatedTemplates,
+  templateHeading,
+  templateKind,
+  templateSearchDescription,
+  templateSearchTitle,
+} from "@/lib/template-seo";
 import { cn } from "@/lib/utils";
 
 interface TemplatePageProps {
@@ -65,9 +77,11 @@ export async function generateMetadata({
     notFound();
   }
   return pageMetadata({
-    title: templateTitle(template),
-    description: `${template.summary}, built with ${template.stack.slice(0, 3).join(", ")}. ${howToGet(template)}`,
+    title: templateSearchTitle(template),
+    description: templateSearchDescription(template),
     path: `/templates/${template.slug}`,
+    image: { alt: `The first screen of the ${template.name} template` },
+    markdown: true,
   });
 }
 
@@ -75,36 +89,6 @@ export async function generateMetadata({
 const SOLO_PERKS_LINE = SOLO_PERKS.map((perk, index) =>
   index === 0 ? perk : perk.charAt(0).toLowerCase() + perk.slice(1),
 ).join(" and ");
-
-/** How a template is had: free, with Pro, or bought on its own. */
-function howToGet(template: SiteTemplate) {
-  if (isFreeTemplate(template)) {
-    return "Free to download and use under the MIT license.";
-  }
-  if (template.soloOnly) {
-    return `${templatePriceLabel(template)} once, with ${SOLO_PERKS_LINE}, for as many sites as you like.`;
-  }
-  if (isSoldAlone(template)) {
-    return `${templatePriceLabel(template)} once, or included with Cortexcn Pro, for as many sites as you like.`;
-  }
-  if (isProTemplate(template)) {
-    return "Included with Cortexcn Pro, for as many sites as you like.";
-  }
-  return `${templatePriceLabel(template)} once, for as many sites as you like.`;
-}
-
-/**
- * "Data Checks template for Next.js", "Project Dashboard Kit for Next.js", or
- * "Sluicebase dashboard for Next.js".
- */
-function templateTitle(template: SiteTemplate) {
-  if (!isDashboardKit(template)) {
-    return `${template.name} template for Next.js`;
-  }
-  return template.name.includes("Dashboard")
-    ? `${template.name} for Next.js`
-    : `${template.name} dashboard for Next.js`;
-}
 
 /** What kind of site it is, for the Specs list. */
 function layoutLabel(template: SiteTemplate) {
@@ -238,6 +222,48 @@ function ActionBar({ template }: { template: SiteTemplate }) {
   );
 }
 
+/** Three more templates of the same kind, each linked with what it is. */
+function RelatedTemplates({ template }: { template: SiteTemplate }) {
+  return (
+    <section className="border-t">
+      <div className="container mx-auto flex w-full flex-col gap-6 py-12 md:py-16">
+        <h2 className="font-semibold text-2xl tracking-tight">
+          {isDashboardKit(template)
+            ? "More dashboard templates"
+            : "More website templates"}
+        </h2>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedTemplates(template).map((related) => (
+            <li key={related.slug}>
+              <Link
+                className="group flex flex-col gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4"
+                href={`/templates/${related.slug}`}
+              >
+                <span className="overflow-hidden rounded-xl border shadow-xs transition-shadow group-hover:shadow-md">
+                  <TemplateScreenshot
+                    alt=""
+                    image={related.screenshots.card}
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                  />
+                </span>
+                <span className="flex items-baseline justify-between gap-4">
+                  <span className="font-medium">{related.name}</span>
+                  <span className="shrink-0 text-muted-foreground text-sm">
+                    {templatePriceLabel(related)}
+                  </span>
+                </span>
+                <span className="text-muted-foreground text-sm">
+                  {templateKind(related) ?? `${related.summary}.`}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /** The price for search engines, on templates that can be had without Pro. */
 function PriceData({ template }: { template: SiteTemplate }) {
   if (isProTemplate(template) && !isSoldAlone(template)) {
@@ -246,7 +272,7 @@ function PriceData({ template }: { template: SiteTemplate }) {
   return (
     <JsonLd
       data={productJsonLd({
-        name: templateTitle(template),
+        name: templateHeading(template),
         description: `${template.summary}.`,
         path: `/templates/${template.slug}`,
         image: [new URL(template.screenshots.card.light.src, DOCS_URL).href],
@@ -309,7 +335,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
     <main className="flex flex-1 flex-col">
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
+          HOME_CRUMB,
           { name: "Templates", path: "/templates" },
           { name: template.name, path: `/templates/${template.slug}` },
         ])}
@@ -341,7 +367,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
                 ENTER,
               )}
             >
-              {templateTitle(template)}
+              {templateHeading(template)}
             </h1>
             <p
               className={cn(
@@ -511,6 +537,8 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
           </ol>
         </div>
       </section>
+
+      <RelatedTemplates template={template} />
     </main>
   );
 }

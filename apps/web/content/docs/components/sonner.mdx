@@ -1,6 +1,6 @@
 ---
 title: Sonner
-description: An opinionated toast component for React.
+description: "Toast notifications for React: a Toaster styled with your shadcn/ui theme tokens, built on the sonner library."
 ---
 
 import { SonnerBasic, SonnerWithDescription } from "@cortexcn/ui/examples/sonner";
@@ -10,6 +10,8 @@ import { code } from "@cortexcn/ui/examples/sonner.code";
   <SonnerBasic />
 </ComponentPreview>
 
+This component is the `Toaster` from [sonner](https://sonner.emilkowal.ski), set up with lucide icons, your popover colors and the current `next-themes` theme. Use a toast to confirm something that already happened. For a message that must stay on the page, use [Alert](/docs/components/alert), and for a choice the user has to make, use [Alert Dialog](/docs/components/alert-dialog).
+
 ## Installation
 
 <InstallationTabs name="sonner" />
@@ -17,12 +19,28 @@ import { code } from "@cortexcn/ui/examples/sonner.code";
 ## Usage
 
 ```tsx
+import { toast } from "sonner";
 import { Toaster } from "@/components/sonner";
+```
+
+```tsx
+// app/layout.tsx: render the Toaster once, next to {children}
+<Toaster position="bottom-right" />
+
+// any client component
+<button
+  type="button"
+  onClick={() => toast.success("Saved", { description: "Your changes are live." })}
+>
+  Save
+</button>
 ```
 
 ## Examples
 
 ### Basic
+
+`toast("...")` from `sonner` shows a message. The `Toaster` must already be mounted.
 
 <ComponentShowcase code={code.SonnerBasic}>
   <SonnerBasic />
@@ -30,6 +48,35 @@ import { Toaster } from "@/components/sonner";
 
 ### With description
 
+The second argument takes a `description` line shown under the title.
+
 <ComponentShowcase code={code.SonnerWithDescription}>
   <SonnerWithDescription />
 </ComponentShowcase>
+
+## Accessibility
+
+Sonner renders toasts in a region labelled "Notifications" with `aria-live="polite"`, so new messages are announced without moving focus. `Alt+T` moves focus to the list and `Escape` collapses it. Toasts disappear on their own, so do not put the only copy of important information or the only way to run an action in one.
+
+## API Reference
+
+### Toaster
+
+Every `ToasterProps` from sonner is accepted and overrides the wrapper's own settings. Passing `toastOptions` or `style` replaces the wrapper's object, it does not merge with it.
+
+| Prop            | Type                              | Default              |
+| --------------- | --------------------------------- | -------------------- |
+| `position`      | `"top-left"`, `"top-center"`, `"top-right"`, `"bottom-left"`, `"bottom-center"`, `"bottom-right"` | `"bottom-right"` |
+| `theme`         | `"light" \| "dark" \| "system"`    | from `next-themes`   |
+| `duration`      | `number` (ms)                     | `4000`               |
+| `visibleToasts` | `number`                          | `3`                  |
+| `richColors`    | `boolean`                         | `false`              |
+| `closeButton`   | `boolean`                         | `false`              |
+
+The `toast` function itself comes from the `sonner` package, including `toast.success`, `toast.error`, `toast.warning`, `toast.info`, `toast.loading` and `toast.promise`.
+
+## Related
+
+- [Alert](/docs/components/alert): an inline message that stays.
+- [Alert Dialog](/docs/components/alert-dialog): blocks until the user answers.
+- [Spinner](/docs/components/spinner): shows that work is still running.

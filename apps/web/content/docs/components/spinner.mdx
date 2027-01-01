@@ -1,6 +1,6 @@
 ---
 title: Spinner
-description: An indicator that shows a loading state.
+description: A spinning loading icon for React with a status role, sized with Tailwind CSS classes and drawn with lucide.
 ---
 
 import { SpinnerBasic, SpinnerInButtons, SpinnerInBadges, SpinnerInInputGroup, SpinnerInEmpty } from "@cortexcn/ui/examples/spinner";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/spinner.code";
 <ComponentPreview>
   <SpinnerBasic />
 </ComponentPreview>
+
+Spinner is the lucide `Loader2Icon` with `animate-spin`. It takes the text color around it, so it fits inside buttons, badges and input addons. Use it for short waits. When you know the layout of what is loading, [Skeleton](/docs/components/skeleton) is better, and for a known percentage use [Progress](/docs/components/progress).
 
 ## Installation
 
@@ -20,9 +22,18 @@ import { code } from "@cortexcn/ui/examples/spinner.code";
 import { Spinner } from "@/components/spinner";
 ```
 
+```tsx
+<button type="button" disabled className="inline-flex items-center gap-2">
+  <Spinner aria-hidden="true" />
+  Saving
+</button>
+```
+
 ## Examples
 
 ### Basic
+
+The default `size-4` next to a `size-6` one set with `className`.
 
 <ComponentShowcase code={code.SpinnerBasic}>
   <SpinnerBasic />
@@ -30,11 +41,15 @@ import { Spinner } from "@/components/spinner";
 
 ### In buttons
 
+`data-icon="inline-start"` tightens the button padding around the spinner.
+
 <ComponentShowcase code={code.SpinnerInButtons}>
   <SpinnerInButtons />
 </ComponentShowcase>
 
 ### In badges
+
+The same attribute inside each [Badge](/docs/components/badge) variant.
 
 <ComponentShowcase code={code.SpinnerInBadges}>
   <SpinnerInBadges />
@@ -42,12 +57,37 @@ import { Spinner } from "@/components/spinner";
 
 ### In input group
 
+A spinner in an `InputGroupAddon` shows that the field is being checked or searched.
+
 <ComponentShowcase code={code.SpinnerInInputGroup}>
   <SpinnerInInputGroup />
 </ComponentShowcase>
 
 ### In empty state
 
+The spinner is the icon of an [Empty](/docs/components/empty) block through `EmptyMedia`.
+
 <ComponentShowcase code={code.SpinnerInEmpty}>
   <SpinnerInEmpty />
 </ComponentShowcase>
+
+## Accessibility
+
+The icon has `role="status"` and `aria-label="Loading"`. Override the label with something specific, such as `aria-label="Uploading file"`. When visible text already says what is happening, as in the button above, add `aria-hidden="true"` so it is not announced twice.
+
+## API Reference
+
+### Spinner
+
+All SVG props go to the icon.
+
+| Prop         | Type     | Default     | Description                |
+| ------------ | -------- | ----------- | -------------------------- |
+| `className`  | `string` | -           | Size and color classes     |
+| `aria-label` | `string` | `"Loading"` | Name read by screen readers |
+
+## Related
+
+- [Skeleton](/docs/components/skeleton): placeholder in the shape of the content.
+- [Progress](/docs/components/progress): a measurable task.
+- [Button](/docs/components/button): the usual home for a spinner.

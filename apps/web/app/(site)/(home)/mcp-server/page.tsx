@@ -7,12 +7,12 @@ import { McpInstall } from "@/components/mcp/mcp-install";
 import { McpPrompts } from "@/components/mcp/mcp-prompts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SENTIENT_STYLESHEET } from "@/components/ui-home/fonts";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, HOME_CRUMB, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MCP server for Claude Code, Cursor, and VS Code",
+  title: "MCP server for shadcn/ui: Claude Code and Cursor",
   description:
-    "Connect your AI assistant to the Cortexcn MCP server. It searches the registry, reads each item's docs and source, and installs components and blocks into your project. Hosted, read-only, and free, with no sign-in.",
+    "Connect Claude Code, Cursor, or VS Code to the free Cortexcn MCP server. It searches, reads, and installs shadcn/ui components and blocks for you.",
   path: "/mcp-server",
   image: { title: "The Cortexcn MCP server", section: "MCP" },
 });
@@ -28,7 +28,7 @@ export default function McpServerPage() {
       <link href={SENTIENT_STYLESHEET} precedence="default" rel="stylesheet" />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
+          HOME_CRUMB,
           { name: "MCP server", path: "/mcp-server" },
         ])}
       />

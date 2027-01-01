@@ -1,15 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { BLOCK_CATEGORIES } from "@/blocks/categories";
+import { getGalleryBlocks } from "@/lib/blocks/gallery";
 import { COMPONENT_GROUPS } from "@/lib/component-families";
 import { componentGroupPages } from "@/lib/component-groups";
+import { blockLine, templateLine } from "@/lib/page-markdown";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
-import {
-  SITE_TEMPLATES,
-  templateLicenseLabel,
-  templatePriceLabel,
-} from "@/lib/site-templates";
+import { SITE_TEMPLATES } from "@/lib/site-templates";
 import {
   canonicalUrlFor,
   DOCS_URL,
@@ -296,17 +293,15 @@ export function llmsTxt() {
     ["## Chart utilities", ...utilities.map(linkLine)].join("\n"),
     [
       "## Blocks",
-      ...BLOCK_CATEGORIES.map(
-        (category) =>
-          `- [${category.name}](${DOCS_URL}/blocks/${category.slug}): ${category.description}`,
-      ),
+      "Sections and whole screens. The free ones install with `npx shadcn@latest add @cortexcn/<name>`; the source of the others comes with Cortexcn Pro.",
+      "",
+      ...getGalleryBlocks().map((block) => `- ${blockLine(block)}`),
     ].join("\n"),
     [
       "## Templates",
-      ...SITE_TEMPLATES.map(
-        (template) =>
-          `- [${template.name}](${DOCS_URL}/templates/${template.slug}): ${template.summary}. ${templatePriceLabel(template)}, ${templateLicenseLabel(template)}.`,
-      ),
+      "Whole Next.js websites and dashboards, each with a live preview.",
+      "",
+      ...SITE_TEMPLATES.map((template) => `- ${templateLine(template)}`),
     ].join("\n"),
     [
       "## Optional",

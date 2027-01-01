@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: A carousel with motion and swipe built using Embla.
+description: A React carousel built on Embla with swipe, previous and next buttons, vertical mode, plugins and an API for state.
 ---
 
 import { CarouselBasic, CarouselMultiple, CarouselWithGap } from "@cortexcn/ui/examples/carousel";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/carousel.code";
 <ComponentPreview>
   <CarouselBasic />
 </ComponentPreview>
+
+Carousel puts slides in a horizontal or vertical track that the user drags, swipes or steps through with buttons. Use it for galleries and card rows where seeing one part at a time is fine.
+
+Content in later slides is easy to miss, so keep anything important outside it. To switch between named views use [Tabs](/docs/components/tabs), and for a long free scrolling row use [Scroll Area](/docs/components/scroll-area).
 
 ## Installation
 
@@ -20,9 +24,29 @@ import { code } from "@cortexcn/ui/examples/carousel.code";
 import { type CarouselApi, Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, useCarousel } from "@/components/carousel";
 ```
 
+```tsx
+<Carousel
+  aria-label="Product photos"
+  opts={{ align: "start", loop: true }}
+  className="mx-12 max-w-sm"
+>
+  <CarouselContent>
+    {["Front", "Side", "Back"].map((view) => (
+      <CarouselItem key={view} className="basis-1/2">
+        <div className="rounded-lg border p-6 text-center">{view}</div>
+      </CarouselItem>
+    ))}
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
 ## Examples
 
 ### Basic
+
+One slide per view with previous and next buttons, which are disabled at each end.
 
 <ComponentShowcase code={code.CarouselBasic}>
   <CarouselBasic />
@@ -30,12 +54,43 @@ import { type CarouselApi, Carousel, CarouselContent, CarouselItem, CarouselPrev
 
 ### Multiple
 
+`basis-*` classes on `CarouselItem` show two or three slides at larger widths, aligned with `opts={{ align: "start" }}`.
+
 <ComponentShowcase code={code.CarouselMultiple}>
   <CarouselMultiple />
 </ComponentShowcase>
 
 ### With gap
 
+The space between slides is changed by pairing `-ml-1` on `CarouselContent` with `pl-1` on each item.
+
 <ComponentShowcase code={code.CarouselWithGap}>
   <CarouselWithGap />
 </ComponentShowcase>
+
+The buttons are positioned outside the carousel edges, so leave room around it. For a vertical carousel set `orientation="vertical"` and give `CarouselContent` a height.
+
+## Accessibility
+
+The root is a region with `aria-roledescription="carousel"` and each item is a group described as a slide. Name the region with `aria-label`. The arrow buttons have hidden "Previous slide" and "Next slide" text.
+
+`ArrowLeft` and `ArrowRight` step through slides when focus is inside, in both orientations. The carousel captures those keys, so avoid putting text inputs in slides. It does not autoplay or announce slide changes by itself.
+
+## API Reference
+
+### Carousel
+
+| Prop          | Type                           | Default        | Description                        |
+| ------------- | ------------------------------ | -------------- | ---------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"`   | `"horizontal"` | Scroll axis                        |
+| `opts`        | Embla options                  | -              | For example `loop` or `align`      |
+| `plugins`     | Embla plugins                  | -              | For example an autoplay plugin     |
+| `setApi`      | `(api: CarouselApi) => void`   | -              | Receives the Embla API             |
+
+`CarouselPrevious` and `CarouselNext` are [Button](/docs/components/button) elements with `variant="outline"` and `size="icon-sm"` by default. `CarouselContent` and `CarouselItem` pass props to a `div`. `useCarousel()` returns the API and scroll state to children. See the [Embla docs](https://www.embla-carousel.com) for options.
+
+## Related
+
+- [Tabs](/docs/components/tabs): named panels chosen directly.
+- [Scroll Area](/docs/components/scroll-area): plain scrolling with styled scrollbars.
+- [Aspect Ratio](/docs/components/aspect-ratio): keeps image slides the same shape.

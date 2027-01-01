@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: Displays the path to the current resource using a hierarchy of links.
+description: A React breadcrumb trail built from semantic nav, ol and li elements, with custom separators, ellipsis and router links.
 ---
 
 import { BreadcrumbBasic, BreadcrumbWithDropdown, BreadcrumbWithLink } from "@cortexcn/ui/examples/breadcrumb";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/breadcrumb.code";
 <ComponentPreview>
   <BreadcrumbBasic />
 </ComponentPreview>
+
+Breadcrumb shows where the current page sits in a hierarchy and lets the user jump back up. Use it on documentation, file and catalog pages with two or more levels.
+
+It is not a main menu: use [Navigation Menu](/docs/components/navigation-menu) for that. To move between numbered result pages, use [Pagination](/docs/components/pagination).
 
 ## Installation
 
@@ -20,9 +24,29 @@ import { code } from "@cortexcn/ui/examples/breadcrumb.code";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "@/components/breadcrumb";
 ```
 
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
 ## Examples
 
 ### Basic
+
+Two links and the current page, with the default chevron between items.
 
 <ComponentShowcase code={code.BreadcrumbBasic}>
   <BreadcrumbBasic />
@@ -30,12 +54,45 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 
 ### With dropdown
 
+A collapsed level: `BreadcrumbEllipsis` sits inside a button that opens a [Dropdown Menu](/docs/components/dropdown-menu) of the hidden pages.
+
 <ComponentShowcase code={code.BreadcrumbWithDropdown}>
   <BreadcrumbWithDropdown />
 </ComponentShowcase>
 
 ### With link
 
+`asChild` on `BreadcrumbLink` renders your router's `Link`, and a plain ellipsis stands for skipped levels.
+
 <ComponentShowcase code={code.BreadcrumbWithLink}>
   <BreadcrumbWithLink />
 </ComponentShowcase>
+
+## Accessibility
+
+`Breadcrumb` renders a `nav` with `aria-label="breadcrumb"` around an ordered list. `BreadcrumbPage` carries `aria-current="page"` and is not a real link. Separators are hidden from screen readers.
+
+`BreadcrumbEllipsis` is also `aria-hidden`, including its "More" text. When you put it in a button, label the button yourself, for example with visually hidden text.
+
+## API Reference
+
+### BreadcrumbLink
+
+| Prop      | Type      | Default | Description                           |
+| --------- | --------- | ------- | ------------------------------------- |
+| `href`    | `string`  | -       | Link target                           |
+| `asChild` | `boolean` | `false` | Renders the child, such as a `Link`   |
+
+### BreadcrumbSeparator
+
+| Prop       | Type        | Default            | Description       |
+| ---------- | ----------- | ------------------ | ----------------- |
+| `children` | `ReactNode` | `ChevronRightIcon` | Custom separator  |
+
+`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbPage` and `BreadcrumbEllipsis` pass their props to a `nav`, `ol`, `li`, `span` and `span`.
+
+## Related
+
+- [Pagination](/docs/components/pagination): moves across pages at the same level.
+- [Navigation Menu](/docs/components/navigation-menu): site-wide links with panels.
+- [Tabs](/docs/components/tabs): switches views without changing the hierarchy.

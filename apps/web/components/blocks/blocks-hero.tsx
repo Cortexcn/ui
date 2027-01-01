@@ -46,7 +46,7 @@ export function BlocksHero({ total, free, pro }: BlocksHeroProps) {
                 "group mb-7 inline-flex max-w-full items-center gap-2.5 text-body text-sm sm:text-base",
                 enterClassName,
               )}
-              href="/blocks?category=chart-groups"
+              href="/blocks/chart-groups"
             >
               <span className="rounded-[4px] bg-muted px-1.5 py-1 font-medium text-xs uppercase leading-none">
                 New

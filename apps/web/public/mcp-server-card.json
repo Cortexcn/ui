@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "dev.cortexcn.ui/cortexcn",
+  "title": "Cortexcn",
+  "description": "Search, read, and install shadcn/ui components, blocks, and charts from the Cortexcn registry.",
+  "version": "1.1.0",
+  "websiteUrl": "https://ui.cortexcn.dev/mcp-server",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ui.cortexcn.dev/mcp"
+    }
+  ]
+}

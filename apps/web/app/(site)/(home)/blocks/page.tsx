@@ -7,27 +7,38 @@ import {
 import { BlocksHero } from "@/components/blocks/blocks-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getGalleryBlocks, getGalleryCategories } from "@/lib/blocks/gallery";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { HOME_CRUMB, pageJsonLd, pageMetadata } from "@/lib/seo";
+
+const BLOCKS = getGalleryBlocks();
+
+const DESCRIPTION = `${BLOCKS.length} shadcn/ui blocks with live previews: heroes, features, galleries, chart groups, stat cards, and dashboards, for React and Tailwind CSS.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blocks",
-  description:
-    "Sections, chart groups, and dashboards for landing pages and apps, built with shadcn/ui and Tailwind CSS. Browse every block from A to Z and preview each one live.",
+  title: "shadcn/ui blocks for landing pages and dashboards",
+  description: DESCRIPTION,
   path: "/blocks",
+  image: { title: "Blocks for every page, ready to ship" },
+  markdown: true,
 });
 
 export default function BlocksPage() {
-  const blocks = getGalleryBlocks();
+  const blocks = BLOCKS;
   const categories = getGalleryCategories();
   const pro = blocks.filter((block) => block.pro).length;
 
   return (
     <main className="flex flex-1 flex-col">
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Blocks", path: "/blocks" },
-        ])}
+        data={pageJsonLd({
+          type: "CollectionPage",
+          name: "shadcn/ui blocks",
+          description: DESCRIPTION,
+          crumbs: [HOME_CRUMB, { name: "Blocks", path: "/blocks" }],
+          items: BLOCKS.map((block) => ({
+            name: block.title,
+            path: block.href,
+          })),
+        })}
       />
       <BlocksHero free={blocks.length - pro} pro={pro} total={blocks.length} />
 

@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-description: Shows a placeholder while content is loading.
+description: A pulsing placeholder block for React loading states. One Tailwind CSS styled div that you size with classes.
 ---
 
 import { SkeletonAvatar, SkeletonCard, SkeletonText, SkeletonForm, SkeletonTable } from "@cortexcn/ui/examples/skeleton";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/skeleton.code";
 <ComponentPreview>
   <SkeletonAvatar />
 </ComponentPreview>
+
+Skeleton draws a muted block that pulses. Shape several of them like the content that is loading, so the layout moves less when the data arrives. For an action with no known shape, such as a button that is saving, use [Spinner](/docs/components/spinner), and when you know the percentage use [Progress](/docs/components/progress).
 
 ## Installation
 
@@ -20,9 +22,19 @@ import { code } from "@cortexcn/ui/examples/skeleton.code";
 import { Skeleton } from "@/components/skeleton";
 ```
 
+```tsx
+<div aria-busy="true" className="flex items-center gap-3">
+  <span className="sr-only">Loading profile</span>
+  <Skeleton className="size-10 rounded-full" />
+  <Skeleton className="h-4 w-40" />
+</div>
+```
+
 ## Examples
 
 ### Avatar
+
+A round block and two short lines, set with `rounded-full` and width classes.
 
 <ComponentShowcase code={code.SkeletonAvatar}>
   <SkeletonAvatar />
@@ -30,11 +42,15 @@ import { Skeleton } from "@/components/skeleton";
 
 ### Card
 
+Skeletons inside `CardHeader` and `CardContent`, with `aspect-square` standing in for an image.
+
 <ComponentShowcase code={code.SkeletonCard}>
   <SkeletonCard />
 </ComponentShowcase>
 
 ### Text
+
+Three lines, the last one shorter, like the end of a paragraph.
 
 <ComponentShowcase code={code.SkeletonText}>
   <SkeletonText />
@@ -42,12 +58,32 @@ import { Skeleton } from "@/components/skeleton";
 
 ### Form
 
+Label and input sized blocks followed by a button sized one.
+
 <ComponentShowcase code={code.SkeletonForm}>
   <SkeletonForm />
 </ComponentShowcase>
 
 ### Table
 
+Three rows with one flexible column and two fixed ones.
+
 <ComponentShowcase code={code.SkeletonTable}>
   <SkeletonTable />
 </ComponentShowcase>
+
+## Accessibility
+
+A skeleton is an empty `div` with no role or text, so screen readers get nothing from it. Put a short `sr-only` message near the placeholders, or mark the loading region with `aria-busy`, and remove both once the content is in.
+
+## API Reference
+
+### Skeleton
+
+All props go to the `div`. There are no variants: set width, height and radius with `className`.
+
+## Related
+
+- [Spinner](/docs/components/spinner): a spinning icon for a short wait.
+- [Progress](/docs/components/progress): a bar for a known percentage.
+- [Empty](/docs/components/empty): for when loading finished and there is nothing to show.

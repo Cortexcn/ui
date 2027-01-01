@@ -1,6 +1,6 @@
 ---
 title: Button Group
-description: A container that groups related buttons together with consistent styling.
+description: Join React buttons, inputs and selects into one control, horizontal or vertical, with separators and text segments.
 ---
 
 import { ButtonGroupBasic, ButtonGroupWithInput, ButtonGroupWithText, ButtonGroupWithDropdown, ButtonGroupWithSelect, ButtonGroupWithIcons, ButtonGroupWithInputGroup, ButtonGroupWithFields, ButtonGroupWithLike, ButtonGroupWithSelectAndInput, ButtonGroupNested, ButtonGroupPagination, ButtonGroupPaginationSplit, ButtonGroupNavigation, ButtonGroupTextAlignment, ButtonGroupVertical, ButtonGroupVerticalNested } from "@cortexcn/ui/examples/button-group";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/button-group.code";
 <ComponentPreview>
   <ButtonGroupBasic />
 </ComponentPreview>
+
+Button Group removes the inner borders and rounded corners between its children so they read as one control. Children can be buttons, inputs, selects, menu triggers or other groups. Nesting groups adds a gap between clusters.
+
+The group keeps no state. When one or more options stay pressed, as in a formatting bar, use [Toggle Group](/docs/components/toggle-group).
 
 ## Installation
 
@@ -20,9 +24,20 @@ import { code } from "@cortexcn/ui/examples/button-group.code";
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants } from "@/components/button-group";
 ```
 
+```tsx
+<ButtonGroup aria-label="Message actions">
+  <Button variant="outline">Reply</Button>
+  <Button variant="outline">Forward</Button>
+  <ButtonGroupSeparator />
+  <Button variant="outline">Archive</Button>
+</ButtonGroup>
+```
+
 ## Examples
 
 ### Basic
+
+Related buttons and nested groups joined into toolbars.
 
 <ComponentShowcase code={code.ButtonGroupBasic}>
   <ButtonGroupBasic />
@@ -30,11 +45,15 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### With input
 
+An `Input` and a button form one search style control. The input stretches to fill the group.
+
 <ComponentShowcase code={code.ButtonGroupWithInput}>
   <ButtonGroupWithInput />
 </ComponentShowcase>
 
 ### With text
+
+`ButtonGroupText` adds a static prefix. With `asChild` it becomes the `label` for the input beside it.
 
 <ComponentShowcase code={code.ButtonGroupWithText}>
   <ButtonGroupWithText />
@@ -42,11 +61,15 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### With dropdown
 
+A main button joined to an icon button that opens a [Dropdown Menu](/docs/components/dropdown-menu).
+
 <ComponentShowcase code={code.ButtonGroupWithDropdown}>
   <ButtonGroupWithDropdown />
 </ComponentShowcase>
 
 ### With select
+
+A currency [Select](/docs/components/select), an amount input and a send button in a controlled form field.
 
 <ComponentShowcase code={code.ButtonGroupWithSelect}>
   <ButtonGroupWithSelect />
@@ -54,11 +77,15 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### With icons
 
+Icon-only outline buttons in one strip.
+
 <ComponentShowcase code={code.ButtonGroupWithIcons}>
   <ButtonGroupWithIcons />
 </ComponentShowcase>
 
 ### With input group
+
+A search field made from [Input Group](/docs/components/input-group) with an icon addon. This snippet shows the input group on its own, without a `ButtonGroup` around it.
 
 <ComponentShowcase code={code.ButtonGroupWithInputGroup}>
   <ButtonGroupWithInputGroup />
@@ -66,11 +93,15 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### With fields
 
+A width input with unit addons, joined to two stepper buttons inside a field.
+
 <ComponentShowcase code={code.ButtonGroupWithFields}>
   <ButtonGroupWithFields />
 </ComponentShowcase>
 
 ### With like
+
+A like button next to its count, where `asChild` renders the count as a `span` with button styles.
 
 <ComponentShowcase code={code.ButtonGroupWithLike}>
   <ButtonGroupWithLike />
@@ -78,11 +109,15 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### With select and input
 
+A select for the time unit placed directly against a number input.
+
 <ComponentShowcase code={code.ButtonGroupWithSelectAndInput}>
   <ButtonGroupWithSelectAndInput />
 </ComponentShowcase>
 
 ### Nested
+
+Groups inside a group: an add button beside a message input with a tooltip addon.
 
 <ComponentShowcase code={code.ButtonGroupNested}>
   <ButtonGroupNested />
@@ -90,11 +125,15 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### Pagination
 
+Previous, page numbers and next as one row of `size="sm"` buttons. For real page links see [Pagination](/docs/components/pagination).
+
 <ComponentShowcase code={code.ButtonGroupPagination}>
   <ButtonGroupPagination />
 </ComponentShowcase>
 
 ### Pagination split
+
+Two nested groups separate the page numbers from the arrow buttons.
 
 <ComponentShowcase code={code.ButtonGroupPaginationSplit}>
   <ButtonGroupPaginationSplit />
@@ -102,11 +141,15 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### Navigation
 
+Separate back, forward and single action clusters, spaced by nesting.
+
 <ComponentShowcase code={code.ButtonGroupNavigation}>
   <ButtonGroupNavigation />
 </ComponentShowcase>
 
 ### Text alignment
+
+`aria-labelledby` ties the group to a visible field label.
 
 <ComponentShowcase code={code.ButtonGroupTextAlignment}>
   <ButtonGroupTextAlignment />
@@ -114,12 +157,48 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 
 ### Vertical
 
+`orientation="vertical"` stacks the buttons, here as media controls.
+
 <ComponentShowcase code={code.ButtonGroupVertical}>
   <ButtonGroupVertical />
 </ComponentShowcase>
 
 ### Vertical nested
 
+A vertical tool palette split into sections with nested groups.
+
 <ComponentShowcase code={code.ButtonGroupVerticalNested}>
   <ButtonGroupVerticalNested />
 </ComponentShowcase>
+
+## Accessibility
+
+The container is a `div` with `role="group"`. Give it an `aria-label` or `aria-labelledby` so screen readers can name it, and label every icon-only button. There is no arrow key navigation: `Tab` moves through each control.
+
+## API Reference
+
+### ButtonGroup
+
+| Prop          | Type                         | Default        | Description          |
+| ------------- | ---------------------------- | -------------- | -------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of joining |
+
+### ButtonGroupText
+
+| Prop      | Type      | Default | Description                        |
+| --------- | --------- | ------- | ---------------------------------- |
+| `asChild` | `boolean` | `false` | Renders the child instead of a div |
+
+### ButtonGroupSeparator
+
+| Prop          | Type                         | Default      |
+| ------------- | ---------------------------- | ------------ |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+
+It renders the [Separator](/docs/components/separator) component. `buttonGroupVariants` returns the container classes.
+
+## Related
+
+- [Button](/docs/components/button): the items inside most groups.
+- [Toggle Group](/docs/components/toggle-group): grouped options with a selected state.
+- [Input Group](/docs/components/input-group): addons inside a single input border.

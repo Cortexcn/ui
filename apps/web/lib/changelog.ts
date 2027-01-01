@@ -45,6 +45,19 @@ const ASCII_REVEAL_URL = componentDocsUrl("ascii-reveal");
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2027-01-01",
+    kind: "site",
+    title: "Guides for every component, block, and template",
+    summary:
+      "Every component page now says what the component is for, when to use it, and how it behaves with a keyboard and a screen reader. Each block category has a page of its own, each block and template says what is in it, and links to any page show a picture of what is on it. Add .md to the address of a page to read it as plain Markdown.",
+    items: [
+      { label: "Components", href: "/docs/components" },
+      { label: "Hero blocks", href: "/blocks/hero" },
+      { label: "Dashboard blocks", href: "/blocks/dashboards" },
+      { label: "Templates", href: "/templates" },
+    ],
+  },
+  {
     date: "2026-12-31",
     kind: "site",
     title: "A sponsor wall, and a headline that moves",
@@ -326,7 +339,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "A new Blog category opens with Masonry Grid, a Pro grid of posts in staggered columns with cover pictures of mixed shapes. Pointing at a post, or tabbing to it, dims the others and slides its summary up over the picture, and screen readers get the summary with each post.",
     items: [
-      { label: "Blog", href: "/blocks?category=blog" },
+      { label: "Blog", href: "/blocks/blog" },
       { label: "Masonry Grid", href: "/blocks/blog/blog-masonry-01" },
     ],
   },
@@ -354,7 +367,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "A new Galleries category opens with Fluted Glass Slideshow, a free wide slideshow. Each new slide arrives through ribbed glass that splits it into bent vertical strips, and the strips line up into a clear picture as it lands. It plays on its own and holds while you point at it, with a pause button, arrow keys, previous and next buttons, and a bar per slide; visitors who prefer less motion get a fade.",
     items: [
-      { label: "Galleries", href: "/blocks?category=galleries" },
+      { label: "Galleries", href: "/blocks/galleries" },
       {
         label: "Fluted Glass Slideshow",
         href: "/blocks/galleries/gallery-fluted-glass-01",
@@ -446,7 +459,7 @@ export const CHANGELOG: ChangelogRelease[] = [
       "Muster is a Pro dashboard that shows a startup team's day: who checked in and when, who is away or out, new hires' onboarding checklists, a stopwatch for project time, the employee spotlight, notes, and the current project. Notes, tracked time, comments, and time off requests can be created, edited, and deleted, and an optional `api` prop sends each change to your own backend; Cortexcn Studio can also wire it up for you. It uses Hugeicons and Inter, works in light and dark mode, and moves from one column on phones to two on tablets and three with a sidebar on desktops.",
     items: [
       { label: "Muster", href: "/blocks/dashboards/dashboard-muster-01" },
-      { label: "Dashboards", href: "/blocks?category=dashboards" },
+      { label: "Dashboards", href: "/blocks/dashboards" },
     ],
   },
   {
@@ -470,7 +483,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "A new Bento Grids category opens with Insights, a Pro grid of metric tiles on glassy cards. Net revenue streams in on the Live Line Chart with a pulsing tip, active users show as a bar trend, recurring revenue fills a weekly gauge, and the product table exports to CSV. It uses three columns on wide screens, two on tablets, and one on phones.",
     items: [
-      { label: "Bento Grids", href: "/blocks?category=bento-grids" },
+      { label: "Bento Grids", href: "/blocks/bento-grids" },
       { label: "Insights", href: "/blocks/bento-grids/bento-grid-insights-01" },
     ],
   },
@@ -508,7 +521,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "A new Chart Groups category holds 15 Pro blocks. Each one has a header with working navigation, a row of key numbers, and three or four charts for one subject, from business analytics and SaaS metrics to energy and fitness. Together they use most of the Cortexcn Pro charts, including the candlestick, funnel, heatmap, radar, sankey, and live line charts.",
     items: [
-      { label: "Chart Groups", href: "/blocks?category=chart-groups" },
+      { label: "Chart Groups", href: "/blocks/chart-groups" },
       {
         label: "Business Analytics",
         href: "/blocks/chart-groups/chart-group-business-01",
@@ -589,7 +602,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "A new Dashboards category opens with two Pro blocks. Ledger is a store overview with four key numbers, weekly sales as stacked square columns, sales by channel, and a sortable, searchable orders table. Harbor is a hotel front desk with a room board by floor and a 14-night occupancy chart. The Bar Chart's BarSquares can now stack series in one column, and BarColumnTrack can fill each column with empty squares.",
     items: [
-      { label: "Dashboard blocks", href: "/blocks?category=dashboards" },
+      { label: "Dashboard blocks", href: "/blocks/dashboards" },
       { label: "Ledger", href: "/blocks/dashboards/dashboard-ledger-01" },
       { label: "Harbor", href: "/blocks/dashboards/dashboard-harbor-01" },
       ...componentLinks([["Bar Chart", "bar-chart"]]),
@@ -819,7 +832,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "A new Services category opens with two sections painted with the flowers from this site. Image Grid sets a heading, a short pitch, and one action beside five cards that fade when you point at them. Preview List sets the services large in a numbered list, and the one you point at wipes its image and description into a panel that stays in view.",
     items: [
-      { label: "Services blocks", href: "/blocks?category=services" },
+      { label: "Services blocks", href: "/blocks/services" },
       { label: "Image Grid", href: "/blocks/services/services-image-grid-01" },
       {
         label: "Preview List",
@@ -876,7 +889,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     items: [
       { label: "Dot Matrix", href: "/blocks/loaders/loader-dot-matrix-01" },
       { label: "Glitch Text", href: "/blocks/loaders/loader-glitch-text-01" },
-      { label: "Loader blocks", href: "/blocks?category=loaders" },
+      { label: "Loader blocks", href: "/blocks/loaders" },
     ],
   },
   {
@@ -905,7 +918,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     summary:
       "A new Hero category opens with a serif headline, a short pitch, and one call to action over a framed product dashboard on a soft photo wash. It animates in on scroll and stays still for visitors who ask for reduced motion.",
     items: [
-      { label: "Hero blocks", href: "/blocks?category=hero" },
+      { label: "Hero blocks", href: "/blocks/hero" },
       { label: "Dashboard Preview", href: "/blocks/hero/hero-dashboard-01" },
     ],
   },
@@ -964,7 +977,7 @@ export const CHANGELOG: ChangelogRelease[] = [
     title: "Feature Studio Grid block",
     summary:
       "Two compact cards and a large photo tile for posts, case studies, or launches. Every image, title, and link is a prop.",
-    items: [{ label: "Feature blocks", href: "/blocks?category=features" }],
+    items: [{ label: "Feature blocks", href: "/blocks/features" }],
   },
   {
     date: "2026-09-28",

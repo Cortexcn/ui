@@ -16,10 +16,9 @@ import { LIBRARY_HOME_ROUTE } from "@/lib/site-url";
 export const revalidate = 1800;
 
 export const metadata = pageMetadata({
-  title:
-    "Cortexcn: components, blocks, charts, and dashboard kits for shadcn/ui",
+  title: "Cortexcn: shadcn/ui components, blocks, charts, templates",
   description:
-    "Ready-made UI for landing pages and dashboards: components, blocks, charts, AI interfaces, dashboard kits, and website templates for shadcn/ui. Install them with the shadcn CLI or your AI agent, and own the code.",
+    "shadcn/ui components, blocks, animated charts, AI interfaces, dashboards, and Next.js templates. Install with the shadcn CLI or your AI agent and own the code.",
   path: LIBRARY_HOME_ROUTE,
   absoluteTitle: true,
   image: { title: "Landing pages and dashboards, one prompt away." },

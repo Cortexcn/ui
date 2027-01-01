@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: A set of checkable buttons where no more than one can be checked at a time.
+description: React radio buttons for choosing one option, with arrow key support, descriptions and card layouts. Built on Radix UI Radio Group.
 ---
 
 import { RadioGroupBasic, RadioGroupWithDescriptions, RadioGroupWithFieldSet, RadioGroupGrid, RadioGroupDisabled, RadioGroupInvalid } from "@cortexcn/ui/examples/radio-group";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/radio-group.code";
 <ComponentPreview>
   <RadioGroupBasic />
 </ComponentPreview>
+
+Radio Group shows every option at once and allows exactly one to be selected. It works well for a handful of choices such as plans or delivery methods.
+
+For long lists, use [Select](/docs/components/select) or [Native Select](/docs/components/native-select). Use [Checkbox](/docs/components/checkbox) when several answers are allowed, and [Toggle Group](/docs/components/toggle-group) for a compact row of buttons.
 
 ## Installation
 
@@ -20,9 +24,24 @@ import { code } from "@cortexcn/ui/examples/radio-group.code";
 import { RadioGroup, RadioGroupItem } from "@/components/radio-group";
 ```
 
+```tsx
+<RadioGroup defaultValue="monthly" name="billing" aria-label="Billing">
+  <div className="flex items-center gap-2">
+    <RadioGroupItem id="monthly" value="monthly" />
+    <label htmlFor="monthly">Monthly</label>
+  </div>
+  <div className="flex items-center gap-2">
+    <RadioGroupItem id="yearly" value="yearly" />
+    <label htmlFor="yearly">Yearly</label>
+  </div>
+</RadioGroup>
+```
+
 ## Examples
 
 ### Basic
+
+Three options in horizontal fields, preselected with `defaultValue`.
 
 <ComponentShowcase code={code.RadioGroupBasic}>
   <RadioGroupBasic />
@@ -30,11 +49,15 @@ import { RadioGroup, RadioGroupItem } from "@/components/radio-group";
 
 ### With descriptions
 
+Each option is a `FieldLabel` card with a name and description, so the whole card is clickable.
+
 <ComponentShowcase code={code.RadioGroupWithDescriptions}>
   <RadioGroupWithDescriptions />
 </ComponentShowcase>
 
 ### With FieldSet
+
+`FieldSet` and `FieldLegend` add a visible heading and description above the options.
 
 <ComponentShowcase code={code.RadioGroupWithFieldSet}>
   <RadioGroupWithFieldSet />
@@ -42,11 +65,15 @@ import { RadioGroup, RadioGroupItem } from "@/components/radio-group";
 
 ### Grid layout
 
+`className="grid grid-cols-2 gap-2"` on `RadioGroup` arranges option cards in two columns.
+
 <ComponentShowcase code={code.RadioGroupGrid}>
   <RadioGroupGrid />
 </ComponentShowcase>
 
 ### Disabled
+
+`disabled` on the group blocks every option while keeping the selection visible.
 
 <ComponentShowcase code={code.RadioGroupDisabled}>
   <RadioGroupDisabled />
@@ -54,6 +81,49 @@ import { RadioGroup, RadioGroupItem } from "@/components/radio-group";
 
 ### Invalid
 
+`aria-invalid` on each item and `data-invalid` on each `Field` show the error colours.
+
 <ComponentShowcase code={code.RadioGroupInvalid}>
   <RadioGroupInvalid />
 </ComponentShowcase>
+
+## Keyboard
+
+Radix renders `role="radiogroup"` with `role="radio"` items.
+
+| Key                       | Action                                      |
+| ------------------------- | ------------------------------------------- |
+| `Tab`                     | Focus the checked item, or the first one    |
+| `ArrowDown`, `ArrowRight` | Move to and check the next item             |
+| `ArrowUp`, `ArrowLeft`    | Move to and check the previous item         |
+| `Space`                   | Check the focused item                      |
+
+Label each item, and name the group itself with `aria-label` or `aria-labelledby`.
+
+## API Reference
+
+Built on the [Radix UI Radio Group](https://www.radix-ui.com/primitives/docs/components/radio-group).
+
+### RadioGroup
+
+| Prop            | Type                      | Default | Description                        |
+| --------------- | ------------------------- | ------- | ---------------------------------- |
+| `value`         | `string`                  | -       | Controlled selection               |
+| `defaultValue`  | `string`                  | -       | Selection on first render          |
+| `onValueChange` | `(value: string) => void` | -       | Called when the selection changes  |
+| `name`          | `string`                  | -       | Field name in a form submission    |
+| `disabled`      | `boolean`                 | `false` | Disables every item                |
+| `required`      | `boolean`                 | `false` | Marks the group as required        |
+
+### RadioGroupItem
+
+| Prop       | Type      | Default  | Description              |
+| ---------- | --------- | -------- | ------------------------ |
+| `value`    | `string`  | required | Value of this option     |
+| `disabled` | `boolean` | -        | Disables this item only  |
+
+## Related
+
+- [Checkbox](/docs/components/checkbox): zero, one or many choices.
+- [Select](/docs/components/select): one choice from a popup list.
+- [Toggle Group](/docs/components/toggle-group): options as a row of buttons.

@@ -122,7 +122,7 @@ export function docsSidebarGroups(tree: PageTree.Root): SidebarGroup[] {
         { name: "All blocks", url: "/blocks" },
         ...BLOCK_CATEGORIES.map((category) => ({
           name: category.name,
-          url: `/blocks?category=${category.slug}`,
+          url: `/blocks/${category.slug}`,
         })),
       ],
     },

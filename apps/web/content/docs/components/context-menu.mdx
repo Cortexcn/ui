@@ -1,6 +1,6 @@
 ---
 title: Context Menu
-description: Displays a menu of actions triggered by a right click.
+description: A right click menu for React on Radix UI, with submenus, checkbox and radio items, shortcuts and a destructive style.
 ---
 
 import { ContextMenuBasic, ContextMenuWithSides, ContextMenuWithIcons, ContextMenuWithShortcuts, ContextMenuWithSubmenu, ContextMenuWithGroups, ContextMenuWithCheckboxes, ContextMenuWithRadio, ContextMenuWithDestructive, ContextMenuInDialog, ContextMenuWithInset } from "@cortexcn/ui/examples/context-menu";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/context-menu.code";
 <ComponentPreview>
   <ContextMenuBasic />
 </ComponentPreview>
+
+Context Menu opens at the pointer when the user right clicks an area, or long presses it on a touch screen. It suits editors, file lists and canvases where actions belong to the thing under the cursor.
+
+Many people never right click, so offer the same actions somewhere visible too, for example in a [Dropdown Menu](/docs/components/dropdown-menu) behind a button.
 
 ## Installation
 
@@ -20,9 +24,30 @@ import { code } from "@cortexcn/ui/examples/context-menu.code";
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuGroup, ContextMenuPortal, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuRadioGroup } from "@/components/context-menu";
 ```
 
+```tsx
+<ContextMenu>
+  <ContextMenuTrigger
+    tabIndex={0}
+    className="flex h-32 w-64 items-center justify-center rounded-lg border"
+  >
+    Right click here
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem onSelect={() => console.log("rename")}>
+      Rename
+      <ContextMenuShortcut>F2</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
 ## Examples
 
 ### Basic
+
+A group of actions on a right click area, including a `disabled` item.
 
 <ComponentShowcase code={code.ContextMenuBasic}>
   <ContextMenuBasic />
@@ -30,11 +55,15 @@ import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, C
 
 ### With sides
 
+Four menus pass `side` to `ContextMenuContent`. Radix UI sets the side of a context menu itself, next to the pointer, so this prop currently has no effect.
+
 <ComponentShowcase code={code.ContextMenuWithSides}>
   <ContextMenuWithSides />
 </ComponentShowcase>
 
 ### With icons
+
+Icons before each label, with a separated `variant="destructive"` item.
 
 <ComponentShowcase code={code.ContextMenuWithIcons}>
   <ContextMenuWithIcons />
@@ -42,11 +71,15 @@ import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, C
 
 ### With shortcuts
 
+`ContextMenuShortcut` prints key hints at the right. Binding the keys is your job.
+
 <ComponentShowcase code={code.ContextMenuWithShortcuts}>
   <ContextMenuWithShortcuts />
 </ComponentShowcase>
 
 ### With submenu
+
+`ContextMenuSub`, `ContextMenuSubTrigger` and `ContextMenuSubContent` open a second level.
 
 <ComponentShowcase code={code.ContextMenuWithSubmenu}>
   <ContextMenuWithSubmenu />
@@ -54,11 +87,15 @@ import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, C
 
 ### With groups, labels and separators
 
+`ContextMenuLabel` names the File and Edit groups.
+
 <ComponentShowcase code={code.ContextMenuWithGroups}>
   <ContextMenuWithGroups />
 </ComponentShowcase>
 
 ### With checkboxes
+
+`ContextMenuCheckboxItem` toggles view options through `checked` and `onCheckedChange`.
 
 <ComponentShowcase code={code.ContextMenuWithCheckboxes}>
   <ContextMenuWithCheckboxes />
@@ -66,11 +103,15 @@ import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, C
 
 ### With radio group
 
+`ContextMenuRadioGroup` keeps one person and one theme selected.
+
 <ComponentShowcase code={code.ContextMenuWithRadio}>
   <ContextMenuWithRadio />
 </ComponentShowcase>
 
 ### With destructive items
+
+Delete style actions colored with the destructive variant.
 
 <ComponentShowcase code={code.ContextMenuWithDestructive}>
   <ContextMenuWithDestructive />
@@ -78,12 +119,41 @@ import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, C
 
 ### In dialog
 
+A context menu with a submenu used inside a [Dialog](/docs/components/dialog).
+
 <ComponentShowcase code={code.ContextMenuInDialog}>
   <ContextMenuInDialog />
 </ComponentShowcase>
 
 ### With inset
 
+`inset` indents labels and items so text lines up with rows that have an icon or check mark.
+
 <ComponentShowcase code={code.ContextMenuWithInset}>
   <ContextMenuWithInset />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix UI provides the menu roles. Inside an open menu, arrow keys move, `Enter` selects, `ArrowRight` and `ArrowLeft` open and close submenus, `Escape` closes, and typing jumps to a matching item. The trigger is a `span` that cannot take focus by default. Add `tabIndex={0}` so keyboard users can open the menu with the context menu key or `Shift` + `F10`.
+
+## API Reference
+
+Parts wrap the [Radix UI Context Menu](https://www.radix-ui.com/primitives/docs/components/context-menu). `ContextMenuContent` renders inside a portal.
+
+### ContextMenuItem
+
+| Prop       | Type                         | Default     |
+| ---------- | ---------------------------- | ----------- |
+| `variant`  | `"default" \| "destructive"` | `"default"` |
+| `inset`    | `boolean`                    | -           |
+| `disabled` | `boolean`                    | `false`     |
+| `onSelect` | `(event: Event) => void`     | -           |
+
+`ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuSubTrigger` and `ContextMenuLabel` also accept `inset`. `ContextMenuShortcut` is a `span`. The other parts pass props to Radix.
+
+## Related
+
+- [Dropdown Menu](/docs/components/dropdown-menu): opens from a visible button.
+- [Menubar](/docs/components/menubar): a persistent row of menus.
+- [Command](/docs/components/command): searchable actions.

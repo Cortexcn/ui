@@ -21,7 +21,7 @@ The Cortexcn MCP server lets an AI assistant search the registry, read an item's
    npx shadcn@latest init
    ```
 
-3. Ask your assistant for what you need, for example: "Add the Lanyard 3D component to the about page."
+3. Ask your assistant for what you need, for example: "Add the Cover hero block to the home page."
 
 ## About the server
 
@@ -47,8 +47,8 @@ Each IP address can make 120 requests a minute and 3,000 a day. A normal session
 The server never runs commands on your machine and never writes files. When you ask for an item, it returns a preview command and an install command, and your assistant (Claude Code, Cursor, or another agent with terminal access) runs them in your project root. The preview uses the shadcn CLI's `--dry-run`, which writes nothing and lists every file and package the install would add:
 
 ```bash
-npx shadcn@latest add https://ui.cortexcn.dev/r/lanyard-3d.json --dry-run
-npx shadcn@latest add https://ui.cortexcn.dev/r/lanyard-3d.json
+npx shadcn@latest add https://ui.cortexcn.dev/r/hero-cover-01.json --dry-run
+npx shadcn@latest add https://ui.cortexcn.dev/r/hero-cover-01.json
 ```
 
 The command uses the item's URL, so you do not need to add the `@cortexcn` registry to `components.json`. The project still needs shadcn initialized. The CLI installs the item's npm dependencies and any other registry items it needs.
@@ -59,7 +59,7 @@ Chat apps such as claude.ai and ChatGPT cannot reach your terminal, so there the
 
 `get_item` lists, for the item and for every Cortexcn item it pulls in:
 
-- Its license and author. Cortexcn items are MIT licensed. A few are adapted from Apache-2.0 projects, and name the project.
+- Its license and author. The free items are MIT licensed. A few are adapted from Apache-2.0 projects, and name the project.
 - Its revision, a hash of the item as published.
 - The files it adds, the shadcn/ui items it needs, its npm packages, and whether it adds to your global CSS file.
 
@@ -68,8 +68,8 @@ npm packages are pinned to the major version Cortexcn is built with, such as `mo
 Every script file the CLI writes carries a comment below its imports with the item, its revision, its license, and the URL of that revision:
 
 ```tsx
-// Cortexcn item "lanyard-3d", revision 39d534c092c8, MIT license.
-// https://ui.cortexcn.dev/r/v/lanyard-3d/39d534c092c8.json
+// Cortexcn item "hero-cover-01", revision 912eb1a56a04, MIT license.
+// https://ui.cortexcn.dev/r/v/hero-cover-01/912eb1a56a04.json
 ```
 
 ### Pin a revision
@@ -94,7 +94,7 @@ Argument values:
 - `kind` is one of `component`, `block`, `chart`, `hook`, or `lib`.
 - `limit` defaults to 8 results, up to 25.
 - `include_docs` defaults to `true`.
-- `revision` is one of the item's kept revisions from `get_item`, and defaults to the current one. In `names`, add it after an `@`, as in `lanyard-3d@39d534c092c8`.
+- `revision` is one of the item's kept revisions from `get_item`, and defaults to the current one. In `names`, add it after an `@`, as in `hero-cover-01@912eb1a56a04`.
 - `package_manager` is one of `pnpm`, `npm`, `yarn`, or `bun`, and defaults to `pnpm`.
 
 ## Connect your assistant
@@ -255,14 +255,14 @@ Once the server is connected, ask in plain words:
 Every component page has an install box with an **MCP** tab. It shows the command that connects the server in Claude Code and a prompt to paste into your assistant, such as:
 
 ```text
-Add the Cortexcn lanyard-3d item to this project.
+Add the Cortexcn hero-cover-01 item to this project.
 ```
 
 ## Assistants without MCP
 
 If your assistant cannot use MCP, give it the docs as markdown instead:
 
-- Add `.md` to any docs page URL, for example [https://ui.cortexcn.dev/docs/cortex/lanyard-3d.md](https://ui.cortexcn.dev/docs/cortex/lanyard-3d.md).
+- Add `.md` to any docs page URL, for example [https://ui.cortexcn.dev/docs/cortex/hero-cover-01.md](https://ui.cortexcn.dev/docs/cortex/hero-cover-01.md).
 - Every docs page in one file: [https://ui.cortexcn.dev/llms-full.txt](https://ui.cortexcn.dev/llms-full.txt).
 
 ## Requirements

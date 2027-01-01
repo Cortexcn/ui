@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: A control that allows the user to toggle between checked and not checked.
+description: A React checkbox on Radix UI with checked, unchecked and indeterminate states, for forms, settings and table rows.
 ---
 
 import { CheckboxBasic, CheckboxWithDescription, CheckboxInvalid, CheckboxDisabled, CheckboxWithTitle, CheckboxInTable, CheckboxGroup } from "@cortexcn/ui/examples/checkbox";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/checkbox.code";
 <ComponentPreview>
   <CheckboxBasic />
 </ComponentPreview>
+
+Checkbox turns an option on or off, or picks several items from a list. It suits choices that are applied when a form is saved.
+
+For a setting that takes effect immediately, use [Switch](/docs/components/switch). When only one option of a set may be chosen, use [Radio Group](/docs/components/radio-group).
 
 ## Installation
 
@@ -20,9 +24,28 @@ import { code } from "@cortexcn/ui/examples/checkbox.code";
 import { Checkbox } from "@/components/checkbox";
 ```
 
+```tsx
+function Terms() {
+  const [accepted, setAccepted] = React.useState(false);
+
+  return (
+    <label className="flex items-center gap-2">
+      <Checkbox
+        name="terms"
+        checked={accepted}
+        onCheckedChange={(value) => setAccepted(value === true)}
+      />
+      Accept the terms
+    </label>
+  );
+}
+```
+
 ## Examples
 
 ### Basic
+
+A checkbox and its label in a horizontal [Field](/docs/components/field).
 
 <ComponentShowcase code={code.CheckboxBasic}>
   <CheckboxBasic />
@@ -30,11 +53,15 @@ import { Checkbox } from "@/components/checkbox";
 
 ### With description
 
+`FieldContent` stacks a description under the label, and `defaultChecked` sets the starting state.
+
 <ComponentShowcase code={code.CheckboxWithDescription}>
   <CheckboxWithDescription />
 </ComponentShowcase>
 
 ### Invalid
+
+`aria-invalid` on the checkbox and `data-invalid` on the field show the error style.
 
 <ComponentShowcase code={code.CheckboxInvalid}>
   <CheckboxInvalid />
@@ -42,11 +69,15 @@ import { Checkbox } from "@/components/checkbox";
 
 ### Disabled
 
+The `disabled` prop blocks input and dims the control.
+
 <ComponentShowcase code={code.CheckboxDisabled}>
   <CheckboxDisabled />
 </ComponentShowcase>
 
 ### With title
+
+Wrapping the field in `FieldLabel` makes the whole card clickable.
 
 <ComponentShowcase code={code.CheckboxWithTitle}>
   <CheckboxWithTitle />
@@ -54,12 +85,41 @@ import { Checkbox } from "@/components/checkbox";
 
 ### In table
 
+Controlled row selection with a header checkbox that selects or clears every row.
+
 <ComponentShowcase code={code.CheckboxInTable}>
   <CheckboxInTable />
 </ComponentShowcase>
 
 ### Group
 
+Several independent options, each with its own `id` and label.
+
 <ComponentShowcase code={code.CheckboxGroup}>
   <CheckboxGroup />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix UI renders a button with `role="checkbox"` and `aria-checked`. `Space` toggles it; `Enter` does not, following the checkbox pattern. Every checkbox needs a label, through `htmlFor` and `id`, a wrapping `label` or `aria-label`. The click area extends a little past the 16px box.
+
+## API Reference
+
+### Checkbox
+
+| Prop              | Type                        | Default | Description                     |
+| ----------------- | --------------------------- | ------- | ------------------------------- |
+| `checked`         | `boolean \| "indeterminate"` | -       | Controlled state                |
+| `defaultChecked`  | `boolean \| "indeterminate"` | `false` | State on first render           |
+| `onCheckedChange` | `(checked) => void`         | -       | Called when the state changes   |
+| `disabled`        | `boolean`                   | `false` | Blocks changes                  |
+| `required`        | `boolean`                   | `false` | Marks it required in a form     |
+| `name`, `value`   | `string`                    | -       | Submitted with a form           |
+
+These come from the [Radix UI Checkbox](https://www.radix-ui.com/primitives/docs/components/checkbox). The `"indeterminate"` state shows the same check icon, so add your own styling if it must look different.
+
+## Related
+
+- [Switch](/docs/components/switch): an immediate on or off setting.
+- [Radio Group](/docs/components/radio-group): exactly one choice.
+- [Field](/docs/components/field): layout, descriptions and errors for form controls.

@@ -125,7 +125,7 @@ export const FOOTER_CATALOG: CatalogColumn[] = [
         CHART_BLOCK_CATEGORIES.includes(category.slug),
       ).map((category) => ({
         label: category.name,
-        href: `/blocks?category=${category.slug}`,
+        href: `/blocks/${category.slug}`,
       })),
     },
   ],

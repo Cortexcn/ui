@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Displays an indicator showing the completion progress of a task.
+description: React progress bar for uploads and multi step tasks, driven by a 0 to 100 value. Built on Radix UI Progress and styled with Tailwind CSS.
 ---
 
 import { ProgressValues, ProgressWithLabel, ProgressControlled, FileUploadList } from "@cortexcn/ui/examples/progress";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/progress.code";
 <ComponentPreview>
   <ProgressValues />
 </ComponentPreview>
+
+Progress shows how far a task has got when you know the percentage, such as a file upload or a setup checklist. Update the `value` prop and the bar animates to it.
+
+If you cannot measure the work, use a [Spinner](/docs/components/spinner). To let the user set a value, use a [Slider](/docs/components/slider).
 
 ## Installation
 
@@ -20,9 +24,23 @@ import { code } from "@cortexcn/ui/examples/progress.code";
 import { Progress } from "@/components/progress";
 ```
 
+```tsx
+function UploadProgress({ percent }: { percent: number }) {
+  return (
+    <Progress
+      value={percent}
+      aria-label="Upload progress"
+      aria-valuenow={percent}
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Progress bar
+
+Five bars at `value` 0, 25, 50, 75 and 100.
 
 <ComponentShowcase code={code.ProgressValues}>
   <ProgressValues />
@@ -30,11 +48,15 @@ import { Progress } from "@/components/progress";
 
 ### With label
 
+A `FieldLabel` above the bar showing the name and the percentage as text.
+
 <ComponentShowcase code={code.ProgressWithLabel}>
   <ProgressWithLabel />
 </ComponentShowcase>
 
 ### Controlled
+
+A [Slider](/docs/components/slider) stores a value in state and passes it to `value`.
 
 <ComponentShowcase code={code.ProgressControlled}>
   <ProgressControlled />
@@ -42,6 +64,29 @@ import { Progress } from "@/components/progress";
 
 ### File upload list
 
+One bar per file inside [Item](/docs/components/item) rows, with the time remaining beside it.
+
 <ComponentShowcase code={code.FileUploadList}>
   <FileUploadList />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix renders `role="progressbar"` with `aria-valuemin` and `aria-valuemax`. This component uses `value` to move the bar but does not forward it to Radix, so pass `aria-valuenow` yourself if screen readers should hear the number. Name the bar with `aria-label` or `aria-labelledby`, because `label htmlFor` does not name a `div`.
+
+## API Reference
+
+### Progress
+
+| Prop        | Type     | Default | Description                                |
+| ----------- | -------- | ------- | ------------------------------------------ |
+| `value`     | `number` | `0`     | Percentage of the bar to fill, 0 to 100    |
+| `className` | `string` | -       | Extra classes, for example height or width |
+
+Other props go to the Radix progress root.
+
+## Related
+
+- [Spinner](/docs/components/spinner): activity with no known length.
+- [Skeleton](/docs/components/skeleton): placeholders for content that is loading.
+- [Slider](/docs/components/slider): an input, not a status.

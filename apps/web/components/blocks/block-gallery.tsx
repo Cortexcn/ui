@@ -294,6 +294,17 @@ function LazyPreview({ children }: { children: ReactNode }) {
   );
 }
 
+/** Cards for a few blocks, as in the gallery but without its filters. */
+export function BlockCards({ blocks }: { blocks: GalleryBlock[] }) {
+  return (
+    <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 2xl:grid-cols-3">
+      {blocks.map((block) => (
+        <GalleryCard block={block} key={block.slug} />
+      ))}
+    </div>
+  );
+}
+
 function GalleryCard({ block }: { block: GalleryBlock }) {
   const Preview = BLOCK_PREVIEWS[block.slug];
 
@@ -441,9 +452,7 @@ function CategoryList({
                     ? "border-transparent text-(--cta-foreground)"
                     : "border-border text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                 )}
-                href={
-                  option.slug ? `/blocks?category=${option.slug}` : "/blocks"
-                }
+                href={option.slug ? `/blocks/${option.slug}` : "/blocks"}
                 onClick={(event) => {
                   if (!(onChange && isPlainClick(event))) {
                     return;

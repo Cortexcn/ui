@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: A popup that shows information about an element on hover or keyboard focus.
+description: A React tooltip that appears on hover or keyboard focus, with an arrow and four sides, built on Radix Tooltip.
 ---
 
 import { TooltipBasic, TooltipSides, TooltipWithIcon, TooltipLongContent, TooltipDisabled, TooltipWithKeyboard, TooltipOnLink, TooltipFormatted } from "@cortexcn/ui/examples/tooltip";
@@ -10,6 +10,8 @@ import { code } from "@cortexcn/ui/examples/tooltip.code";
   <TooltipBasic />
 </ComponentPreview>
 
+Tooltip shows a short label next to the element it describes, mostly for icon buttons and keyboard shortcuts. It does not open on touch, so never put needed information only there. For content people can move into and click, use [Popover](/docs/components/popover), and for a preview of a link use [Hover Card](/docs/components/hover-card).
+
 ## Installation
 
 <InstallationTabs name="tooltip" />
@@ -17,12 +19,29 @@ import { code } from "@cortexcn/ui/examples/tooltip.code";
 ## Usage
 
 ```tsx
+import { SaveIcon } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/tooltip";
+```
+
+```tsx
+// once, near the root of your app
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <button type="button" aria-label="Save">
+        <SaveIcon />
+      </button>
+    </TooltipTrigger>
+    <TooltipContent side="right">Save changes</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
 ```
 
 ## Examples
 
 ### Basic
+
+A tooltip on an outline button. `asChild` makes the button itself the trigger.
 
 <ComponentShowcase code={code.TooltipBasic}>
   <TooltipBasic />
@@ -30,11 +49,15 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 ### Sides
 
+`side` on `TooltipContent` places it on the top, right, bottom or left.
+
 <ComponentShowcase code={code.TooltipSides}>
   <TooltipSides />
 </ComponentShowcase>
 
 ### With icon
+
+An icon button that also carries `sr-only` text as its name.
 
 <ComponentShowcase code={code.TooltipWithIcon}>
   <TooltipWithIcon />
@@ -42,11 +65,15 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 ### Long content
 
+Text wraps at `max-w-xs`.
+
 <ComponentShowcase code={code.TooltipLongContent}>
   <TooltipLongContent />
 </ComponentShowcase>
 
 ### Disabled
+
+Disabled buttons fire no pointer events, so a wrapping `span` is the trigger.
 
 <ComponentShowcase code={code.TooltipDisabled}>
   <TooltipDisabled />
@@ -54,11 +81,15 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 ### With keyboard shortcut
 
+A [Kbd](/docs/components/kbd) key inside the content.
+
 <ComponentShowcase code={code.TooltipWithKeyboard}>
   <TooltipWithKeyboard />
 </ComponentShowcase>
 
 ### On link
+
+`asChild` around an anchor instead of a button.
 
 <ComponentShowcase code={code.TooltipOnLink}>
   <TooltipOnLink />
@@ -66,6 +97,42 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 ### Formatted content
 
+Two lines of text with their own font styles.
+
 <ComponentShowcase code={code.TooltipFormatted}>
   <TooltipFormatted />
 </ComponentShowcase>
+
+## Accessibility
+
+The tooltip opens on focus as well as hover and closes on `Escape`. While open, the trigger points to it with `aria-describedby`. That is a description, not a name, so an icon button still needs `aria-label` or `sr-only` text. The `span` in the disabled example is not focusable: add `tabIndex={0}` to it if keyboard users must reach the reason.
+
+## API Reference
+
+### TooltipProvider
+
+Required above every `Tooltip`. Mount it once near the root.
+
+| Prop            | Type     | Default | Description                  |
+| --------------- | -------- | ------- | ---------------------------- |
+| `delayDuration` | `number` | `0`     | Hover delay before opening, in ms |
+
+### Tooltip
+
+Takes `open`, `defaultOpen`, `onOpenChange` and `delayDuration` from the [Radix Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip) root.
+
+### TooltipContent
+
+| Prop         | Type                                    | Default    |
+| ------------ | --------------------------------------- | ---------- |
+| `side`       | `"top" \| "right" \| "bottom" \| "left"` | `"top"`    |
+| `align`      | `"start" \| "center" \| "end"`           | `"center"` |
+| `sideOffset` | `number`                                | `0`        |
+
+`TooltipTrigger` passes its props to the Radix trigger and supports `asChild`.
+
+## Related
+
+- [Popover](/docs/components/popover): opens on click and holds controls.
+- [Hover Card](/docs/components/hover-card): rich preview on hover.
+- [Kbd](/docs/components/kbd): keyboard keys inside a tooltip.

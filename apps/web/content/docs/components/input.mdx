@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Displays a form input field or a component that looks like an input field.
+description: "Styled React input for shadcn/ui forms: text, email, password, file and other native types, with focus, invalid and disabled states."
 ---
 
 import { InputBasic, InputInvalid, InputWithLabel, InputWithDescription, InputDisabled, InputTypes, InputWithSelect, InputWithButton, InputWithNativeSelect, InputForm } from "@cortexcn/ui/examples/input";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/input.code";
 <ComponentPreview>
   <InputBasic />
 </ComponentPreview>
+
+Input is a native `input` element with Tailwind CSS styles, so every HTML attribute, `ref` and form library binding works as usual. It has no variants of its own.
+
+Use [Textarea](/docs/components/textarea) for several lines, [Input Group](/docs/components/input-group) when an icon or button belongs inside the border, and [Combobox](/docs/components/combobox) when the user should pick from a list while typing.
 
 ## Installation
 
@@ -20,9 +24,25 @@ import { code } from "@cortexcn/ui/examples/input.code";
 import { Input } from "@/components/input";
 ```
 
+```tsx
+<form>
+  <label htmlFor="email">Email</label>
+  <Input
+    id="email"
+    name="email"
+    type="email"
+    autoComplete="email"
+    placeholder="name@example.com"
+    required
+  />
+</form>
+```
+
 ## Examples
 
 ### Basic
+
+An email input with only `type` and `placeholder`.
 
 <ComponentShowcase code={code.InputBasic}>
   <InputBasic />
@@ -30,11 +50,15 @@ import { Input } from "@/components/input";
 
 ### Invalid
 
+`aria-invalid="true"` switches the border and focus ring to the destructive colour.
+
 <ComponentShowcase code={code.InputInvalid}>
   <InputInvalid />
 </ComponentShowcase>
 
 ### With label
+
+`FieldLabel` connected to the input through `htmlFor` and `id`.
 
 <ComponentShowcase code={code.InputWithLabel}>
   <InputWithLabel />
@@ -42,11 +66,15 @@ import { Input } from "@/components/input";
 
 ### With description
 
+A `FieldDescription` under the input explains what to enter.
+
 <ComponentShowcase code={code.InputWithDescription}>
   <InputWithDescription />
 </ComponentShowcase>
 
 ### Disabled
+
+The native `disabled` attribute fades the input and blocks interaction.
 
 <ComponentShowcase code={code.InputDisabled}>
   <InputDisabled />
@@ -54,11 +82,15 @@ import { Input } from "@/components/input";
 
 ### Input types
 
+Password, phone, URL, search, number, date, time and file inputs, chosen with `type`.
+
 <ComponentShowcase code={code.InputTypes}>
   <InputTypes />
 </ComponentShowcase>
 
 ### With select
+
+A flexible amount input beside a [Select](/docs/components/select) for the currency.
 
 <ComponentShowcase code={code.InputWithSelect}>
   <InputWithSelect />
@@ -66,11 +98,15 @@ import { Input } from "@/components/input";
 
 ### With button
 
+A search input and a [Button](/docs/components/button) in one flex row.
+
 <ComponentShowcase code={code.InputWithButton}>
   <InputWithButton />
 </ComponentShowcase>
 
 ### With native select
+
+A phone number input paired with a [Native Select](/docs/components/native-select) of dialling codes.
 
 <ComponentShowcase code={code.InputWithNativeSelect}>
   <InputWithNativeSelect />
@@ -78,6 +114,29 @@ import { Input } from "@/components/input";
 
 ### Form
 
+A full form laid out with `FieldGroup`, a two-column row and cancel and submit buttons.
+
 <ComponentShowcase code={code.InputForm}>
   <InputForm />
 </ComponentShowcase>
+
+## Accessibility
+
+The element is a plain `input`. Give each one a visible `label` or an `aria-label`, since a placeholder disappears once the user types. When you set `aria-invalid`, show the reason in text and reference it with `aria-describedby`.
+
+## API Reference
+
+### Input
+
+| Prop        | Type     | Default | Description              |
+| ----------- | -------- | ------- | ------------------------ |
+| `type`      | `string` | -       | Any native input type    |
+| `className` | `string` | -       | Extra classes            |
+
+All other props go to the `input` element.
+
+## Related
+
+- [Field](/docs/components/field): adds label, description and error layout.
+- [Input Group](/docs/components/input-group): icons and buttons inside the input border.
+- [Textarea](/docs/components/textarea): multi-line text.

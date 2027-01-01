@@ -1,6 +1,6 @@
 ---
 title: Aspect Ratio
-description: Displays content within a desired ratio.
+description: "A React wrapper on Radix UI that keeps images, video or embeds at a fixed width to height ratio such as 16:9 or 1:1."
 ---
 
 import { AspectRatio16x9, AspectRatio21x9, AspectRatio1x1, AspectRatio9x16 } from "@cortexcn/ui/examples/aspect-ratio";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/aspect-ratio.code";
 <ComponentPreview>
   <AspectRatio16x9 />
 </ComponentPreview>
+
+Aspect Ratio holds a box in a chosen proportion while its width follows the parent. The space is reserved before an image loads, so the content below does not jump.
+
+Use it for thumbnails, covers and embedded players. If you only need the ratio on one element you control, the Tailwind CSS `aspect-video` or `aspect-square` class does the job without a component. For round user pictures, use [Avatar](/docs/components/avatar).
 
 ## Installation
 
@@ -20,9 +24,23 @@ import { code } from "@cortexcn/ui/examples/aspect-ratio.code";
 import { AspectRatio } from "@/components/aspect-ratio";
 ```
 
+```tsx
+<div className="w-80">
+  <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-lg bg-muted">
+    <img
+      src="/cover.jpg"
+      alt="Mountain lake at sunrise"
+      className="h-full w-full object-cover"
+    />
+  </AspectRatio>
+</div>
+```
+
 ## Examples
 
 ### 16:9
+
+`ratio={16 / 9}`, the usual shape for video and cover images.
 
 <ComponentShowcase code={code.AspectRatio16x9}>
   <AspectRatio16x9 />
@@ -30,11 +48,15 @@ import { AspectRatio } from "@/components/aspect-ratio";
 
 ### 21:9
 
+`ratio={21 / 9}` gives a wide banner.
+
 <ComponentShowcase code={code.AspectRatio21x9}>
   <AspectRatio21x9 />
 </ComponentShowcase>
 
 ### 1:1
+
+`ratio={1 / 1}` keeps a square, which is also the default when `ratio` is left out.
 
 <ComponentShowcase code={code.AspectRatio1x1}>
   <AspectRatio1x1 />
@@ -42,6 +64,30 @@ import { AspectRatio } from "@/components/aspect-ratio";
 
 ### 9:16
 
+`ratio={9 / 16}` gives a portrait frame for phone video. Limit the parent width, or it grows very tall.
+
 <ComponentShowcase code={code.AspectRatio9x16}>
   <AspectRatio9x16 />
 </ComponentShowcase>
+
+## Accessibility
+
+The component adds no role or label. Give images an `alt` text and embedded frames a `title`.
+
+## API Reference
+
+### AspectRatio
+
+| Prop        | Type     | Default | Description                                |
+| ----------- | -------- | ------- | ------------------------------------------ |
+| `ratio`     | `number` | `1`     | Width divided by height                    |
+| `asChild`   | `boolean` | `false` | Renders the child element as the ratio box |
+| `className` | `string` | -       | Classes for the inner box                  |
+
+It is the [Radix UI Aspect Ratio](https://www.radix-ui.com/primitives/docs/components/aspect-ratio) root: an outer wrapper sets the height and your props go to the absolutely positioned box inside it, so the child should fill that box.
+
+## Related
+
+- [Carousel](/docs/components/carousel): several images or cards that slide.
+- [Skeleton](/docs/components/skeleton): a placeholder while the media loads.
+- [Card](/docs/components/card): a container for an image with a title and text.

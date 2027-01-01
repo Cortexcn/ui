@@ -1,6 +1,6 @@
 ---
 title: Separator
-description: Visually or semantically separates content.
+description: A horizontal or vertical divider line for React and Tailwind CSS, decorative by default, built on Radix Separator.
 ---
 
 import { SeparatorHorizontal, SeparatorVertical, SeparatorVerticalMenu, SeparatorInList } from "@cortexcn/ui/examples/separator";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/separator.code";
 <ComponentPreview>
   <SeparatorHorizontal />
 </ComponentPreview>
+
+Separator is a one pixel line between blocks of content, menu links or rows. Use it when spacing alone does not make the groups clear. To box content with a title and footer, use [Card](/docs/components/card).
 
 ## Installation
 
@@ -20,9 +22,19 @@ import { code } from "@cortexcn/ui/examples/separator.code";
 import { Separator } from "@/components/separator";
 ```
 
+```tsx
+<div className="flex h-5 items-center gap-4 text-sm">
+  <a href="/docs">Docs</a>
+  <Separator orientation="vertical" />
+  <a href="/changelog">Changelog</a>
+</div>
+```
+
 ## Examples
 
 ### Horizontal
+
+The default orientation, placed between a heading and a paragraph.
 
 <ComponentShowcase code={code.SeparatorHorizontal}>
   <SeparatorHorizontal />
@@ -30,11 +42,15 @@ import { Separator } from "@/components/separator";
 
 ### Vertical
 
+`orientation="vertical"` between short links in a flex row.
+
 <ComponentShowcase code={code.SeparatorVertical}>
   <SeparatorVertical />
 </ComponentShowcase>
 
 ### Vertical menu
+
+Vertical separators between two-line entries. The line stretches to the height of the row.
 
 <ComponentShowcase code={code.SeparatorVerticalMenu}>
   <SeparatorVerticalMenu />
@@ -42,6 +58,27 @@ import { Separator } from "@/components/separator";
 
 ### In list
 
+A separator between each pair of term and value rows.
+
 <ComponentShowcase code={code.SeparatorInList}>
   <SeparatorInList />
 </ComponentShowcase>
+
+## Accessibility
+
+`decorative` is `true` by default, so the line is hidden from screen readers (`role="none"`). Set `decorative={false}` when the line marks a real break between sections. It then renders `role="separator"`, with `aria-orientation="vertical"` when vertical.
+
+## API Reference
+
+### Separator
+
+| Prop          | Type                         | Default        | Description                        |
+| ------------- | ---------------------------- | -------------- | ---------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the line              |
+| `decorative`  | `boolean`                    | `true`         | Hides the line from screen readers |
+| `className`   | `string`                     | -              | Extra classes, such as a margin    |
+
+## Related
+
+- [Card](/docs/components/card): groups content in a bordered box.
+- [Item](/docs/components/item): a list row with media, text and actions.

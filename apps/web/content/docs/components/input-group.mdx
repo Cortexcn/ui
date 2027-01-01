@@ -1,6 +1,6 @@
 ---
 title: Input Group
-description: Adds addons, buttons, and helper content to inputs.
+description: Add icons, text, buttons and keyboard hints inside the border of a React input or textarea. Tailwind CSS addon layout for shadcn/ui projects.
 ---
 
 import { InputGroupBasic, InputGroupWithAddons, InputGroupWithButtons, InputGroupWithKbd, InputGroupInCard, InputGroupTextareaExamples } from "@cortexcn/ui/examples/input-group";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/input-group.code";
 <ComponentPreview>
   <InputGroupBasic />
 </ComponentPreview>
+
+Input Group draws one border around a control and its addons, so a search icon, a URL prefix or a send button reads as part of the field. Addons can sit at either end of the line, or above or below the control.
+
+For buttons that stand beside an input with their own borders, a plain [Input](/docs/components/input) or a [Button Group](/docs/components/button-group) fits better.
 
 ## Installation
 
@@ -20,9 +24,23 @@ import { code } from "@cortexcn/ui/examples/input-group.code";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupInput, InputGroupTextarea } from "@/components/input-group";
 ```
 
+```tsx
+<InputGroup>
+  <InputGroupInput aria-label="Website" placeholder="example.com" />
+  <InputGroupAddon>
+    <InputGroupText>https://</InputGroupText>
+  </InputGroupAddon>
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton>Check</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
 ## Examples
 
 ### Basic
+
+A plain input next to grouped ones in default, disabled and invalid states, using `disabled` and `aria-invalid` on `InputGroupInput`.
 
 <ComponentShowcase code={code.InputGroupBasic}>
   <InputGroupBasic />
@@ -30,11 +48,15 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 
 ### With addons
 
+`InputGroupAddon` with each `align` value: `inline-start`, `inline-end`, `block-start` and `block-end`.
+
 <ComponentShowcase code={code.InputGroupWithAddons}>
   <InputGroupWithAddons />
 </ComponentShowcase>
 
 ### With buttons
+
+`InputGroupButton` in several variants, plus `size="icon-xs"` for icon-only actions.
 
 <ComponentShowcase code={code.InputGroupWithButtons}>
   <InputGroupWithButtons />
@@ -42,11 +64,15 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 
 ### With kbd
 
+[Kbd](/docs/components/kbd) shortcut hints, result counts, a validation tick and a [Spinner](/docs/components/spinner) placed in addons.
+
 <ComponentShowcase code={code.InputGroupWithKbd}>
   <InputGroupWithKbd />
 </ComponentShowcase>
 
 ### In card
+
+Email, URL and feedback fields inside a [Card](/docs/components/card), with `InputGroupText` for the prefix and character count.
 
 <ComponentShowcase code={code.InputGroupInCard}>
   <InputGroupInCard />
@@ -54,6 +80,36 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGro
 
 ### Textarea
 
+`InputGroupTextarea` with toolbars above and below, added with `align="block-start"` and `align="block-end"`.
+
 <ComponentShowcase code={code.InputGroupTextareaExamples}>
   <InputGroupTextareaExamples />
 </ComponentShowcase>
+
+## Accessibility
+
+The group and each addon render a `div` with `role="group"`. Label the control with `FieldLabel` or `aria-label`, and give icon-only buttons an `aria-label`. Put the input before the addons in your markup: `align` sets the visual position, and the source order sets the tab order. Clicking an addon focuses the first `input` in the group (not a textarea).
+
+## API Reference
+
+### InputGroupAddon
+
+| Prop    | Type                                                             | Default          |
+| ------- | ---------------------------------------------------------------- | ---------------- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` |
+
+### InputGroupButton
+
+| Prop      | Type                                                                                     | Default    |
+| --------- | ---------------------------------------------------------------------------------------- | ---------- |
+| `size`    | `"xs" \| "sm" \| "icon-xs" \| "icon-sm"`                                                  | `"xs"`     |
+| `variant` | `"default" \| "outline" \| "secondary" \| "ghost" \| "destructive" \| "link"`           | `"ghost"`  |
+| `type`    | `"button" \| "submit" \| "reset"`                                                         | `"button"` |
+
+`InputGroup` passes props to a `div` and `InputGroupText` to a `span`. `InputGroupInput` and `InputGroupTextarea` pass theirs to [Input](/docs/components/input) and [Textarea](/docs/components/textarea).
+
+## Related
+
+- [Field](/docs/components/field): label, help text and errors around the group.
+- [Button Group](/docs/components/button-group): joins separate controls side by side.
+- [Input](/docs/components/input): a single input without addons.

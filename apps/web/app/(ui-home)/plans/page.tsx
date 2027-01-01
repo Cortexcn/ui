@@ -11,7 +11,7 @@ import {
 } from "@/components/ui-home/primitives";
 import { PRO_PATH } from "@/lib/pro";
 import { PRO_LICENSE } from "@/lib/pro-licenses";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, HOME_CRUMB, pageMetadata } from "@/lib/seo";
 import { formatUsd, SINGLE_TEMPLATE_PRICES } from "@/lib/service-pricing";
 import { PRO_CHECKOUT_URL } from "@/lib/site-config";
 import { PRICING_ROUTE } from "@/lib/site-url";
@@ -28,8 +28,8 @@ const PACK = formatUsd(TEMPLATE_PACK_PRICE);
 const RANGE = `${formatUsd(SINGLE_TEMPLATE_PRICES.from)} to ${formatUsd(SINGLE_TEMPLATE_PRICES.to)}`;
 
 export const metadata = pageMetadata({
-  title: "Pricing",
-  description: `Buy one website template or dashboard for ${RANGE}, or any three for ${PACK} with every new one we add here free for a year. Paid once, with no subscription and no team plan.`,
+  title: "Pricing: Next.js templates and Cortexcn Pro",
+  description: `One website template or dashboard for ${RANGE}, or any three for ${PACK} with a year of new ones free. Paid once, with no subscription.`,
   path: PRICING_ROUTE,
   image: { title: "Pricing", section: "Templates and Pro" },
 });
@@ -152,7 +152,7 @@ export default function PlansPage() {
     <main className="flex flex-col">
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
+          HOME_CRUMB,
           { name: "Pricing", path: PRICING_ROUTE },
         ])}
       />

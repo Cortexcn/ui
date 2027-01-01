@@ -1,6 +1,6 @@
 ---
 title: Table
-description: A responsive table component.
+description: Styled HTML table parts for React and Tailwind CSS with header, footer, caption and horizontal scrolling.
 ---
 
 import { TableBasic, TableWithFooter, TableSimple, TableWithBadges, TableWithActions, TableWithSelect, TableWithInput } from "@cortexcn/ui/examples/table";
@@ -9,6 +9,8 @@ import { code } from "@cortexcn/ui/examples/table.code";
 <ComponentPreview>
   <TableBasic />
 </ComponentPreview>
+
+These are the native table elements with shadcn/ui styling: row borders, a hover color and a wrapper that scrolls sideways on narrow screens. Cells do not wrap by default. The component does no sorting, filtering or paging, so hold that in your own state, and add [Pagination](/docs/components/pagination) for long lists. For a simple stacked list, [Item](/docs/components/item) is lighter.
 
 ## Installation
 
@@ -20,9 +22,29 @@ import { code } from "@cortexcn/ui/examples/table.code";
 import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption } from "@/components/table";
 ```
 
+```tsx
+<Table>
+  <TableCaption>Open invoices</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead scope="col">Invoice</TableHead>
+      <TableHead scope="col" className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow data-state="selected">
+      <TableCell>INV002</TableCell>
+      <TableCell className="text-right">$150.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
 ## Examples
 
 ### Basic
+
+A header, three invoice rows and a `TableCaption` shown under the table.
 
 <ComponentShowcase code={code.TableBasic}>
   <TableBasic />
@@ -30,11 +52,15 @@ import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 
 ### With footer
 
+`TableFooter` adds a total row, using `colSpan` on the first cell.
+
 <ComponentShowcase code={code.TableWithFooter}>
   <TableWithFooter />
 </ComponentShowcase>
 
 ### Simple
+
+Only `TableHeader` and `TableBody`, with the last column aligned right.
 
 <ComponentShowcase code={code.TableSimple}>
   <TableSimple />
@@ -42,11 +68,15 @@ import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 
 ### With badges
 
+Status and priority drawn as colored pills inside `TableCell`.
+
 <ComponentShowcase code={code.TableWithBadges}>
   <TableWithBadges />
 </ComponentShowcase>
 
 ### With actions
+
+Each row ends in a [Dropdown Menu](/docs/components/dropdown-menu) behind an icon button.
 
 <ComponentShowcase code={code.TableWithActions}>
   <TableWithActions />
@@ -54,12 +84,30 @@ import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 
 ### With select
 
+A small [Select](/docs/components/select) in a cell to change the assignee.
+
 <ComponentShowcase code={code.TableWithSelect}>
   <TableWithSelect />
 </ComponentShowcase>
 
 ### With input
 
+A number [Input](/docs/components/input) in each quantity cell.
+
 <ComponentShowcase code={code.TableWithInput}>
   <TableWithInput />
 </ComponentShowcase>
+
+## Accessibility
+
+The output is a real `table`, so screen readers can move by row and column. Add a `TableCaption` to name it, and `scope="col"` or `scope="row"` on header cells when the structure is not obvious. Inputs and selects inside cells still need their own `aria-label`.
+
+## API Reference
+
+`Table` renders a `table` inside a `div` with `overflow-x-auto`, and its props, including `className`, go to the `table`. Every other part passes its props to one element: `TableHeader` to `thead`, `TableBody` to `tbody`, `TableFooter` to `tfoot`, `TableRow` to `tr`, `TableHead` to `th`, `TableCell` to `td` and `TableCaption` to `caption`. Set `data-state="selected"` on a row to highlight it.
+
+## Related
+
+- [Pagination](/docs/components/pagination): page links under a long table.
+- [Item](/docs/components/item): rows that are not tabular data.
+- [Card](/docs/components/card): a frame around a table.

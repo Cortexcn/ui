@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-description: An interactive component which expands and collapses a panel.
+description: "A React show and hide primitive on Radix UI: a trigger button toggles one content panel, controlled or uncontrolled."
 ---
 
 import { CollapsibleFileTree, CollapsibleSettings } from "@cortexcn/ui/examples/collapsible";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/collapsible.code";
 <ComponentPreview>
   <CollapsibleFileTree />
 </ComponentPreview>
+
+Collapsible hides optional content until the user asks for it: advanced settings, extra rows or a folder in a file tree. It has no styles of its own, so it takes the shape of whatever you put in it.
+
+For a set of headed sections, such as an FAQ, [Accordion](/docs/components/accordion) adds item structure, animation and arrow key navigation.
 
 ## Installation
 
@@ -20,9 +24,22 @@ import { code } from "@cortexcn/ui/examples/collapsible.code";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/collapsible";
 ```
 
+```tsx
+<Collapsible defaultOpen={false}>
+  <CollapsibleTrigger asChild>
+    <Button variant="ghost">Advanced options</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>
+    <p className="p-2 text-sm">Timeout, retries and region.</p>
+  </CollapsibleContent>
+</Collapsible>
+```
+
 ## Examples
 
 ### File tree
+
+Each folder is its own `Collapsible` and the render function nests them, so folders open independently.
 
 <ComponentShowcase code={code.CollapsibleFileTree}>
   <CollapsibleFileTree />
@@ -30,6 +47,31 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/component
 
 ### Settings
 
+A controlled panel with `open` and `onOpenChange`: the trigger icon changes and extra radius fields appear.
+
 <ComponentShowcase code={code.CollapsibleSettings}>
   <CollapsibleSettings />
 </ComponentShowcase>
+
+## Accessibility
+
+The trigger is a button with `aria-expanded` and `aria-controls`, toggled with `Enter` or `Space`. With `asChild`, pass an element that can take focus, such as a [Button](/docs/components/button). Give icon-only triggers an `aria-label`.
+
+## API Reference
+
+### Collapsible
+
+| Prop           | Type                      | Default | Description            |
+| -------------- | ------------------------- | ------- | ---------------------- |
+| `open`         | `boolean`                 | -       | Controlled state       |
+| `defaultOpen`  | `boolean`                 | `false` | State on first render  |
+| `onOpenChange` | `(open: boolean) => void` | -       | Called on toggle       |
+| `disabled`     | `boolean`                 | `false` | Stops toggling         |
+
+`CollapsibleTrigger` and `CollapsibleContent` pass their props to the [Radix UI Collapsible](https://www.radix-ui.com/primitives/docs/components/collapsible) parts. Closed content is not mounted unless you set `forceMount`. There is no built-in animation; style it with the `data-state` attribute.
+
+## Related
+
+- [Accordion](/docs/components/accordion): grouped sections with headings.
+- [Sidebar](/docs/components/sidebar): navigation that can hold collapsible groups.
+- [Dialog](/docs/components/dialog): content shown above the page instead of in place.

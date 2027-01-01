@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: A set of two-state buttons that can be toggled on or off.
+description: A React group of toggle buttons for single or multiple selection, horizontal or vertical, built on Radix.
 ---
 
 import { ToggleGroupBasic, ToggleGroupOutline, ToggleGroupOutlineWithIcons, ToggleGroupSizes, ToggleGroupSpacing, ToggleGroupWithIcons, ToggleGroupFilter, ToggleGroupDateRange, ToggleGroupSort, ToggleGroupWithInputAndSelect, ToggleGroupVertical, ToggleGroupVerticalOutline, ToggleGroupVerticalOutlineWithIcons, ToggleGroupVerticalWithSpacing, ToggleGroupFontWeightSelector } from "@cortexcn/ui/examples/toggle-group";
@@ -10,6 +10,8 @@ import { code } from "@cortexcn/ui/examples/toggle-group.code";
   <ToggleGroupBasic />
 </ComponentPreview>
 
+Toggle Group joins related [Toggle](/docs/components/toggle) buttons under one value. Use `type="single"` for a view or filter switch and `type="multiple"` for options like bold and italic. When the choice is part of a form and needs visible radio circles, use [Radio Group](/docs/components/radio-group). To swap panels of content, use [Tabs](/docs/components/tabs).
+
 ## Installation
 
 <InstallationTabs name="toggle-group" />
@@ -17,12 +19,32 @@ import { code } from "@cortexcn/ui/examples/toggle-group.code";
 ## Usage
 
 ```tsx
+import * as React from "react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
+```
+
+```tsx
+const [view, setView] = React.useState("grid");
+
+return (
+  <ToggleGroup
+    type="single"
+    variant="outline"
+    aria-label="Layout"
+    value={view}
+    onValueChange={(next) => next && setView(next)}
+  >
+    <ToggleGroupItem value="grid">Grid</ToggleGroupItem>
+    <ToggleGroupItem value="list">List</ToggleGroupItem>
+  </ToggleGroup>
+);
 ```
 
 ## Examples
 
 ### Basic
+
+Three icon buttons with `type="multiple"`, each named with `aria-label`.
 
 <ComponentShowcase code={code.ToggleGroupBasic}>
   <ToggleGroupBasic />
@@ -30,11 +52,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
 
 ### Outline
 
+`variant="outline"` on the group styles every item.
+
 <ComponentShowcase code={code.ToggleGroupOutline}>
   <ToggleGroupOutline />
 </ComponentShowcase>
 
 ### Outline with icons
+
+The outline variant at `size="sm"`.
 
 <ComponentShowcase code={code.ToggleGroupOutlineWithIcons}>
   <ToggleGroupOutlineWithIcons />
@@ -42,11 +68,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
 
 ### Sizes
 
+`size="sm"` and the default size on two single selection groups.
+
 <ComponentShowcase code={code.ToggleGroupSizes}>
   <ToggleGroupSizes />
 </ComponentShowcase>
 
 ### With spacing
+
+`spacing={2}`, which is also the default, leaves a gap between items. `spacing={0}` joins them.
 
 <ComponentShowcase code={code.ToggleGroupSpacing}>
   <ToggleGroupSpacing />
@@ -54,11 +84,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
 
 ### With icons
 
+Items with an icon and a label. The icon fills when the item is pressed.
+
 <ComponentShowcase code={code.ToggleGroupWithIcons}>
   <ToggleGroupWithIcons />
 </ComponentShowcase>
 
 ### Filter
+
+A status filter with `defaultValue="all"`.
 
 <ComponentShowcase code={code.ToggleGroupFilter}>
   <ToggleGroupFilter />
@@ -66,11 +100,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
 
 ### Date range
 
+Period buttons from today to this year.
+
 <ComponentShowcase code={code.ToggleGroupDateRange}>
   <ToggleGroupDateRange />
 </ComponentShowcase>
 
 ### Sort
+
+Sort options with a leading icon.
 
 <ComponentShowcase code={code.ToggleGroupSort}>
   <ToggleGroupSort />
@@ -78,11 +116,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
 
 ### With input and select
 
+A grid and list switch at the end of a search toolbar.
+
 <ComponentShowcase code={code.ToggleGroupWithInputAndSelect}>
   <ToggleGroupWithInputAndSelect />
 </ComponentShowcase>
 
 ### Vertical
+
+`orientation="vertical"` stacks the items.
 
 <ComponentShowcase code={code.ToggleGroupVertical}>
   <ToggleGroupVertical />
@@ -90,11 +132,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
 
 ### Vertical outline
 
+A vertical single selection list in the outline variant.
+
 <ComponentShowcase code={code.ToggleGroupVerticalOutline}>
   <ToggleGroupVerticalOutline />
 </ComponentShowcase>
 
 ### Vertical outline with icons
+
+Vertical formatting buttons that can be combined.
 
 <ComponentShowcase code={code.ToggleGroupVerticalOutlineWithIcons}>
   <ToggleGroupVerticalOutlineWithIcons />
@@ -102,12 +148,50 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/toggle-group";
 
 ### Vertical with spacing
 
+A vertical stack with a gap between items.
+
 <ComponentShowcase code={code.ToggleGroupVerticalWithSpacing}>
   <ToggleGroupVerticalWithSpacing />
 </ComponentShowcase>
 
 ### Font weight selector
 
+A controlled group of large two-line buttons that writes the chosen class name below.
+
 <ComponentShowcase code={code.ToggleGroupFontWeightSelector}>
   <ToggleGroupFontWeightSelector />
 </ComponentShowcase>
+
+## Selection
+
+In a single group, pressing the active item again clears the value to an empty string. Ignore that value, as above, when one option must stay selected.
+
+## Accessibility
+
+A single group renders `radiogroup` with `radio` items, a multiple group renders `toolbar` with pressed buttons. `Tab` enters the group once, arrow keys move between items and `Space` or `Enter` presses one. Name the group with `aria-label` and give icon only items their own.
+
+## API Reference
+
+### ToggleGroup
+
+| Prop            | Type                              | Default        |
+| --------------- | --------------------------------- | -------------- |
+| `type`          | `"single" \| "multiple"`          | required       |
+| `value`         | `string \| string[]`              | -              |
+| `defaultValue`  | `string \| string[]`              | -              |
+| `onValueChange` | `(value) => void`                 | -              |
+| `variant`       | `"default" \| "outline"`          | `"default"`    |
+| `size`          | `"default" \| "sm" \| "lg"`        | `"default"`    |
+| `spacing`       | `number`                          | `2`            |
+| `orientation`   | `"horizontal" \| "vertical"`      | `"horizontal"` |
+
+### ToggleGroupItem
+
+`value` is required and `disabled` turns off one item. `variant` and `size` set on the group take priority over the ones set on an item.
+
+## Related
+
+- [Toggle](/docs/components/toggle): one button on its own.
+- [Button Group](/docs/components/button-group): joined action buttons with no pressed state.
+- [Tabs](/docs/components/tabs): switches content panels.
+- [Radio Group](/docs/components/radio-group): form choice with radio circles.

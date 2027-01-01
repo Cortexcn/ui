@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact-details";
 import { OG_IMAGE_SIZE, ogImageUrl, ogSectionFor } from "@/lib/og";
+import { madeShareImageUrl } from "@/lib/share-images";
 import {
   canonicalUrlFor,
   DOCS_URL,
+  LIBRARY_HOME_ROUTE,
   SITE_URL,
   STUDIO_URL,
 } from "@/lib/site-url";
@@ -23,11 +25,12 @@ export const SITE_TITLE = "Cortexcn - shadcn/ui components, charts, and blocks";
 export const SITE_DESCRIPTION =
   "Cortexcn is a shadcn/ui registry of React components, charts, and blocks. Install them with one command, or let your AI agent build with them. Built for freelancers, developers, and startups who ship fast.";
 
-/** The www home page, which sells client work first. */
-export const HOME_TITLE = "Cortexcn - Websites and web apps by Syed Moinuddin";
+/** The Studio home page, which sells client work. */
+export const HOME_TITLE =
+  "Next.js developer for websites and web apps - Cortexcn Studio";
 
 export const HOME_DESCRIPTION =
-  "I design and build landing pages, websites, online stores, web apps, and AI features on Next.js. You get a written quote before work starts, a preview link every week, and code that lives in your repo.";
+  "Hire a Next.js developer for landing pages, websites, online stores, web apps, and AI features. A written quote first, a preview every week, and code you own.";
 
 export const SITE_KEYWORDS = [
   "Cortexcn",
@@ -79,6 +82,8 @@ interface PageMetadataInput {
   absoluteTitle?: boolean;
   type?: "website" | "article";
   image?: ShareImageOptions;
+  /** True when the page has a markdown copy at its address plus `.md`. */
+  markdown?: boolean;
 }
 
 /** Absolute URL of a page's share image, as pageMetadata() links it. */
@@ -90,6 +95,10 @@ export function shareImageUrl({
 }: Pick<PageMetadataInput, "title" | "description" | "path" | "image">) {
   if (image.src) {
     return new URL(image.src, canonicalUrlFor(path)).href;
+  }
+  const made = madeShareImageUrl(path);
+  if (made) {
+    return made;
   }
   return ogImageUrl({
     title: image.title ?? title,
@@ -108,6 +117,7 @@ export function pageMetadata({
   absoluteTitle = false,
   type = "website",
   image = {},
+  markdown = false,
 }: PageMetadataInput): Metadata {
   const url = canonicalUrlFor(path);
   const shareTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
@@ -118,7 +128,11 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      // A plain copy of the page, for AI agents.
+      ...(markdown ? { types: { "text/markdown": `${url}.md` } } : {}),
+    },
     openGraph: {
       title: shareTitle,
       description,
@@ -126,7 +140,13 @@ export function pageMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type,
-      images: [{ ...shareImage, ...OG_IMAGE_SIZE, type: "image/png" }],
+      images: [
+        {
+          ...shareImage,
+          ...OG_IMAGE_SIZE,
+          type: shareImage.url.includes(".jpg") ? "image/jpeg" : "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -271,6 +291,12 @@ export interface Crumb {
   path: string;
 }
 
+/** The first crumb of every product and library page. */
+export const HOME_CRUMB: Crumb = { name: "Home", path: LIBRARY_HOME_ROUTE };
+
+/** The first crumb of every Studio page. */
+export const STUDIO_CRUMB: Crumb = { name: "Cortexcn Studio", path: "/" };
+
 /** BreadcrumbList for a page, from the home page down. */
 export function breadcrumbJsonLd(crumbs: Crumb[]) {
   return {
@@ -284,6 +310,80 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
     })),
   };
 }
+
+/** Kinds of page schema.org has a name for. */
+type PageType = "WebPage" | "AboutPage" | "CollectionPage" | "ProfilePage";
+
+/**
+ * A page and its breadcrumb trail, for the pages that are not a product or an
+ * article. `items` are the pages a collection lists, in order.
+ */
+export function pageJsonLd({
+  type = "WebPage",
+  name,
+  description,
+  crumbs,
+  items,
+  about,
+}: {
+  type?: PageType;
+  name: string;
+  description: string;
+  /** From the home page down to this one. */
+  crumbs: Crumb[];
+  items?: Crumb[];
+  /** What the page is about, such as a person or a service. */
+  about?: object;
+}) {
+  const url = canonicalUrlFor(crumbs.at(-1)?.path ?? "/");
+  const { "@context": _, ...breadcrumb } = breadcrumbJsonLd(crumbs);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": type,
+        "@id": `${url}#webpage`,
+        url,
+        name,
+        description,
+        inLanguage: "en",
+        isPartOf: { "@id": WEBSITE_ID },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        ...(about
+          ? { [type === "WebPage" ? "about" : "mainEntity"]: about }
+          : {}),
+        ...(items
+          ? {
+              mainEntity: {
+                "@type": "ItemList",
+                numberOfItems: items.length,
+                itemListElement: items.map((item, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: item.name,
+                  url: canonicalUrlFor(item.path),
+                })),
+              },
+            }
+          : {}),
+      },
+      { ...breadcrumb, "@id": `${url}#breadcrumb` },
+    ],
+  };
+}
+
+/** Syed Moinuddin, who builds everything here. */
+export const PERSON_JSON_LD = {
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: AUTHOR.name,
+  url: AUTHOR.url,
+  jobTitle: "Senior Full Stack AI Engineer",
+  sameAs: [
+    "https://github.com/SyedMoin-Lab",
+    `https://x.com/${X_HANDLE.slice(1)}`,
+  ],
+};
 
 /** A documentation page, published by Cortexcn. */
 export function docsArticleJsonLd({

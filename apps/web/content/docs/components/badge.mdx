@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: Displays a badge or a component that looks like a badge.
+description: A small React label for status, counts and tags, with six cva variants, inline icons and an asChild prop for links.
 ---
 
 import { BadgeVariants, BadgeWithIconLeft, BadgeWithIconRight, BadgeWithSpinner, BadgeAsLink, BadgeLongText, BadgeCustomColors } from "@cortexcn/ui/examples/badge";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/badge.code";
 <ComponentPreview>
   <BadgeVariants />
 </ComponentPreview>
+
+Badge marks a row, card or heading with a short piece of information such as "New" or a status. It renders a `span` that does not respond to clicks.
+
+With `asChild` it can style a link instead. For an action that changes something, use [Button](/docs/components/button), and for an on or off filter use [Toggle](/docs/components/toggle).
 
 ## Installation
 
@@ -20,9 +24,21 @@ import { code } from "@cortexcn/ui/examples/badge.code";
 import { Badge, badgeVariants } from "@/components/badge";
 ```
 
+```tsx
+<div className="flex gap-2">
+  <Badge>New</Badge>
+  <Badge variant="secondary">Draft</Badge>
+  <Badge variant="outline" asChild>
+    <a href="/changelog">Changelog</a>
+  </Badge>
+</div>
+```
+
 ## Examples
 
 ### Variants
+
+The six values of `variant`: default, secondary, destructive, outline, ghost and link.
 
 <ComponentShowcase code={code.BadgeVariants}>
   <BadgeVariants />
@@ -30,11 +46,15 @@ import { Badge, badgeVariants } from "@/components/badge";
 
 ### Icon left
 
+Mark a leading icon with `data-icon="inline-start"` so the padding on that side shrinks.
+
 <ComponentShowcase code={code.BadgeWithIconLeft}>
   <BadgeWithIconLeft />
 </ComponentShowcase>
 
 ### Icon right
+
+The same for a trailing icon with `data-icon="inline-end"`.
 
 <ComponentShowcase code={code.BadgeWithIconRight}>
   <BadgeWithIconRight />
@@ -42,11 +62,15 @@ import { Badge, badgeVariants } from "@/components/badge";
 
 ### With spinner
 
+A [Spinner](/docs/components/spinner) inside the badge shows that a state is still in progress.
+
 <ComponentShowcase code={code.BadgeWithSpinner}>
   <BadgeWithSpinner />
 </ComponentShowcase>
 
 ### asChild
+
+`asChild` renders the child anchor with badge styles, so hover styles apply and the badge is keyboard focusable.
 
 <ComponentShowcase code={code.BadgeAsLink}>
   <BadgeAsLink />
@@ -54,12 +78,37 @@ import { Badge, badgeVariants } from "@/components/badge";
 
 ### Long text
 
+A badge never wraps: it uses `whitespace-nowrap` and hides overflow, so keep the text short.
+
 <ComponentShowcase code={code.BadgeLongText}>
   <BadgeLongText />
 </ComponentShowcase>
 
 ### Custom colors
 
+Override the background and text colors with Tailwind CSS classes in `className`.
+
 <ComponentShowcase code={code.BadgeCustomColors}>
   <BadgeCustomColors />
 </ComponentShowcase>
+
+## Accessibility
+
+A badge has no role, so its meaning has to be in the text. A bare number or a colored label such as "3" needs context nearby or in visually hidden text. If a badge updates while the user is on the page, put it in a live region yourself.
+
+## API Reference
+
+### Badge
+
+| Prop      | Type                                                                            | Default     | Description                        |
+| --------- | ------------------------------------------------------------------------------- | ----------- | ---------------------------------- |
+| `variant` | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` | Color style                        |
+| `asChild` | `boolean`                                                                       | `false`     | Renders the child instead of a span |
+
+All other `span` props pass through. `badgeVariants({ variant })` returns the same class string for use on your own element.
+
+## Related
+
+- [Button](/docs/components/button): for anything the user presses.
+- [Kbd](/docs/components/kbd): for keyboard keys.
+- [Avatar](/docs/components/avatar): has its own `AvatarBadge` status dot.

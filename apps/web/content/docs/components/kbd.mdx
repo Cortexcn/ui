@@ -1,6 +1,6 @@
 ---
 title: Kbd
-description: Displays textual user input from a keyboard, such as a shortcut.
+description: Show keyboard keys and shortcuts in React with the native kbd element, grouped or inside inputs and tooltips. Styled for shadcn/ui.
 ---
 
 import { KbdBasic, KbdModifierKeys, KbdGroupExample, KbdArrowKeys, KbdWithIcons, KbdWithIconsAndText, KbdInInputGroup, KbdInTooltip, KbdWithSamp } from "@cortexcn/ui/examples/kbd";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/kbd.code";
 <ComponentPreview>
   <KbdBasic />
 </ComponentPreview>
+
+Kbd displays a key such as Enter or Ctrl so that shortcuts stand out in help text, menus, inputs and tooltips. It is display only: it does not listen for key presses, so bind the shortcut in your own code.
+
+Inside a [Menubar](/docs/components/menubar), use `MenubarShortcut` to align the hint to the right of an item.
 
 ## Installation
 
@@ -20,9 +24,22 @@ import { code } from "@cortexcn/ui/examples/kbd.code";
 import { Kbd, KbdGroup } from "@/components/kbd";
 ```
 
+```tsx
+<p>
+  Press{" "}
+  <KbdGroup>
+    <Kbd>Ctrl</Kbd>
+    <Kbd>K</Kbd>
+  </KbdGroup>{" "}
+  to search.
+</p>
+```
+
 ## Examples
 
 ### Basic
+
+Single keys and a combination written inside one `Kbd`.
 
 <ComponentShowcase code={code.KbdBasic}>
   <KbdBasic />
@@ -30,11 +47,15 @@ import { Kbd, KbdGroup } from "@/components/kbd";
 
 ### Modifier keys
 
+The Command symbol and a letter as two separate keys.
+
 <ComponentShowcase code={code.KbdModifierKeys}>
   <KbdModifierKeys />
 </ComponentShowcase>
 
 ### KbdGroup
+
+`KbdGroup` keeps the keys of one shortcut together with a small gap.
 
 <ComponentShowcase code={code.KbdGroupExample}>
   <KbdGroupExample />
@@ -42,11 +63,15 @@ import { Kbd, KbdGroup } from "@/components/kbd";
 
 ### Arrow keys
 
+Arrow characters as key labels.
+
 <ComponentShowcase code={code.KbdArrowKeys}>
   <KbdArrowKeys />
 </ComponentShowcase>
 
 ### With icons
+
+Icons as children are sized to fit the key.
 
 <ComponentShowcase code={code.KbdWithIcons}>
   <KbdWithIcons />
@@ -54,11 +79,15 @@ import { Kbd, KbdGroup } from "@/components/kbd";
 
 ### With icons and text
 
+An icon followed by a word inside the same key.
+
 <ComponentShowcase code={code.KbdWithIconsAndText}>
   <KbdWithIconsAndText />
 </ComponentShowcase>
 
 ### InputGroup
+
+A key hint inside an [Input Group](/docs/components/input-group) addon.
 
 <ComponentShowcase code={code.KbdInInputGroup}>
   <KbdInInputGroup />
@@ -66,12 +95,30 @@ import { Kbd, KbdGroup } from "@/components/kbd";
 
 ### Tooltip
 
+Inside tooltip content, `Kbd` changes its colours to stay readable on the [Tooltip](/docs/components/tooltip) background.
+
 <ComponentShowcase code={code.KbdInTooltip}>
   <KbdInTooltip />
 </ComponentShowcase>
 
 ### With samp
 
+A `samp` child inside `Kbd`, the HTML pattern for naming input by the text shown on screen, such as a menu name.
+
 <ComponentShowcase code={code.KbdWithSamp}>
   <KbdWithSamp />
 </ComponentShowcase>
+
+## Accessibility
+
+Both parts render the native `kbd` element. Symbols such as arrows or the Command sign may not be read as intended by screen readers, so add hidden text or an `aria-label` on the surrounding control where the shortcut matters. `Kbd` ignores pointer events and cannot be selected.
+
+## API Reference
+
+`Kbd` and `KbdGroup` have no custom props. Both pass `className` and all other props to a `kbd` element.
+
+## Related
+
+- [Input Group](/docs/components/input-group): place a key hint inside an input.
+- [Tooltip](/docs/components/tooltip): show a shortcut next to a button's name.
+- [Command](/docs/components/command): a command menu with its own shortcut slot.

@@ -1,6 +1,6 @@
 ---
 title: Resizable
-description: Accessible resizable panel groups and layouts with keyboard support.
+description: Resizable split panels for React, horizontal, vertical or nested, with keyboard resizing. Built on react-resizable-panels for shadcn/ui.
 ---
 
 import { ResizableHorizontal, ResizableVertical, ResizableWithHandle, ResizableNested, ResizableControlled } from "@cortexcn/ui/examples/resizable";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/resizable.code";
 <ComponentPreview>
   <ResizableHorizontal />
 </ComponentPreview>
+
+Resizable splits a space into panels that the user can drag to size, as in editors, mail clients or a preview beside code. The group fills its parent, so give it or its content a height.
+
+To simply hide and show a section, use [Collapsible](/docs/components/collapsible). For a navigation column that slides away, use [Sidebar](/docs/components/sidebar).
 
 ## Installation
 
@@ -20,9 +24,23 @@ import { code } from "@cortexcn/ui/examples/resizable.code";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/resizable";
 ```
 
+```tsx
+<ResizablePanelGroup orientation="horizontal" className="min-h-64 border">
+  <ResizablePanel defaultSize="30%" minSize="20%">
+    Files
+  </ResizablePanel>
+  <ResizableHandle withHandle />
+  <ResizablePanel defaultSize="70%">Editor</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+In version 4 of `react-resizable-panels`, a string such as `"30%"` is a percentage and a number is a size in pixels.
+
 ## Examples
 
 ### Horizontal
+
+Two panels side by side with `orientation="horizontal"` and `defaultSize` of 25% and 75%.
 
 <ComponentShowcase code={code.ResizableHorizontal}>
   <ResizableHorizontal />
@@ -30,11 +48,15 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/componen
 
 ### Vertical
 
+`orientation="vertical"` stacks a header over the content.
+
 <ComponentShowcase code={code.ResizableVertical}>
   <ResizableVertical />
 </ComponentShowcase>
 
 ### With handle
+
+`withHandle` on `ResizableHandle` adds a visible grip to drag.
 
 <ComponentShowcase code={code.ResizableWithHandle}>
   <ResizableWithHandle />
@@ -42,12 +64,66 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/componen
 
 ### Nested
 
+A vertical group inside the right panel of a horizontal one.
+
 <ComponentShowcase code={code.ResizableNested}>
   <ResizableNested />
 </ComponentShowcase>
 
 ### Controlled
 
+`onLayoutChange` stores the layout by panel `id` and prints each percentage, with `minSize` limits on both sides.
+
 <ComponentShowcase code={code.ResizableControlled}>
   <ResizableControlled />
 </ComponentShowcase>
+
+## Keyboard
+
+Each handle is a focusable element with `role="separator"`.
+
+| Key                                  | Action                                  |
+| ------------------------------------ | --------------------------------------- |
+| `ArrowLeft`, `ArrowRight`            | Resize panels in a horizontal group     |
+| `ArrowUp`, `ArrowDown`               | Resize panels in a vertical group       |
+| `Home`, `End`                        | Move the handle as far as limits allow  |
+| `Enter`                              | Collapse or expand a collapsible panel  |
+| `F6`                                 | Move to the next handle                 |
+
+Add an `aria-label` to each `ResizableHandle` so its purpose is announced.
+
+## API Reference
+
+Built on [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels).
+
+### ResizablePanelGroup
+
+| Prop              | Type                           | Default        | Description                           |
+| ----------------- | ------------------------------ | -------------- | ------------------------------------- |
+| `orientation`     | `"horizontal" \| "vertical"`   | `"horizontal"` | Direction the panels are laid out     |
+| `defaultLayout`   | `Layout`                       | -              | Sizes by panel `id` on first render   |
+| `onLayoutChange`  | `(layout: Layout) => void`     | -              | Called while the layout changes       |
+| `onLayoutChanged` | `(layout: Layout) => void`     | -              | Called after a resize finishes        |
+| `disabled`        | `boolean`                      | `false`        | Turns off resizing                    |
+
+### ResizablePanel
+
+| Prop            | Type               | Default | Description                             |
+| --------------- | ------------------ | ------- | --------------------------------------- |
+| `defaultSize`   | `number \| string` | -       | Starting size                           |
+| `minSize`       | `number \| string` | -       | Smallest size                           |
+| `maxSize`       | `number \| string` | -       | Largest size                            |
+| `collapsible`   | `boolean`          | `false` | Lets the panel collapse below `minSize` |
+| `collapsedSize` | `number \| string` | -       | Size when collapsed                     |
+
+### ResizableHandle
+
+| Prop         | Type      | Default | Description         |
+| ------------ | --------- | ------- | ------------------- |
+| `withHandle` | `boolean` | -       | Shows the grip mark |
+
+## Related
+
+- [Sidebar](/docs/components/sidebar): a collapsible app navigation column.
+- [Scroll Area](/docs/components/scroll-area): scrolling for content inside a panel.
+- [Collapsible](/docs/components/collapsible): show or hide one section.

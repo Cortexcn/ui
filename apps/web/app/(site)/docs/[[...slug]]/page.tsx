@@ -19,6 +19,7 @@ import { TableOfContents } from "@/components/docs/toc";
 import { ViewSourceLink } from "@/components/docs/view-source-link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { componentGroupOf } from "@/lib/component-groups";
+import { docsSearch } from "@/lib/docs-search";
 import { sidebarTreeFor } from "@/lib/docs-sidebar";
 import { stripMdxComments } from "@/lib/llms";
 import { openSourceFileUrl } from "@/lib/open-source";
@@ -27,11 +28,11 @@ import {
   breadcrumbJsonLd,
   type Crumb,
   docsArticleJsonLd,
+  HOME_CRUMB,
   pageMetadata,
   SITE_DESCRIPTION,
   shareImageUrl,
 } from "@/lib/seo";
-import { canonicalUrlFor } from "@/lib/site-url";
 import { source } from "@/lib/source";
 import { cn } from "@/lib/utils";
 
@@ -50,30 +51,20 @@ function docsCrumbs(slugs: string[], title: string, url: string): Crumb[] {
   return crumbs;
 }
 
-/** What a component page is, by family, for its title in search results. */
-const TITLE_SUFFIX: Record<string, string> = {
-  Components: "shadcn/ui component for React",
-  Cortex: "animated React component for shadcn/ui",
-  Backgrounds: "animated React background for shadcn/ui",
-};
-
-const CHART_RE = /chart/i;
-
 /**
  * A docs page's title for search engines, which says what it is as well as
- * its name: "Button - shadcn/ui component for React", or "Sankey Chart for
- * React and shadcn/ui".
+ * its name: "shadcn/ui Button component for React", or the page's own entry
+ * in lib/docs-search.ts, such as "React Sankey Diagram in TypeScript".
  */
 function searchTitle(title: string, url: string) {
+  const own = docsSearch(url)?.title;
+  if (own) {
+    return own;
+  }
   const family = componentGroupOf(url);
-  if (!family || family.href === url) {
-    return title;
-  }
-  if (family.name === "Charts") {
-    const name = CHART_RE.test(title) ? title : `${title} chart`;
-    return `${name} for React and shadcn/ui`;
-  }
-  return `${title} - ${TITLE_SUFFIX[family.name]}`;
+  return family && family.href !== url
+    ? `shadcn/ui ${title} component for React`
+    : title;
 }
 
 /**
@@ -94,7 +85,8 @@ function docsShare(
   const item = componentGroupOf(page.url) ? slugs.at(-1) : undefined;
   return {
     title: page.data.title ?? "Docs",
-    description: page.data.description ?? SITE_DESCRIPTION,
+    description:
+      docsSearch(page.url)?.text ?? page.data.description ?? SITE_DESCRIPTION,
     path: page.url,
     image: {
       section,
@@ -147,7 +139,7 @@ export default async function Page(props: {
 
   return (
     <div className="relative flex w-full justify-center">
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={breadcrumbJsonLd([HOME_CRUMB, ...crumbs])} />
       <JsonLd
         data={docsArticleJsonLd({
           title: data.title,
@@ -248,19 +240,12 @@ export async function generateMetadata(props: {
   }
 
   const share = docsShare(params.slug ?? [], page);
-  const metadata = pageMetadata({
+  return pageMetadata({
     ...share,
     title: searchTitle(share.title, page.url),
     // The card keeps the short name.
     image: { ...share.image, title: share.title },
     type: "article",
+    markdown: true,
   });
-  return {
-    ...metadata,
-    alternates: {
-      ...metadata.alternates,
-      // A plain markdown copy of this page, for AI agents.
-      types: { "text/markdown": `${canonicalUrlFor(page.url)}.md` },
-    },
-  };
 }

@@ -12,7 +12,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { HOME_CRUMB, pageJsonLd, pageMetadata } from "@/lib/seo";
 import { formatUsd } from "@/lib/service-pricing";
 import { PRICING_PATH } from "@/lib/site-config";
 import {
@@ -21,6 +21,7 @@ import {
   SITE_TEMPLATES,
 } from "@/lib/site-templates";
 import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
+import { templateHeading } from "@/lib/template-seo";
 
 const DASHBOARDS = SITE_TEMPLATES.filter(isDashboardKit);
 
@@ -33,9 +34,12 @@ const APPS = DASHBOARDS.filter(isDirectTemplate);
 const DESCRIPTION =
   "Complete dashboards for Next.js, from invoicing and trading to databases and online courses. Each one has every page, typed sample data, and tests, so you swap in your data and ship it as your product's dashboard.";
 
+const SEARCH_DESCRIPTION =
+  "Next.js dashboard templates for invoicing, trading, HR, finance, voice AI, databases, and courses, with typed sample data and light and dark mode.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "Dashboard kits for Next.js",
-  description: DESCRIPTION,
+  title: "Next.js dashboard templates for shadcn/ui",
+  description: SEARCH_DESCRIPTION,
   path: "/dashboard-kits",
 });
 
@@ -67,10 +71,19 @@ export default function DashboardKitsPage() {
   return (
     <main className="flex flex-1 flex-col pb-16 md:pb-24">
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Dashboard Kits", path: "/dashboard-kits" },
-        ])}
+        data={pageJsonLd({
+          type: "CollectionPage",
+          name: "Next.js dashboard templates",
+          description: SEARCH_DESCRIPTION,
+          crumbs: [
+            HOME_CRUMB,
+            { name: "Dashboard Kits", path: "/dashboard-kits" },
+          ],
+          items: DASHBOARDS.map((kit) => ({
+            name: templateHeading(kit),
+            path: `/templates/${kit.slug}`,
+          })),
+        })}
       />
       <section className="relative w-full pb-8">
         <div className="container mx-auto flex w-full flex-col gap-6">

@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: A two-state button that can be either on or off.
+description: A React button that stays pressed or released, with default and outline styles and three sizes, on Radix Toggle.
 ---
 
 import { ToggleBasic, ToggleOutline, ToggleSizes, ToggleWithButtonText, ToggleWithButtonIcon, ToggleWithButtonIconText, ToggleDisabled, ToggleWithIcon } from "@cortexcn/ui/examples/toggle";
@@ -10,6 +10,8 @@ import { code } from "@cortexcn/ui/examples/toggle.code";
   <ToggleBasic />
 </ComponentPreview>
 
+Toggle is a button with an on state, such as bold, bookmark or mute. Use it for one independent option in a toolbar. For related options that share a value, use [Toggle Group](/docs/components/toggle-group). For a setting in a preferences list, [Switch](/docs/components/switch) reads more clearly, and for a one time action use [Button](/docs/components/button).
+
 ## Installation
 
 <InstallationTabs name="toggle" />
@@ -17,12 +19,31 @@ import { code } from "@cortexcn/ui/examples/toggle.code";
 ## Usage
 
 ```tsx
+import { BookmarkIcon } from "lucide-react";
+import * as React from "react";
 import { Toggle, toggleVariants } from "@/components/toggle";
+```
+
+```tsx
+const [bookmarked, setBookmarked] = React.useState(false);
+
+return (
+  <Toggle
+    variant="outline"
+    pressed={bookmarked}
+    onPressedChange={setBookmarked}
+    aria-label="Bookmark"
+  >
+    <BookmarkIcon />
+  </Toggle>
+);
 ```
 
 ## Examples
 
 ### Basic
+
+Three icon toggles named with `aria-label`. The first starts on with `defaultPressed`.
 
 <ComponentShowcase code={code.ToggleBasic}>
   <ToggleBasic />
@@ -30,11 +51,15 @@ import { Toggle, toggleVariants } from "@/components/toggle";
 
 ### Outline
 
+`variant="outline"` adds a border.
+
 <ComponentShowcase code={code.ToggleOutline}>
   <ToggleOutline />
 </ComponentShowcase>
 
 ### Sizes
+
+`size` set to `sm`, `default` and `lg`.
 
 <ComponentShowcase code={code.ToggleSizes}>
   <ToggleSizes />
@@ -42,11 +67,15 @@ import { Toggle, toggleVariants } from "@/components/toggle";
 
 ### With button text
 
+Each toggle size lines up with the [Button](/docs/components/button) of the same size.
+
 <ComponentShowcase code={code.ToggleWithButtonText}>
   <ToggleWithButtonText />
 </ComponentShowcase>
 
 ### With button icon
+
+Icon only toggles beside the `icon-sm`, `icon` and `icon-lg` buttons.
 
 <ComponentShowcase code={code.ToggleWithButtonIcon}>
   <ToggleWithButtonIcon />
@@ -54,11 +83,15 @@ import { Toggle, toggleVariants } from "@/components/toggle";
 
 ### With button icon and text
 
+An icon marked `data-icon="inline-start"` before the label.
+
 <ComponentShowcase code={code.ToggleWithButtonIconText}>
   <ToggleWithButtonIconText />
 </ComponentShowcase>
 
 ### Disabled
+
+`disabled` on both variants.
 
 <ComponentShowcase code={code.ToggleDisabled}>
   <ToggleDisabled />
@@ -66,6 +99,33 @@ import { Toggle, toggleVariants } from "@/components/toggle";
 
 ### With icon
 
+The bookmark icon fills while on, using `group-data-[state=on]/toggle:` classes.
+
 <ComponentShowcase code={code.ToggleWithIcon}>
   <ToggleWithIcon />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix renders a `button` with `aria-pressed` and `data-state="on"` or `"off"`, toggled with `Space` or `Enter`. Icon only toggles need an `aria-label`. Do not change the label when the state changes, or screen readers hear both a new name and a new state.
+
+## API Reference
+
+### Toggle
+
+| Prop              | Type                         | Default     | Description           |
+| ----------------- | ---------------------------- | ----------- | --------------------- |
+| `variant`         | `"default" \| "outline"`     | `"default"` | Visual style          |
+| `size`            | `"default" \| "sm" \| "lg"`   | `"default"` | Height and padding    |
+| `pressed`         | `boolean`                    | -           | Controlled state      |
+| `defaultPressed`  | `boolean`                    | `false`     | State on first render |
+| `onPressedChange` | `(pressed: boolean) => void` | -           | Called when it flips  |
+| `disabled`        | `boolean`                    | `false`     | Turns off the button  |
+
+`toggleVariants` is exported so other elements can take the same classes.
+
+## Related
+
+- [Toggle Group](/docs/components/toggle-group): several toggles with one value.
+- [Switch](/docs/components/switch): an on/off setting.
+- [Button](/docs/components/button): actions without a pressed state.

@@ -1,6 +1,6 @@
 ---
 title: Label
-description: Renders an accessible label associated with controls.
+description: Accessible form label for React built on Radix UI Label. Connect it to inputs, checkboxes and textareas, with matching disabled styles.
 ---
 
 import { LabelWithCheckbox, LabelWithInput, LabelDisabled, LabelWithTextarea } from "@cortexcn/ui/examples/label";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/label.code";
 <ComponentPreview>
   <LabelWithCheckbox />
 </ComponentPreview>
+
+Label names a form control. Clicking it focuses or toggles the control that shares its `id`, and it dims when that control is disabled.
+
+When the form also needs help text or error messages, use `FieldLabel` from [Field](/docs/components/field), which is built on this component.
 
 ## Installation
 
@@ -20,9 +24,18 @@ import { code } from "@cortexcn/ui/examples/label.code";
 import { Label } from "@/components/label";
 ```
 
+```tsx
+<div className="flex items-center gap-2">
+  <Checkbox id="terms" />
+  <Label htmlFor="terms">Accept terms and conditions</Label>
+</div>
+```
+
 ## Examples
 
 ### With checkbox
+
+`htmlFor` matches the [Checkbox](/docs/components/checkbox) `id`, so clicking the text toggles it.
 
 <ComponentShowcase code={code.LabelWithCheckbox}>
   <LabelWithCheckbox />
@@ -30,11 +43,15 @@ import { Label } from "@/components/label";
 
 ### With input
 
+A label stacked above an input inside a `Field`.
+
 <ComponentShowcase code={code.LabelWithInput}>
   <LabelWithInput />
 </ComponentShowcase>
 
 ### Disabled
+
+`data-disabled` on the parent `Field` fades the label along with the disabled input.
 
 <ComponentShowcase code={code.LabelDisabled}>
   <LabelDisabled />
@@ -42,6 +59,21 @@ import { Label } from "@/components/label";
 
 ### With textarea
 
+The same `htmlFor` pattern with a [Textarea](/docs/components/textarea).
+
 <ComponentShowcase code={code.LabelWithTextarea}>
   <LabelWithTextarea />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix renders a native `label` element and prevents accidental text selection on double click. Set `htmlFor` or nest the control inside the label. A label cannot name a `div` based widget such as a group of options: use `aria-label`, `aria-labelledby` or a `fieldset` with a `legend` there.
+
+## API Reference
+
+`Label` passes `htmlFor`, `className`, `asChild` and all other props to the [Radix UI Label](https://www.radix-ui.com/primitives/docs/components/label).
+
+## Related
+
+- [Field](/docs/components/field): label plus description and error.
+- [Input](/docs/components/input): the control most often labelled.

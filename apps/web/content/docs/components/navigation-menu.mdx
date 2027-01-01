@@ -1,6 +1,6 @@
 ---
 title: Navigation Menu
-description: A collection of links for navigating websites.
+description: React site navigation with links and dropdown panels, with or without a shared viewport. Built on Radix UI Navigation Menu and Tailwind CSS.
 ---
 
 import { NavigationMenuWithViewport, NavigationMenuWithoutViewport } from "@cortexcn/ui/examples/navigation-menu";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/navigation-menu.code";
 <ComponentPreview>
   <NavigationMenuWithViewport />
 </ComponentPreview>
+
+Navigation Menu is for a website header: some entries are plain links and others open a panel of links with titles and descriptions. By default all panels share one animated viewport under the bar.
+
+It is meant for navigation, not commands. Use [Dropdown Menu](/docs/components/dropdown-menu) or [Menubar](/docs/components/menubar) for actions, and [Sidebar](/docs/components/sidebar) for app navigation down the side.
 
 ## Installation
 
@@ -20,9 +24,35 @@ import { code } from "@cortexcn/ui/examples/navigation-menu.code";
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuContent, NavigationMenuTrigger, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport, navigationMenuTriggerStyle } from "@/components/navigation-menu";
 ```
 
+```tsx
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/editor">Editor</NavigationMenuLink>
+        <NavigationMenuLink href="/hosting">Hosting</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink
+        href="/docs"
+        className={navigationMenuTriggerStyle()}
+      >
+        Docs
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+With Next.js, use `NavigationMenuLink asChild` around `Link`, as the examples do.
+
 ## Examples
 
 ### With viewport
+
+Two triggers whose panels open in the shared viewport, followed by a direct link styled with `navigationMenuTriggerStyle()`.
 
 <ComponentShowcase code={code.NavigationMenuWithViewport}>
   <NavigationMenuWithViewport />
@@ -30,6 +60,43 @@ import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuC
 
 ### Without viewport
 
+`viewport={false}` makes each panel open directly under its own trigger, shown with simple lists and icon links.
+
 <ComponentShowcase code={code.NavigationMenuWithoutViewport}>
   <NavigationMenuWithoutViewport />
 </ComponentShowcase>
+
+## Accessibility
+
+Radix renders a `nav` element labelled "Main". Set `aria-label` on `NavigationMenu` if the page has more than one. Triggers are buttons that report whether they are expanded.
+
+`Tab` moves through triggers and links, `Enter` or `Space` opens a panel, arrow keys move between entries and `Esc` closes. Set `active` on the `NavigationMenuLink` for the current page to add `aria-current="page"`.
+
+## API Reference
+
+Built on the [Radix UI Navigation Menu](https://www.radix-ui.com/primitives/docs/components/navigation-menu).
+
+### NavigationMenu
+
+| Prop                | Type                      | Default | Description                                   |
+| ------------------- | ------------------------- | ------- | --------------------------------------------- |
+| `viewport`          | `boolean`                 | `true`  | Render panels in one shared container         |
+| `value`             | `string`                  | -       | Controlled open item                          |
+| `onValueChange`     | `(value: string) => void` | -       | Called when the open item changes             |
+| `delayDuration`     | `number`                  | `200`   | Milliseconds of hover before a panel opens    |
+| `skipDelayDuration` | `number`                  | `300`   | Window in which the next trigger opens at once |
+
+### NavigationMenuLink
+
+| Prop      | Type      | Default | Description                     |
+| --------- | --------- | ------- | ------------------------------- |
+| `active`  | `boolean` | `false` | Marks the current page          |
+| `asChild` | `boolean` | `false` | Use your router's link element  |
+
+`NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`, `NavigationMenuContent`, `NavigationMenuViewport` and `NavigationMenuIndicator` pass props to the matching Radix part. The trigger adds a chevron.
+
+## Related
+
+- [Menubar](/docs/components/menubar): command menus in a desktop style bar.
+- [Breadcrumb](/docs/components/breadcrumb): shows where the current page sits.
+- [Tabs](/docs/components/tabs): switches views without leaving the page.

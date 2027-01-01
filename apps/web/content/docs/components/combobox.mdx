@@ -1,6 +1,6 @@
 ---
 title: Combobox
-description: An input with a list of suggestions that filters as you type.
+description: "A searchable React select built on Base UI: type to filter, pick one item or several as chips, with grouped options."
 ---
 
 import { ComboboxBasic, ComboboxDisabled, ComboboxInvalid, ComboboxWithClear, ComboboxAutoHighlight, ComboboxWithGroups, ComboboxWithGroupsAndSeparator, ComboboxLargeList, ComboxboxInputAddon, ComboboxInPopup, ComboboxWithForm, ComboboxMultiple, ComboboxMultipleDisabled, ComboboxMultipleInvalid, ComboboxMultipleNoRemove, ComboboxWithCustomItems, ComboboxInDialog, ComboboxWithOtherInputs, ComboboxDisabledItems } from "@cortexcn/ui/examples/combobox";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/combobox.code";
 <ComponentPreview>
   <ComboboxBasic />
 </ComponentPreview>
+
+Combobox pairs a text input with a popup list that filters as you type. Use it when a list is too long to scan, or when users pick several values.
+
+For a short fixed list, [Select](/docs/components/select) or [Native Select](/docs/components/native-select) is simpler. To run commands instead of choosing a value, use [Command](/docs/components/command).
 
 ## Installation
 
@@ -20,9 +24,33 @@ import { code } from "@cortexcn/ui/examples/combobox.code";
 import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTrigger, ComboboxValue, useComboboxAnchor } from "@/components/combobox";
 ```
 
+```tsx
+const frameworks = ["Next.js", "Remix", "Astro"];
+
+function FrameworkPicker() {
+  return (
+    <Combobox items={frameworks}>
+      <ComboboxInput aria-label="Framework" placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxEmpty>No framework found.</ComboboxEmpty>
+        <ComboboxList>
+          {(item) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+```
+
 ## Examples
 
 ### Basic
+
+Pass an array to `items` and render each entry from the `ComboboxList` function child.
 
 <ComponentShowcase code={code.ComboboxBasic}>
   <ComboboxBasic />
@@ -30,11 +58,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### Disabled
 
+`disabled` on `ComboboxInput` disables the field and its trigger.
+
 <ComponentShowcase code={code.ComboboxDisabled}>
   <ComboboxDisabled />
 </ComponentShowcase>
 
 ### Invalid
+
+`aria-invalid` gives the error style, shown alone and inside a field with `FieldError`.
 
 <ComponentShowcase code={code.ComboboxInvalid}>
   <ComboboxInvalid />
@@ -42,11 +74,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### With clear button
 
+`showClear` adds a button that empties the selection; it takes the place of the trigger icon.
+
 <ComponentShowcase code={code.ComboboxWithClear}>
   <ComboboxWithClear />
 </ComponentShowcase>
 
 ### With auto highlight
+
+`autoHighlight` highlights the first match while typing, so `Enter` picks it.
 
 <ComponentShowcase code={code.ComboboxAutoHighlight}>
   <ComboboxAutoHighlight />
@@ -54,11 +90,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### With groups
 
+`ComboboxGroup` with its own `items` and a `ComboboxCollection` renders sectioned options.
+
 <ComponentShowcase code={code.ComboboxWithGroups}>
   <ComboboxWithGroups />
 </ComponentShowcase>
 
 ### With groups and separator
+
+The grouped list with a `ComboboxSeparator` between sections.
 
 <ComponentShowcase code={code.ComboboxWithGroupsAndSeparator}>
   <ComboboxWithGroupsAndSeparator />
@@ -66,11 +106,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### Large list (100 items)
 
+A hundred entries filtered by typing, inside a scrolling list. All rows are rendered, without virtualization.
+
 <ComponentShowcase code={code.ComboboxLargeList}>
   <ComboboxLargeList />
 </ComponentShowcase>
 
 ### With icon addon
+
+An `InputGroupAddon` child of `ComboboxInput` adds a leading icon.
 
 <ComponentShowcase code={code.ComboxboxInputAddon}>
   <ComboxboxInputAddon />
@@ -78,11 +122,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### Combobox in popup
 
+A button trigger shows the value and the search input moves inside the popup.
+
 <ComponentShowcase code={code.ComboboxInPopup}>
   <ComboboxInPopup />
 </ComponentShowcase>
 
 ### Form with combobox
+
+A combobox in a `form` with a submit button.
 
 <ComponentShowcase code={code.ComboboxWithForm}>
   <ComboboxWithForm />
@@ -90,11 +138,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### Combobox multiple
 
+`multiple` with `ComboboxChips` shows each choice as a removable chip, anchored through `useComboboxAnchor`.
+
 <ComponentShowcase code={code.ComboboxMultiple}>
   <ComboboxMultiple />
 </ComponentShowcase>
 
 ### Combobox multiple disabled
+
+`disabled` on the root locks the chips and the input.
 
 <ComponentShowcase code={code.ComboboxMultipleDisabled}>
   <ComboboxMultipleDisabled />
@@ -102,11 +154,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### Combobox multiple invalid
 
+Error styling on the chip field, with a validation message.
+
 <ComponentShowcase code={code.ComboboxMultipleInvalid}>
   <ComboboxMultipleInvalid />
 </ComponentShowcase>
 
 ### Combobox multiple (no remove)
+
+`showRemove={false}` on `ComboboxChip` hides the remove button.
 
 <ComponentShowcase code={code.ComboboxMultipleNoRemove}>
   <ComboboxMultipleNoRemove />
@@ -114,11 +170,15 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### With custom item rendering
 
+Object items render a label with extra details, and `itemToStringValue` turns an object into its string value.
+
 <ComponentShowcase code={code.ComboboxWithCustomItems}>
   <ComboboxWithCustomItems />
 </ComponentShowcase>
 
 ### Combobox in dialog
+
+A combobox inside a dialog that is opened with `modal={false}`.
 
 <ComponentShowcase code={code.ComboboxInDialog}>
   <ComboboxInDialog />
@@ -126,12 +186,60 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 
 ### With other inputs
 
+The combobox beside a select, button and inputs to compare sizing.
+
 <ComponentShowcase code={code.ComboboxWithOtherInputs}>
   <ComboboxWithOtherInputs />
 </ComponentShowcase>
 
 ### Disabled items
 
+`disabled` on single `ComboboxItem` rows keeps them visible but not selectable.
+
 <ComponentShowcase code={code.ComboboxDisabledItems}>
   <ComboboxDisabledItems />
 </ComponentShowcase>
+
+## Accessibility
+
+Base UI provides the combobox roles: arrow keys move through options, `Enter` selects and `Escape` closes. Name the input with a `FieldLabel` or `aria-label`.
+
+The chevron, clear and chip remove buttons contain only icons. This source file gives them no text, and `ComboboxInput` and `ComboboxChip` do not forward props to them, so add labels in your copy of the component.
+
+## API Reference
+
+### Combobox
+
+This is the Base UI `Combobox.Root`: `items`, `value`, `defaultValue`, `onValueChange`, `multiple`, `autoHighlight`, `disabled` and `itemToStringValue`. See the [Base UI Combobox](https://base-ui.com/react/components/combobox) docs.
+
+### ComboboxInput
+
+| Prop          | Type      | Default |
+| ------------- | --------- | ------- |
+| `showTrigger` | `boolean` | `true`  |
+| `showClear`   | `boolean` | `false` |
+| `disabled`    | `boolean` | `false` |
+
+### ComboboxContent
+
+| Prop          | Type                  | Default    |
+| ------------- | --------------------- | ---------- |
+| `side`        | Base UI side          | `"bottom"` |
+| `sideOffset`  | `number`              | `6`        |
+| `align`       | `"start" \| "center" \| "end"` | `"start"`  |
+| `alignOffset` | `number`              | `0`        |
+| `anchor`      | element or ref        | -          |
+
+### ComboboxChip
+
+| Prop         | Type      | Default |
+| ------------ | --------- | ------- |
+| `showRemove` | `boolean` | `true`  |
+
+The other parts pass their props to the Base UI primitive with the same role.
+
+## Related
+
+- [Select](/docs/components/select): pick from a short list without typing.
+- [Command](/docs/components/command): a searchable menu of actions.
+- [Input Group](/docs/components/input-group): the wrapper the input is built on.

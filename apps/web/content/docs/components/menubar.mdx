@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: A persistent menu, common in desktop apps, with quick access to a set of commands.
+description: Desktop style menu bar for React web apps with submenus, checkbox and radio items and shortcut hints. Built on Radix UI Menubar.
 ---
 
 import { MenubarBasic, MenubarWithSubmenu, MenubarWithCheckboxes, MenubarWithRadio, MenubarWithIcons, MenubarWithShortcuts, MenubarFormat, MenubarInsert, MenubarDestructive, MenubarInDialog, MenubarWithInset } from "@cortexcn/ui/examples/menubar";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/menubar.code";
 <ComponentPreview>
   <MenubarBasic />
 </ComponentPreview>
+
+A menubar keeps several menus such as File, Edit and View in one visible row, which suits editors and other tool style apps. Once one menu is open, pointing at another trigger switches to it.
+
+For a single button with actions, use a [Dropdown Menu](/docs/components/dropdown-menu). For right click actions, use a [Context Menu](/docs/components/context-menu). For links between pages, use [Navigation Menu](/docs/components/navigation-menu).
 
 ## Installation
 
@@ -20,9 +24,28 @@ import { code } from "@cortexcn/ui/examples/menubar.code";
 import { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, MenubarGroup, MenubarSeparator, MenubarLabel, MenubarItem, MenubarShortcut, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent } from "@/components/menubar";
 ```
 
+```tsx
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem onSelect={() => createFile()}>
+        New File <MenubarShortcut>⌘N</MenubarShortcut>
+      </MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem variant="destructive">Delete</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+`createFile` is your own function. `MenubarShortcut` is only text, so register the key binding yourself.
+
 ## Examples
 
 ### Basic
+
+File and Edit menus built from `MenubarMenu`, grouped items, separators and one `disabled` item.
 
 <ComponentShowcase code={code.MenubarBasic}>
   <MenubarBasic />
@@ -30,11 +53,15 @@ import { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, Me
 
 ### With submenu
 
+`MenubarSub`, `MenubarSubTrigger` and `MenubarSubContent` nest Share and Find menus.
+
 <ComponentShowcase code={code.MenubarWithSubmenu}>
   <MenubarWithSubmenu />
 </ComponentShowcase>
 
 ### With checkboxes
+
+`MenubarCheckboxItem` shows a tick when `checked`. The values here are fixed, and `inset` aligns plain items with the ticked ones.
 
 <ComponentShowcase code={code.MenubarWithCheckboxes}>
   <MenubarWithCheckboxes />
@@ -42,11 +69,15 @@ import { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, Me
 
 ### With radio
 
+`MenubarRadioGroup` with `value` and `onValueChange` keeps one profile and one theme selected.
+
 <ComponentShowcase code={code.MenubarWithRadio}>
   <MenubarWithRadio />
 </ComponentShowcase>
 
 ### With icons
+
+Icons placed before the item text, plus one destructive item.
 
 <ComponentShowcase code={code.MenubarWithIcons}>
   <MenubarWithIcons />
@@ -54,11 +85,15 @@ import { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, Me
 
 ### With shortcuts
 
+`MenubarShortcut` pushes each key hint to the right edge.
+
 <ComponentShowcase code={code.MenubarWithShortcuts}>
   <MenubarWithShortcuts />
 </ComponentShowcase>
 
 ### Format
+
+Text formatting actions mixed with checkbox items in Format and View menus.
 
 <ComponentShowcase code={code.MenubarFormat}>
   <MenubarFormat />
@@ -66,11 +101,15 @@ import { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, Me
 
 ### Insert
 
+A Media submenu with an icon on its trigger, and a second Tools menu.
+
 <ComponentShowcase code={code.MenubarInsert}>
   <MenubarInsert />
 </ComponentShowcase>
 
 ### Destructive
+
+`variant="destructive"` colours delete and sign out actions.
 
 <ComponentShowcase code={code.MenubarDestructive}>
   <MenubarDestructive />
@@ -78,12 +117,61 @@ import { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, Me
 
 ### In dialog
 
+A full menubar with a submenu inside a [Dialog](/docs/components/dialog).
+
 <ComponentShowcase code={code.MenubarInDialog}>
   <MenubarInDialog />
 </ComponentShowcase>
 
 ### With inset
 
+`MenubarLabel`, checkbox items bound to state and radio items, aligned with the `inset` prop.
+
 <ComponentShowcase code={code.MenubarWithInset}>
   <MenubarWithInset />
 </ComponentShowcase>
+
+## Keyboard
+
+Radix implements the menubar pattern with `role="menubar"` and `menuitem` roles.
+
+| Key                      | Action                                             |
+| ------------------------ | -------------------------------------------------- |
+| `Enter` or `Space`       | Open the focused menu or activate an item          |
+| `ArrowDown`              | Open the menu, or move to the next item            |
+| `ArrowUp`                | Move to the previous item                          |
+| `ArrowLeft`, `ArrowRight` | Move between menus, or close and open a submenu   |
+| `Esc`                    | Close the menu and return focus to its trigger     |
+
+Typing letters moves to a matching item.
+
+## API Reference
+
+Built on the [Radix UI Menubar](https://www.radix-ui.com/primitives/docs/components/menubar), so its props apply to each part.
+
+### MenubarContent
+
+| Prop          | Type                             | Default   |
+| ------------- | -------------------------------- | --------- |
+| `align`       | `"start" \| "center" \| "end"` | `"start"` |
+| `alignOffset` | `number`                         | `-4`      |
+| `sideOffset`  | `number`                         | `8`       |
+
+It renders inside a portal, so you do not need to add `MenubarPortal`.
+
+### MenubarItem
+
+| Prop       | Type                            | Default     | Description                     |
+| ---------- | ------------------------------- | ----------- | ------------------------------- |
+| `variant`  | `"default" \| "destructive"`    | `"default"` | Colour for risky actions        |
+| `inset`    | `boolean`                       | -           | Left padding to match ticked items |
+| `disabled` | `boolean`                       | `false`     | Stops selection                 |
+| `onSelect` | `(event: Event) => void`        | -           | Called when the item is chosen  |
+
+`MenubarCheckboxItem`, `MenubarRadioItem`, `MenubarLabel` and `MenubarSubTrigger` also accept `inset`. `MenubarCheckboxItem` takes `checked` and `onCheckedChange`.
+
+## Related
+
+- [Dropdown Menu](/docs/components/dropdown-menu): one menu behind one button.
+- [Context Menu](/docs/components/context-menu): opens at the pointer on right click.
+- [Navigation Menu](/docs/components/navigation-menu): site links rather than commands.

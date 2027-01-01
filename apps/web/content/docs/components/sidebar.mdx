@@ -1,6 +1,6 @@
 ---
 title: Sidebar
-description: A composable, themeable, and customizable sidebar.
+description: A collapsible React sidebar with menus, submenus, three layouts, an icon mode and a sheet on mobile screens.
 ---
 
 import { SidebarFrame, SidebarDefaultExample, SidebarFloatingExample, SidebarIconExample, SidebarInsetExample } from "@cortexcn/ui/examples/sidebar";
@@ -12,6 +12,8 @@ import { code } from "@cortexcn/ui/examples/sidebar.code";
   </SidebarFrame>
 </ComponentPreview>
 
+Sidebar is a set of parts for app navigation: a provider that holds the open state, the panel, and menu rows with badges, actions and submenus. Use it for dashboards and documentation shells. For a top bar on a website, use [Navigation Menu](/docs/components/navigation-menu), and for a panel that opens only now and then, use [Sheet](/docs/components/sheet).
+
 ## Installation
 
 <InstallationTabs name="sidebar" />
@@ -21,7 +23,37 @@ The sidebar reads its colors from the `--sidebar` tokens that `shadcn init` adds
 ## Usage
 
 ```tsx
+import { HomeIcon } from "lucide-react";
+import { TooltipProvider } from "@/components/tooltip";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useSidebar } from "@/components/sidebar";
+```
+
+```tsx
+<TooltipProvider>
+  <SidebarProvider>
+    <Sidebar collapsible="icon">
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>App</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild isActive tooltip="Home">
+                <a href="/" aria-current="page">
+                  <HomeIcon />
+                  <span>Home</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarRail />
+    </Sidebar>
+    <SidebarInset>
+      <SidebarTrigger />
+    </SidebarInset>
+  </SidebarProvider>
+</TooltipProvider>
 ```
 
 Wrap your layout in `SidebarProvider`, put a `Sidebar` next to a `SidebarInset`, and add a `SidebarTrigger` to toggle it. Press Ctrl+B (Cmd+B on a Mac) to toggle it from the keyboard.
@@ -29,6 +61,8 @@ Wrap your layout in `SidebarProvider`, put a `Sidebar` next to a `SidebarInset`,
 ## Examples
 
 ### Default
+
+A version dropdown and `SidebarInput` search in the header, grouped links below, and a `SidebarRail` to click on the edge.
 
 <ComponentShowcase code={code.SidebarDefaultExample}>
   <SidebarFrame>
@@ -38,6 +72,8 @@ Wrap your layout in `SidebarProvider`, put a `Sidebar` next to a `SidebarInset`,
 
 ### Floating
 
+`variant="floating"` draws the panel as a detached card. Each menu row opens a [Dropdown Menu](/docs/components/dropdown-menu) to the side.
+
 <ComponentShowcase code={code.SidebarFloatingExample}>
   <SidebarFrame>
     <SidebarFloatingExample />
@@ -45,6 +81,8 @@ Wrap your layout in `SidebarProvider`, put a `Sidebar` next to a `SidebarInset`,
 </ComponentShowcase>
 
 ### Collapsible to icons
+
+`collapsible="icon"` shrinks the panel to icons. The `tooltip` prop on `SidebarMenuButton` names each icon while collapsed.
 
 <ComponentShowcase code={code.SidebarIconExample}>
   <SidebarFrame>
@@ -54,8 +92,63 @@ Wrap your layout in `SidebarProvider`, put a `Sidebar` next to a `SidebarInset`,
 
 ### Inset
 
+`variant="inset"` turns `SidebarInset` into a rounded surface. `SidebarMenuAction` opens each submenu.
+
 <ComponentShowcase code={code.SidebarInsetExample}>
   <SidebarFrame>
     <SidebarInsetExample />
   </SidebarFrame>
 </ComponentShowcase>
+
+## Behaviour
+
+Below 768px wide, `Sidebar` renders inside a [Sheet](/docs/components/sheet). With `collapsible="none"` it is a plain column at every width.
+
+The provider writes the desktop open state to a `sidebar_state` cookie for seven days but does not read it back. To keep the state after a reload, read the cookie on the server and pass it as `defaultOpen`.
+
+The `tooltip` prop needs a `TooltipProvider` above it, which `SidebarProvider` does not add.
+
+## Accessibility
+
+`Ctrl+B` or `Cmd+B` toggles the sidebar from anywhere on the page and blocks the browser's default for that key, which matters if you have a rich text editor. `SidebarTrigger` has the screen reader text "Toggle Sidebar". `SidebarRail` is skipped by the `Tab` key. `isActive` only changes the style, so add `aria-current="page"` to the current link. An icon only `SidebarMenuAction` needs its own `sr-only` text or `aria-label`.
+
+## API Reference
+
+### SidebarProvider
+
+| Prop           | Type                      | Default | Description                     |
+| -------------- | ------------------------- | ------- | ------------------------------- |
+| `defaultOpen`  | `boolean`                 | `true`  | Open state on first render      |
+| `open`         | `boolean`                 | -       | Controlled open state           |
+| `onOpenChange` | `(open: boolean) => void` | -       | Called when the state changes   |
+| `style`        | `React.CSSProperties`     | -       | Override `--sidebar-width` here |
+
+The default width is `16rem`, `3rem` as icons and `18rem` on mobile.
+
+### Sidebar
+
+| Prop          | Type                                  | Default       |
+| ------------- | ------------------------------------- | ------------- |
+| `side`        | `"left" \| "right"`                   | `"left"`      |
+| `variant`     | `"sidebar" \| "floating" \| "inset"`   | `"sidebar"`   |
+| `collapsible` | `"offcanvas" \| "icon" \| "none"`      | `"offcanvas"` |
+
+### SidebarMenuButton
+
+| Prop       | Type                              | Default     |
+| ---------- | --------------------------------- | ----------- |
+| `isActive` | `boolean`                         | `false`     |
+| `variant`  | `"default" \| "outline"`          | `"default"` |
+| `size`     | `"default" \| "sm" \| "lg"`        | `"default"` |
+| `tooltip`  | `string` or `TooltipContent` props | -           |
+| `asChild`  | `boolean`                         | `false`     |
+
+### Other parts
+
+`SidebarMenuAction` takes `showOnHover` (default `false`). `SidebarMenuSkeleton` takes `showIcon` (default `false`). `SidebarMenuSubButton` takes `size` (`"sm"` or `"md"`, default `"md"`) and `isActive`, and renders a link. `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarMenuAction` and `SidebarMenuSubButton` support `asChild`. The `useSidebar` hook returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`. The remaining parts pass their props to a plain element.
+
+## Related
+
+- [Sheet](/docs/components/sheet): the panel used on small screens.
+- [Navigation Menu](/docs/components/navigation-menu): top navigation with dropdown panels.
+- [Breadcrumb](/docs/components/breadcrumb): shows where the current page sits.

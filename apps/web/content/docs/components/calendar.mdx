@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: A date field component that allows users to enter and edit dates.
+description: A React date calendar on React DayPicker for single, multiple or range selection, with month dropdowns and locales.
 ---
 
 import { CalendarSingle, CalendarMultiple, CalendarWeekNumbers, CalendarBookedDates, CalendarRange, CalendarRangeMultipleMonths, CalendarWithTime, CalendarWithPresets, CalendarCustomDays, DatePickerSimple, DataPickerWithDropdowns, DatePickerWithRange, CalendarInCard, CalendarInPopover } from "@cortexcn/ui/examples/calendar";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/calendar.code";
 <ComponentPreview>
   <CalendarSingle />
 </ComponentPreview>
+
+Calendar is a month grid that stays visible on the page. It can select one day, several days or a range, disable days, show week numbers and render its own content in each cell.
+
+For a date picker field, place it inside a [Popover](/docs/components/popover) behind a button, as the date picker examples below do. If users already know the date, such as a birthday, a typed [Input](/docs/components/input) can be quicker.
 
 ## Installation
 
@@ -20,9 +24,28 @@ import { code } from "@cortexcn/ui/examples/calendar.code";
 import { Calendar, CalendarDayButton } from "@/components/calendar";
 ```
 
+```tsx
+function BookingCalendar() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date());
+
+  return (
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelect={setDate}
+      captionLayout="dropdown"
+      disabled={{ before: new Date() }}
+      className="rounded-lg border"
+    />
+  );
+}
+```
+
 ## Examples
 
 ### Single
+
+One selected day in a card, with `mode="single"` and month and year dropdowns.
 
 <ComponentShowcase code={code.CalendarSingle}>
   <CalendarSingle />
@@ -30,11 +53,15 @@ import { Calendar, CalendarDayButton } from "@/components/calendar";
 
 ### Multiple
 
+`mode="multiple"` toggles any number of separate days.
+
 <ComponentShowcase code={code.CalendarMultiple}>
   <CalendarMultiple />
 </ComponentShowcase>
 
 ### Week numbers
+
+`showWeekNumber` adds a column with the week number.
 
 <ComponentShowcase code={code.CalendarWeekNumbers}>
   <CalendarWeekNumbers />
@@ -42,11 +69,15 @@ import { Calendar, CalendarDayButton } from "@/components/calendar";
 
 ### Booked dates
 
+Booked days are passed to `disabled` and struck through with a custom `modifiers` entry.
+
 <ComponentShowcase code={code.CalendarBookedDates}>
   <CalendarBookedDates />
 </ComponentShowcase>
 
 ### Range
+
+A two month range picker that disables future days and dates before 1900.
 
 <ComponentShowcase code={code.CalendarRange}>
   <CalendarRange />
@@ -54,11 +85,15 @@ import { Calendar, CalendarDayButton } from "@/components/calendar";
 
 ### Range multiple months
 
+`numberOfMonths={3}` with the Spanish `es` locale and `fixedWeeks` so every month has the same height.
+
 <ComponentShowcase code={code.CalendarRangeMultipleMonths}>
   <CalendarRangeMultipleMonths />
 </ComponentShowcase>
 
 ### With time
+
+Start and end time inputs in the card footer. Combining them with the date is up to you.
 
 <ComponentShowcase code={code.CalendarWithTime}>
   <CalendarWithTime />
@@ -66,11 +101,15 @@ import { Calendar, CalendarDayButton } from "@/components/calendar";
 
 ### With presets
 
+Footer buttons such as Today and In a week set both the selected date and the controlled `month`.
+
 <ComponentShowcase code={code.CalendarWithPresets}>
   <CalendarWithPresets />
 </ComponentShowcase>
 
 ### Custom days
+
+A replacement `DayButton` built on `CalendarDayButton` prints a price under each day.
 
 <ComponentShowcase code={code.CalendarCustomDays}>
   <CalendarCustomDays />
@@ -78,11 +117,15 @@ import { Calendar, CalendarDayButton } from "@/components/calendar";
 
 ### Date picker simple
 
+A button showing the chosen date opens the calendar in a popover.
+
 <ComponentShowcase code={code.DatePickerSimple}>
   <DatePickerSimple />
 </ComponentShowcase>
 
 ### Date picker with dropdowns
+
+A controlled popover with dropdown captions and a Done button that closes it.
 
 <ComponentShowcase code={code.DataPickerWithDropdowns}>
   <DataPickerWithDropdowns />
@@ -90,11 +133,15 @@ import { Calendar, CalendarDayButton } from "@/components/calendar";
 
 ### Date picker range
 
+The trigger shows both ends of the range, formatted with `date-fns`.
+
 <ComponentShowcase code={code.DatePickerWithRange}>
   <DatePickerWithRange />
 </ComponentShowcase>
 
 ### In card
+
+A calendar inside `CardContent`, where its background becomes transparent.
 
 <ComponentShowcase code={code.CalendarInCard}>
   <CalendarInCard />
@@ -102,6 +149,42 @@ import { Calendar, CalendarDayButton } from "@/components/calendar";
 
 ### In popover
 
+The smallest popover setup: a button that reveals the calendar.
+
 <ComponentShowcase code={code.CalendarInPopover}>
   <CalendarInPopover />
 </ComponentShowcase>
+
+## Keyboard
+
+Keys come from React DayPicker and act on the focused day:
+
+| Key                                   | Moves focus by            |
+| ------------------------------------- | ------------------------- |
+| `ArrowLeft` / `ArrowRight`            | One day                   |
+| `ArrowUp` / `ArrowDown`               | One week                  |
+| `PageUp` / `PageDown`                 | One month                 |
+| `Shift` + `PageUp` / `PageDown`       | One year                  |
+| `Home` / `End`                        | Start or end of the week  |
+
+`Enter` or `Space` selects the day. Label the field or popover trigger that opens the calendar.
+
+## API Reference
+
+`Calendar` passes every prop to [React DayPicker](https://daypicker.dev), including `mode`, `selected`, `onSelect`, `disabled`, `numberOfMonths` and `locale`.
+
+### Calendar
+
+| Prop              | Type                                                                   | Default   | Description                          |
+| ----------------- | ---------------------------------------------------------------------- | --------- | ------------------------------------ |
+| `buttonVariant`   | Button `variant`                                                       | `"ghost"` | Style of the previous and next arrows |
+| `captionLayout`   | `"label" \| "dropdown" \| "dropdown-months" \| "dropdown-years"`        | `"label"` | Month and year heading               |
+| `showOutsideDays` | `boolean`                                                              | `true`    | Shows days of adjacent months        |
+
+`CalendarDayButton` is the day cell. Use it as the base when you override `components.DayButton`.
+
+## Related
+
+- [Popover](/docs/components/popover): holds the calendar in a date picker.
+- [Input Group](/docs/components/input-group): the time fields used above.
+- [Field](/docs/components/field): labels and error text around a date control.

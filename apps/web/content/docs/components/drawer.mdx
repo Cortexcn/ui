@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A drawer component for React, built on Vaul.
+description: A React drawer built on Vaul that slides in from the bottom, top, left or right and can be dragged closed.
 ---
 
 import { DrawerScrollableContent, DrawerWithSides } from "@cortexcn/ui/examples/drawer";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/drawer.code";
 <ComponentPreview>
   <DrawerScrollableContent />
 </ComponentPreview>
+
+Drawer is a panel attached to a screen edge that the user can swipe away. It feels natural on phones, where a bottom drawer keeps controls within thumb reach.
+
+For a side panel without drag gestures, use [Sheet](/docs/components/sheet). For a centered task on desktop, use [Dialog](/docs/components/dialog).
 
 ## Installation
 
@@ -20,9 +24,31 @@ import { code } from "@cortexcn/ui/examples/drawer.code";
 import { Drawer, DrawerPortal, DrawerOverlay, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription } from "@/components/drawer";
 ```
 
+```tsx
+<Drawer>
+  <DrawerTrigger asChild>
+    <Button variant="outline">Set goal</Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Daily goal</DrawerTitle>
+      <DrawerDescription>Set your target.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <Button>Save</Button>
+      <DrawerClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
 ## Examples
 
 ### Scrollable content
+
+A drawer with `direction="right"` whose middle section scrolls between a fixed header and footer.
 
 <ComponentShowcase code={code.DrawerScrollableContent}>
   <DrawerScrollableContent />
@@ -30,6 +56,32 @@ import { Drawer, DrawerPortal, DrawerOverlay, DrawerTrigger, DrawerClose, Drawer
 
 ### Sides
 
+The `direction` prop on `Drawer` for top, right, bottom and left. A grab bar appears only on the bottom drawer.
+
 <ComponentShowcase code={code.DrawerWithSides}>
   <DrawerWithSides />
 </ComponentShowcase>
+
+## Accessibility
+
+Vaul builds on Radix Dialog: focus stays in the drawer and `Escape` closes it. Include `DrawerTitle` to name it, and give users a `DrawerClose` button, since dragging is not available from the keyboard.
+
+## API Reference
+
+### Drawer
+
+| Prop           | Type                                       | Default    | Description                   |
+| -------------- | ------------------------------------------ | ---------- | ----------------------------- |
+| `direction`    | `"top" \| "bottom" \| "left" \| "right"`    | `"bottom"` | Edge it slides from           |
+| `open`         | `boolean`                                  | -          | Controlled state              |
+| `onOpenChange` | `(open: boolean) => void`                  | -          | Called on open and close      |
+| `dismissible`  | `boolean`                                  | `true`     | Allows dragging or clicking away |
+| `modal`        | `boolean`                                  | `true`     | Blocks the page behind        |
+
+Other root props, such as `snapPoints`, go to [Vaul](https://vaul.emilkowal.ski). `DrawerContent` renders the portal and overlay. `DrawerHeader` and `DrawerFooter` are `div` elements, and the remaining parts pass props to Vaul.
+
+## Related
+
+- [Sheet](/docs/components/sheet): an edge panel without swipe gestures.
+- [Dialog](/docs/components/dialog): a centered modal.
+- [Popover](/docs/components/popover): a small floating panel.

@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Displays a callout for user attention.
+description: An inline React callout with a title, description, icon and action slot, in default and destructive Tailwind CSS styles.
 ---
 
 import { AlertExample1, AlertExample2, AlertExample3, AlertExample4, AlertExample5 } from "@cortexcn/ui/examples/alert";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/alert.code";
 <ComponentPreview>
   <AlertExample1 />
 </ComponentPreview>
+
+Alert is a bordered box that sits in the page flow and reports a status, a warning or an error next to the content it concerns. It is a plain `div` with no state, so you decide when to render and remove it.
+
+For a short message that disappears by itself, use [Sonner](/docs/components/sonner). To force an answer before continuing, use [Alert Dialog](/docs/components/alert-dialog).
 
 ## Installation
 
@@ -20,9 +24,22 @@ import { code } from "@cortexcn/ui/examples/alert.code";
 import { Alert, AlertTitle, AlertDescription, AlertAction } from "@/components/alert";
 ```
 
+```tsx
+<Alert variant="destructive">
+  <CircleAlertIcon />
+  <AlertTitle>Payment failed</AlertTitle>
+  <AlertDescription>Check your card details and try again.</AlertDescription>
+  <AlertAction>
+    <button type="button">Retry</button>
+  </AlertAction>
+</Alert>
+```
+
 ## Examples
 
 ### Basic
+
+Title only, title with description, and description only. Each part is optional.
 
 <ComponentShowcase code={code.AlertExample1}>
   <AlertExample1 />
@@ -30,11 +47,15 @@ import { Alert, AlertTitle, AlertDescription, AlertAction } from "@/components/a
 
 ### With icons
 
+Place an `svg` as a direct child of `Alert` and it takes its own column beside the text. Long titles and descriptions wrap.
+
 <ComponentShowcase code={code.AlertExample2}>
   <AlertExample2 />
 </ComponentShowcase>
 
 ### Destructive
+
+`variant="destructive"` colors the text for errors. `AlertDescription` can hold paragraphs and lists.
 
 <ComponentShowcase code={code.AlertExample3}>
   <AlertExample3 />
@@ -42,12 +63,39 @@ import { Alert, AlertTitle, AlertDescription, AlertAction } from "@/components/a
 
 ### With actions
 
+`AlertAction` pins a button or a [Badge](/docs/components/badge) to the top right corner and reserves space for it.
+
 <ComponentShowcase code={code.AlertExample4}>
   <AlertExample4 />
 </ComponentShowcase>
 
 ### Inside card
 
+An alert inside `CardContent`, above form fields, warning about a project limit.
+
 <ComponentShowcase code={code.AlertExample5}>
   <AlertExample5 />
 </ComponentShowcase>
+
+## Accessibility
+
+`Alert` renders `role="alert"`, so screen readers announce content that appears in it right away. That suits errors. For a notice that is part of the page from the start, or one that can wait, pass `role="status"` or `role="note"`, which replaces the default.
+
+`AlertTitle` is a `div`, not a heading. Add a heading element inside it if the alert should show up in the page outline. Do not rely on color alone for the destructive variant: say what went wrong in the text.
+
+## API Reference
+
+### Alert
+
+| Prop        | Type                         | Default     | Description            |
+| ----------- | ---------------------------- | ----------- | ---------------------- |
+| `variant`   | `"default" \| "destructive"` | `"default"` | Color style            |
+| `className` | `string`                     | -           | Extra classes          |
+
+`AlertTitle`, `AlertDescription` and `AlertAction` are `div` elements and pass all props through.
+
+## Related
+
+- [Alert Dialog](/docs/components/alert-dialog): a modal question instead of an inline message.
+- [Sonner](/docs/components/sonner): temporary toast notifications.
+- [Empty](/docs/components/empty): a placeholder for a view with no content.

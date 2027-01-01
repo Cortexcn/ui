@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Displays rich content in a portal, triggered by a button.
+description: React popover that opens on click to show forms, settings or details next to a button. Built on Radix UI Popover with alignment control.
 ---
 
 import { PopoverBasic, PopoverWithForm, PopoverAlignments, PopoverInDialog } from "@cortexcn/ui/examples/popover";
@@ -9,6 +9,10 @@ import { code } from "@cortexcn/ui/examples/popover.code";
 <ComponentPreview>
   <PopoverBasic />
 </ComponentPreview>
+
+A popover floats a small panel beside its trigger while the rest of the page stays usable. It suits quick settings, filters and short forms.
+
+If the user must finish the task before doing anything else, use a [Dialog](/docs/components/dialog). For a list of actions use a [Dropdown Menu](/docs/components/dropdown-menu), and for a hover hint use a [Tooltip](/docs/components/tooltip).
 
 ## Installation
 
@@ -20,9 +24,27 @@ import { code } from "@cortexcn/ui/examples/popover.code";
 import { Popover, PopoverAnchor, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/popover";
 ```
 
+```tsx
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Dimensions</Button>
+  </PopoverTrigger>
+  <PopoverContent align="start" aria-label="Dimensions">
+    <PopoverHeader>
+      <PopoverTitle>Dimensions</PopoverTitle>
+      <PopoverDescription>Set the size of the layer.</PopoverDescription>
+    </PopoverHeader>
+    <label htmlFor="width">Width</label>
+    <input id="width" defaultValue="100%" />
+  </PopoverContent>
+</Popover>
+```
+
 ## Examples
 
 ### Basic
+
+A button that opens a titled panel made with `PopoverHeader`, `PopoverTitle` and `PopoverDescription`.
 
 <ComponentShowcase code={code.PopoverBasic}>
   <PopoverBasic />
@@ -30,11 +52,15 @@ import { Popover, PopoverAnchor, PopoverContent, PopoverDescription, PopoverHead
 
 ### With form
 
+Width and height inputs inside the panel, narrowed with `className="w-64"`.
+
 <ComponentShowcase code={code.PopoverWithForm}>
   <PopoverWithForm />
 </ComponentShowcase>
 
 ### Alignments
+
+`align` set to `start`, `center` and `end` on `PopoverContent`.
 
 <ComponentShowcase code={code.PopoverAlignments}>
   <PopoverAlignments />
@@ -42,6 +68,41 @@ import { Popover, PopoverAnchor, PopoverContent, PopoverDescription, PopoverHead
 
 ### In dialog
 
+A popover opened from inside a [Dialog](/docs/components/dialog).
+
 <ComponentShowcase code={code.PopoverInDialog}>
   <PopoverInDialog />
 </ComponentShowcase>
+
+## Accessibility
+
+The trigger gets `aria-expanded`, and the content has `role="dialog"`. Focus moves into the panel on open, `Esc` closes it and focus returns to the trigger. `PopoverTitle` renders a `div` that is not linked to the dialog, so give `PopoverContent` an `aria-label` or `aria-labelledby`.
+
+## API Reference
+
+Built on the [Radix UI Popover](https://www.radix-ui.com/primitives/docs/components/popover).
+
+### Popover
+
+| Prop           | Type                      | Default | Description                                   |
+| -------------- | ------------------------- | ------- | --------------------------------------------- |
+| `open`         | `boolean`                 | -       | Controlled open state                         |
+| `defaultOpen`  | `boolean`                 | -       | Open on first render                          |
+| `onOpenChange` | `(open: boolean) => void` | -       | Called when the popover opens or closes       |
+| `modal`        | `boolean`                 | `false` | Blocks interaction outside and traps focus    |
+
+### PopoverContent
+
+| Prop         | Type                                         | Default    |
+| ------------ | -------------------------------------------- | ---------- |
+| `side`       | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` |
+| `align`      | `"start" \| "center" \| "end"`              | `"center"` |
+| `sideOffset` | `number`                                     | `4`        |
+
+The content is portaled and `w-72` wide by default. `PopoverAnchor` positions the panel against an element other than the trigger. `PopoverHeader` and `PopoverTitle` are `div` elements, and `PopoverDescription` is a `p`.
+
+## Related
+
+- [Dialog](/docs/components/dialog): modal window for focused tasks.
+- [Hover Card](/docs/components/hover-card): preview on hover, no click.
+- [Tooltip](/docs/components/tooltip): a short label only.
