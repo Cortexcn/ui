@@ -23,7 +23,7 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
   {
     question: "Can I buy a fourth template for less?",
     answer:
-      "No. The pack covers three, once per account. Any template after that is full price.",
+      "No. The pack covers three, once per account. Any template after that is at its own price.",
   },
   {
     question: `What if my three cost less than $${TEMPLATE_PACK_PRICE}?`,

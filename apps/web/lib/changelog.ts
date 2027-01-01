@@ -47,6 +47,18 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2027-01-01",
     kind: "site",
+    title: "New Year sale: 30% off templates",
+    summary:
+      "Website templates and dashboards sold on their own are 30% off until January 31, 2027. The price on the page is the price at checkout, with no code to type. Cribwork, Crewline, and Ballast stay at $200, and any three templates still cost $499.",
+    items: [
+      { label: "Templates", href: "/templates" },
+      { label: "Dashboards", href: "/dashboard-kits" },
+      { label: "Pricing", href: "/pricing" },
+    ],
+  },
+  {
+    date: "2027-01-01",
+    kind: "site",
     title: "Guides for every component, block, and template",
     summary:
       "Every component page now says what the component is for, when to use it, and how it behaves with a keyboard and a screen reader. Each block category has a page of its own, each block and template says what is in it, and links to any page show a picture of what is on it. Add .md to the address of a page to read it as plain Markdown.",

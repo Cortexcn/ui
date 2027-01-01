@@ -5,13 +5,16 @@ import {
   type SiteTemplate,
   templatePartsLabel,
   templatePriceLabel,
+  templateSalePrice,
 } from "@/lib/site-templates";
 import { TemplateBadge } from "./template-badge";
+import { TemplatePrice } from "./template-price";
 import { TemplateShotGrid, TemplateStack } from "./template-shots";
 
 /** One template on /templates: what it is on the left, its page on the right. */
 export function TemplateRow({ template }: { template: SiteTemplate }) {
   const href = `/templates/${template.slug}`;
+  const sale = templateSalePrice(template);
 
   return (
     <article className="grid gap-6 py-10 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-10">
@@ -31,7 +34,11 @@ export function TemplateRow({ template }: { template: SiteTemplate }) {
           </span>
           <span>{templatePartsLabel(template)}</span>
           <span className="font-medium text-foreground">
-            {templatePriceLabel(template)}
+            {sale === undefined ? (
+              templatePriceLabel(template)
+            ) : (
+              <TemplatePrice price={template.price} sale={sale} />
+            )}
           </span>
         </p>
         <p className="line-clamp-4 text-muted-foreground">

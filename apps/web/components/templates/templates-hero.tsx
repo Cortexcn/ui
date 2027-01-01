@@ -3,12 +3,14 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 
+import { DuringSale } from "@/components/templates/template-price";
 import {
   ChevronRightIcon,
   PrimaryLink,
   SecondaryLink,
 } from "@/components/ui-home/primitives";
 import { PRO_PRICING_PATH } from "@/lib/pro";
+import { SALE } from "@/lib/template-sale";
 import { cn } from "@/lib/utils";
 
 // The wall of screenshots loads in the browser after the hero's text has
@@ -49,10 +51,12 @@ export function TemplatesHero({ landings, kits }: TemplatesHeroProps) {
               href="/templates/windowseat"
             >
               <span className="rounded-[4px] bg-muted px-1.5 py-1 font-medium text-xs uppercase leading-none">
-                New
+                <DuringSale otherwise="New">{SALE.percent}% off</DuringSale>
               </span>
               <span className="truncate underline-offset-4 group-hover:underline">
-                Eight multi-page sites for startups
+                <DuringSale otherwise="Eight multi-page sites for startups">
+                  {SALE.name}, until {SALE.lastDay}
+                </DuringSale>
               </span>
               <ChevronRightIcon className="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>

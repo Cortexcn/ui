@@ -3,6 +3,7 @@ import type {
   TemplateCategory,
   ThemedImage,
 } from "@/lib/site-templates";
+import { saleCode } from "@/lib/template-sale";
 
 /*
  * Templates whose Buy button opens their own Dodo Payments checkout. Dodo
@@ -540,6 +541,16 @@ const DIRECT: DirectTemplate[] = [
   },
 ];
 
+/**
+ * The Dodo checkout for one product. During the sale the link carries its
+ * code, and once the code has ended Dodo opens the checkout without it.
+ */
+function checkoutUrl({ slug, product }: DirectTemplate) {
+  const url = `https://checkout.dodopayments.com/buy/${product}?quantity=1`;
+  const code = saleCode([slug]);
+  return code ? `${url}&discountCode=${code}&showDiscounts=false` : url;
+}
+
 export const DIRECT_TEMPLATES: SiteTemplate[] = DIRECT.map((template) => {
   const { slug } = template;
   const card = shot(slug, "card");
@@ -549,7 +560,7 @@ export const DIRECT_TEMPLATES: SiteTemplate[] = DIRECT.map((template) => {
     kind: template.dashboard ? "dashboard" : "landing",
     summary: template.summary,
     price: template.price,
-    checkoutUrl: `https://checkout.dodopayments.com/buy/${template.product}?quantity=1`,
+    checkoutUrl: checkoutUrl(template),
     pages: template.pages,
     categories: template.categories,
     released: RELEASED,

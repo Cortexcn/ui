@@ -11,7 +11,7 @@ import {
   type SiteTemplate,
   templateBuyHref,
   templateLicenseLabel,
-  templatePriceLabel,
+  templatePriceText,
 } from "@/lib/site-templates";
 import { canonicalUrlFor, DOCS_URL, SITE_URL } from "@/lib/site-url";
 import {
@@ -45,7 +45,7 @@ export function blockLine(block: GalleryBlock) {
 }
 
 export function templateLine(template: SiteTemplate) {
-  return `[${template.name}](${pageMarkdownUrl(`/templates/${template.slug}`)}): ${templateKind(template) ?? template.summary}. ${templatePriceLabel(template)}, ${templateLicenseLabel(template)}.`;
+  return `[${template.name}](${pageMarkdownUrl(`/templates/${template.slug}`)}): ${templateKind(template) ?? template.summary}. ${templatePriceText(template)}, ${templateLicenseLabel(template)}.`;
 }
 
 function blockMarkdown(block: GalleryBlock) {
@@ -120,7 +120,7 @@ function templateMarkdown(template: SiteTemplate) {
     `> ${templateSearchDescription(template)}`,
     `Source: ${canonicalUrlFor(path)}`,
     list([
-      `Price: ${templatePriceLabel(template)}`,
+      `Price: ${templatePriceText(template)}`,
       `License: ${templateLicenseLabel(template)}`,
       howToGetIt(template),
       ...(preview ? [`Live preview: ${preview}`] : []),

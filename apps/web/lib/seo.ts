@@ -232,6 +232,7 @@ export function productJsonLd({
   path,
   image,
   price,
+  priceValidUntil,
 }: {
   name: string;
   description: string;
@@ -240,6 +241,8 @@ export function productJsonLd({
   image: string[];
   /** In US dollars, paid once. */
   price: number;
+  /** The last day of a sale price, YYYY-MM-DD. */
+  priceValidUntil?: string;
 }) {
   const url = canonicalUrlFor(path);
   return {
@@ -254,6 +257,7 @@ export function productJsonLd({
       "@type": "Offer",
       price,
       priceCurrency: "USD",
+      ...(priceValidUntil ? { priceValidUntil } : {}),
       availability: "https://schema.org/InStock",
       url,
     },

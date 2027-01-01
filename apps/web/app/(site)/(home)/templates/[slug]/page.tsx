@@ -6,6 +6,11 @@ import type { ReactNode } from "react";
 import { DocsCodeBlock } from "@/components/docs/docs-code-block";
 import { JsonLd } from "@/components/seo/json-ld";
 import { TemplateBadge } from "@/components/templates/template-badge";
+import {
+  BuyPrice,
+  DuringSale,
+  TemplatePrice,
+} from "@/components/templates/template-price";
 import { TemplateScreenshot } from "@/components/templates/template-screenshot";
 import {
   TemplateShotRail,
@@ -42,14 +47,15 @@ import {
   SOLO_PERKS,
   templateArchiveName,
   templateBuyHref,
-  templateBuyLabel,
   templateDownloadPath,
   templateLicenseLabel,
   templatePartCount,
   templatePriceLabel,
+  templateSalePrice,
 } from "@/lib/site-templates";
 import { DOCS_URL } from "@/lib/site-url";
 import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
+import { isSaleOn, SALE } from "@/lib/template-sale";
 import {
   relatedTemplates,
   templateHeading,
@@ -137,6 +143,7 @@ const ENTER =
 function ActionBar({ template }: { template: SiteTemplate }) {
   const free = isFreeTemplate(template);
   const buyHref = templateBuyHref(template);
+  const sale = templateSalePrice(template);
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -167,7 +174,11 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           size="lg"
         >
           <Icon data-icon="inline-start" name="IconShoppingBag1" />
-          {templateBuyLabel(template)}
+          {isProTemplate(template) && !isSoldAlone(template) ? (
+            "Get it with Pro"
+          ) : (
+            <BuyPrice price={template.price} sale={sale} />
+          )}
         </Button>
       )}
       {template.previewUrl ? (
@@ -184,6 +195,16 @@ function ActionBar({ template }: { template: SiteTemplate }) {
           Preview demo
         </Button>
       ) : null}
+      {sale === undefined ? null : (
+        <DuringSale>
+          <p className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm">
+            <span className="font-medium text-foreground">
+              {SALE.percent}% off until {SALE.lastDay}
+            </span>
+            , then {templatePriceLabel(template)}
+          </p>
+        </DuringSale>
+      )}
       {isDirectTemplate(template) ? (
         <p className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm">
           Dodo Payments takes the payment and gives you the zip right after
@@ -222,6 +243,16 @@ function ActionBar({ template }: { template: SiteTemplate }) {
   );
 }
 
+/** What another template costs, on sale or not. */
+function RelatedPrice({ template }: { template: SiteTemplate }) {
+  const sale = templateSalePrice(template);
+  return sale === undefined ? (
+    templatePriceLabel(template)
+  ) : (
+    <TemplatePrice price={template.price} sale={sale} />
+  );
+}
+
 /** Three more templates of the same kind, each linked with what it is. */
 function RelatedTemplates({ template }: { template: SiteTemplate }) {
   return (
@@ -249,7 +280,7 @@ function RelatedTemplates({ template }: { template: SiteTemplate }) {
                 <span className="flex items-baseline justify-between gap-4">
                   <span className="font-medium">{related.name}</span>
                   <span className="shrink-0 text-muted-foreground text-sm">
-                    {templatePriceLabel(related)}
+                    <RelatedPrice template={related} />
                   </span>
                 </span>
                 <span className="text-muted-foreground text-sm">
@@ -269,6 +300,7 @@ function PriceData({ template }: { template: SiteTemplate }) {
   if (isProTemplate(template) && !isSoldAlone(template)) {
     return null;
   }
+  const sale = isSaleOn() ? templateSalePrice(template) : undefined;
   return (
     <JsonLd
       data={productJsonLd({
@@ -276,7 +308,8 @@ function PriceData({ template }: { template: SiteTemplate }) {
         description: `${template.summary}.`,
         path: `/templates/${template.slug}`,
         image: [new URL(template.screenshots.card.light.src, DOCS_URL).href],
-        price: template.price,
+        price: sale ?? template.price,
+        priceValidUntil: sale === undefined ? undefined : SALE.lastDate,
       })}
     />
   );
@@ -487,7 +520,7 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
               <p className="text-muted-foreground text-sm">
                 {isProTemplate(template) && !isSoldAlone(template)
                   ? "Included with Cortexcn Pro, with updates."
-                  : `${templatePriceLabel(template)} once${direct ? "" : ", with updates"}.`}{" "}
+                  : `Paid once${direct ? "" : ", with updates"}.`}{" "}
                 Use it for as many sites as you like, for yourself or your
                 clients, and change anything. Please don't resell or share the
                 template itself.

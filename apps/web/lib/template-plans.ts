@@ -7,8 +7,10 @@ import {
   SITE_TEMPLATES,
   type SiteTemplate,
   templatePartsLabel,
+  templateSalePrice,
 } from "@/lib/site-templates";
 import { TEMPLATE_PACK_PRICE, TEMPLATE_PACK_SIZE } from "@/lib/template-pack";
+import { priceAt } from "@/lib/template-sale";
 
 /*
  * The websites and dashboards sold one by one or three at a time, for
@@ -52,9 +54,12 @@ if (
   );
 }
 
-/** The most a pack can save: the three dearest, less the pack's price. */
+/**
+ * The most a pack can save: the three dearest, less the pack's price. Worked
+ * out at what they cost when the site is built, so a sale makes it smaller.
+ */
 export const MOST_SAVED =
-  [...PRICES]
+  SINGLE_PRODUCTS.map((template) => priceAt(template))
     .sort((a, b) => b - a)
     .slice(0, TEMPLATE_PACK_SIZE)
     .reduce((sum, price) => sum + price, 0) - TEMPLATE_PACK_PRICE;
@@ -64,6 +69,8 @@ export interface PickerItem {
   slug: string;
   name: string;
   price: number;
+  /** What it costs while the sale is on. */
+  sale?: number;
   /** What it is for, in a line. */
   line: string;
   /** "22 pages" */
@@ -109,6 +116,7 @@ export const PICKER_ITEMS: PickerItem[] = SINGLE_PRODUCTS.map((template) => ({
   slug: template.slug,
   name: template.name,
   price: template.price,
+  sale: templateSalePrice(template),
   line: LINES[template.slug] ?? `${template.summary}.`,
   parts: templatePartsLabel(template),
   care: template.soloOnly === true,

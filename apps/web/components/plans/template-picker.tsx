@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import {
+  TemplatePrice,
+  useSaleOn,
+} from "@/components/templates/template-price";
 import { TemplateScreenshot } from "@/components/templates/template-screenshot";
 import {
   type OrderPrice,
@@ -12,13 +16,9 @@ import {
   TEMPLATE_PACK_SIZE,
 } from "@/lib/template-pack";
 import type { PickerItem } from "@/lib/template-plans";
+import { formatPrice } from "@/lib/template-sale";
 import { cn } from "@/lib/utils";
 
-const USD = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
 const LIST = new Intl.ListFormat("en-US");
 
 const KINDS = [
@@ -66,7 +66,11 @@ function PickerCard({
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-medium tracking-[-0.02em]">{item.name}</h3>
-          <span className="font-medium">{USD.format(item.price)}</span>
+          <TemplatePrice
+            className="font-medium"
+            price={item.price}
+            sale={item.sale}
+          />
         </div>
         <p className="text-[15px] text-body leading-[1.45]">{item.line}</p>
         <p className="text-muted-foreground text-sm">
@@ -104,7 +108,7 @@ function PickerCard({
 
 /** What the total means, in a sentence. */
 function orderNote(picks: PickerItem[], order: OrderPrice) {
-  const pack = USD.format(TEMPLATE_PACK_PRICE);
+  const pack = formatPrice(TEMPLATE_PACK_PRICE);
   const missing = TEMPLATE_PACK_SIZE - picks.length;
   if (picks.length === 0) {
     return "Add a template to see your price.";
@@ -113,19 +117,19 @@ function orderNote(picks: PickerItem[], order: OrderPrice) {
     return `Add ${missing === 1 ? "one" : "two"} more and get all three for ${pack}.`;
   }
   if (order.pack.length === 0) {
-    return `One by one is cheaper here. Take the pack for ${USD.format(priceOrder(picks, { takePack: true }).total)} if you want the free year too.`;
+    return `One by one is cheaper here. Take the pack for ${formatPrice(priceOrder(picks, { takePack: true }).total)} if you want the free year too.`;
   }
   const rest = picks.filter((pick) => order.singles.includes(pick.slug));
   const names = LIST.format(rest.map((pick) => pick.name));
   const restNote =
     rest.length > 0
-      ? ` ${names} ${rest.length > 1 ? "are" : "is"} full price.`
+      ? ` ${names} ${rest.length > 1 ? "are" : "is"} on top, at ${rest.length > 1 ? "their" : "its"} own price.`
       : "";
-  return `You save ${USD.format(order.full - order.total)}, and every new template on this page is free for 1 year.${restNote}`;
+  return `You save ${formatPrice(order.full - order.total)}, and every new template on this page is free for 1 year.${restNote}`;
 }
 
 function buyLabel(count: number, total: number) {
-  const price = USD.format(total);
+  const price = formatPrice(total);
   if (count === 1) {
     return `Buy for ${price}`;
   }
@@ -133,8 +137,14 @@ function buyLabel(count: number, total: number) {
 }
 
 /** The running total, held at the bottom of the screen while picking. */
-function OrderBar({ picks }: { picks: PickerItem[] }) {
+function OrderBar({ added }: { added: PickerItem[] }) {
+  const on = useSaleOn();
+  const picks = added.map((item) => ({
+    ...item,
+    price: (on ? item.sale : undefined) ?? item.price,
+  }));
   const order = priceOrder(picks);
+  const regular = added.reduce((total, item) => total + item.price, 0);
   const slugs = picks.map((pick) => pick.slug);
   const canUpgrade =
     picks.length >= TEMPLATE_PACK_SIZE && order.pack.length === 0;
@@ -152,14 +162,14 @@ function OrderBar({ picks }: { picks: PickerItem[] }) {
       {picks.length > 0 ? (
         <>
           <p className="flex flex-1 items-baseline gap-2 md:flex-none">
-            {order.total < order.full ? (
+            {order.total < regular ? (
               <s className="text-muted-foreground">
-                <span className="sr-only">One by one: </span>
-                {USD.format(order.full)}
+                <span className="sr-only">Regular price: </span>
+                {formatPrice(regular)}
               </s>
             ) : null}
             <span className="font-light font-sentient text-[34px] leading-none tracking-[-0.05em]">
-              {USD.format(order.total)}
+              {formatPrice(order.total)}
             </span>
           </p>
           <div className="flex flex-wrap gap-2">
@@ -236,7 +246,7 @@ export function TemplatePicker({ items }: { items: PickerItem[] }) {
           />
         ))}
       </ul>
-      <OrderBar picks={picks} />
+      <OrderBar added={picks} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { PlansQuestions } from "@/components/plans/plans-questions";
 import { TemplatePicker } from "@/components/plans/template-picker";
 import { JsonLd } from "@/components/seo/json-ld";
+import { DuringSale } from "@/components/templates/template-price";
 import {
   Container,
   PrimaryLink,
@@ -22,6 +23,7 @@ import {
   MOST_SAVED,
   PICKER_ITEMS,
 } from "@/lib/template-plans";
+import { formatPrice, SALE } from "@/lib/template-sale";
 import { cn } from "@/lib/utils";
 
 const PACK = formatUsd(TEMPLATE_PACK_PRICE);
@@ -47,7 +49,7 @@ const PACK_FEATURES = [
   "Any three from the list, websites and dashboards",
   "1 year of updates to all of them",
   "Everything that comes with buying one template",
-  "Any template after the third is full price",
+  "Any template after the third is at its own price",
 ];
 
 const YEAR_STEPS = [
@@ -179,7 +181,7 @@ export default function PlansPage() {
             <Offer
               best
               features={PACK_FEATURES}
-              note={`Paid once. You save up to ${formatUsd(MOST_SAVED)}.`}
+              note={`Paid once. You save up to ${formatPrice(MOST_SAVED)}.`}
               price={PACK}
               summary="For when you have more than one project, or want what comes next."
               title="Any three"
@@ -201,6 +203,13 @@ export default function PlansPage() {
           </h2>
           <p className="mt-4 mb-8 max-w-2xl text-body text-lg">
             Add one and pay its price. Add three and pay {PACK} for all of them.
+            <DuringSale>
+              {" "}
+              <span className="text-foreground">
+                {SALE.name}: {SALE.percent}% off every single template until{" "}
+                {SALE.lastDay}.
+              </span>
+            </DuringSale>
           </p>
           <TemplatePicker items={PICKER_ITEMS} />
         </Container>

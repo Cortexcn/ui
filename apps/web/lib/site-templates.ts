@@ -315,6 +315,7 @@ import { DIRECT_TEMPLATES } from "@/lib/direct-templates";
 import { PRO_PRICING_PATH } from "@/lib/pro";
 import { formatUsd } from "@/lib/service-pricing";
 import { kitCheckoutUrl, templateCheckoutUrl } from "@/lib/site-config";
+import { formatPrice, isSaleOn, SALE, salePrice } from "@/lib/template-sale";
 
 /** An imported picture, or a file in public with its size. */
 export type TemplateImage = Pick<StaticImageData, "src" | "width" | "height"> &
@@ -2123,7 +2124,23 @@ export const SOLO_PERKS = [
   "Help migrating your data",
 ];
 
-/** "Free", "With Pro", or the price of a kit or a single template, "$129". */
+/** What a template costs in the sale, when it has a price and a discount. */
+export function templateSalePrice(template: SiteTemplate) {
+  return isProTemplate(template) && !isSoldAlone(template)
+    ? undefined
+    : salePrice(template);
+}
+
+/** For plain text: "$209.30 until January 31, 2027 (regular price $299)". */
+export function templatePriceText(template: SiteTemplate) {
+  const sale = isSaleOn() ? templateSalePrice(template) : undefined;
+  const label = templatePriceLabel(template);
+  return sale === undefined
+    ? label
+    : `${formatPrice(sale)} until ${SALE.lastDay}, ${SALE.lastDate.slice(0, 4)} (regular price ${label})`;
+}
+
+/** "Free", "With Pro", or the regular price of a kit or a template, "$129". */
 export function templatePriceLabel(template: SiteTemplate) {
   if (isFreeTemplate(template)) {
     return "Free";
@@ -2168,13 +2185,6 @@ export function templateBuyHref(template: SiteTemplate) {
   return isProTemplate(template)
     ? PRO_PRICING_PATH
     : kitCheckoutUrl(template.slug);
-}
-
-/** "Buy for $129", or "Get it with Pro" for a Pro template. */
-export function templateBuyLabel(template: SiteTemplate) {
-  return isProTemplate(template) && !isSoldAlone(template)
-    ? "Get it with Pro"
-    : `Buy for ${templatePriceLabel(template)}`;
 }
 
 const RELEASE_DATE = new Intl.DateTimeFormat("en-US", {
