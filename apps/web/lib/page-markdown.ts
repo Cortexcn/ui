@@ -7,6 +7,8 @@ import { registryJsonUrlForName, shadcnAddItem } from "@/lib/registry-links";
 import {
   isDashboardKit,
   isFreeTemplate,
+  isSectionPack,
+  isWebsiteTemplate,
   SITE_TEMPLATES,
   type SiteTemplate,
   templateBuyHref,
@@ -140,10 +142,9 @@ function templatesMarkdown() {
     `Source: ${DOCS_URL}/templates`,
     `## Dashboards\n\n${list(SITE_TEMPLATES.filter(isDashboardKit).map(templateLine))}`,
     `## Websites\n\n${list(
-      SITE_TEMPLATES.filter((template) => !isDashboardKit(template)).map(
-        templateLine,
-      ),
+      SITE_TEMPLATES.filter(isWebsiteTemplate).map(templateLine),
     )}`,
+    `## Sections\n\n${list(SITE_TEMPLATES.filter(isSectionPack).map(templateLine))}`,
   ]);
 }
 

@@ -41,6 +41,7 @@ import {
   isDirectTemplate,
   isFreeTemplate,
   isProTemplate,
+  isSectionPack,
   isSoldAlone,
   SITE_TEMPLATES,
   type SiteTemplate,
@@ -55,7 +56,7 @@ import {
 } from "@/lib/site-templates";
 import { DOCS_URL } from "@/lib/site-url";
 import { TEMPLATE_PACK_PRICE } from "@/lib/template-pack";
-import { isSaleOn, SALE } from "@/lib/template-sale";
+import { isSaleOn, SALE, salePercent } from "@/lib/template-sale";
 import {
   relatedTemplates,
   templateHeading,
@@ -100,6 +101,9 @@ const SOLO_PERKS_LINE = SOLO_PERKS.map((perk, index) =>
 function layoutLabel(template: SiteTemplate) {
   if (isDashboardKit(template)) {
     return "Dashboard app";
+  }
+  if (isSectionPack(template)) {
+    return "Page sections";
   }
   return template.pages ? "Multi-page site" : "One page";
 }
@@ -199,7 +203,7 @@ function ActionBar({ template }: { template: SiteTemplate }) {
         <DuringSale>
           <p className="rounded-md border bg-background px-3 py-2 text-muted-foreground text-sm">
             <span className="font-medium text-foreground">
-              {SALE.percent}% off until {SALE.lastDay}
+              {salePercent(template.price, sale)}% off until {SALE.lastDay}
             </span>
             , then {templatePriceLabel(template)}
           </p>
@@ -315,16 +319,13 @@ function PriceData({ template }: { template: SiteTemplate }) {
   );
 }
 
-export default async function TemplatePage({ params }: TemplatePageProps) {
-  const template = getSiteTemplate((await params).slug);
-  if (!template) {
-    notFound();
-  }
-
+/** The steps from the zip to a running site, or to a section in your own. */
+function gettingStarted(template: SiteTemplate) {
   const free = isFreeTemplate(template);
   const direct = isDirectTemplate(template);
+  const pack = isSectionPack(template);
   const folder = templateArchiveName(template);
-  const steps = [
+  return [
     free
       ? {
           title: "Download and unzip",
@@ -345,16 +346,56 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
     },
     {
       title: "Make it yours",
-      body: direct
-        ? `${template.customize} The README lists every file, and the two lines to remove so search engines can find your site.`
-        : template.customize,
+      body:
+        direct && !pack
+          ? `${template.customize} The README lists every file, and the two lines to remove so search engines can find your site.`
+          : template.customize,
     },
-    {
-      title: "Deploy",
-      body: "Push the folder to GitHub and import it on Vercel, or build it as a static site for any host. No environment variables are needed.",
-    },
+    pack
+      ? {
+          title: "Copy it into your site",
+          body: "Each section is one folder. Copy the folder, its pictures, and the small lib folder into a React project with Tailwind CSS 4 and Motion, then place the component on your page.",
+        }
+      : {
+          title: "Deploy",
+          body: "Push the folder to GitHub and import it on Vercel, or build it as a static site for any host. No environment variables are needed.",
+        },
   ];
+}
+
+/** What the large picture shows: the text for it, and the line under it. */
+function pictureText(template: SiteTemplate) {
+  if (isDashboardKit(template)) {
+    return {
+      alt: `The overview page of the ${template.name} on a desktop`,
+      caption:
+        "The overview page on a desktop. The live preview has every page.",
+    };
+  }
+  if (isSectionPack(template)) {
+    return {
+      alt: `Every section of ${template.name} on a desktop`,
+      caption: "All of them on a desktop, one under the other.",
+    };
+  }
+  return {
+    alt: `The whole ${template.name} home page on a desktop`,
+    caption: "The whole page on a desktop, from the hero to the footer.",
+  };
+}
+
+export default async function TemplatePage({ params }: TemplatePageProps) {
+  const template = getSiteTemplate((await params).slug);
+  if (!template) {
+    notFound();
+  }
+
+  const free = isFreeTemplate(template);
+  const direct = isDirectTemplate(template);
+  const pack = isSectionPack(template);
+  const steps = gettingStarted(template);
   const kit = isDashboardKit(template);
+  const picture = pictureText(template);
   const paged = kit || template.pages !== undefined;
   const specs = [
     ["Released", formatTemplateDate(template.released)],
@@ -472,31 +513,27 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
           <SideSection title={paged ? "Pages" : "Sections"}>
             <BulletList items={template.sections} />
           </SideSection>
-          <SideSection title="Deployment">
-            <p className="text-muted-foreground text-sm">
-              Runs as a Next.js app on Vercel, or builds as a static site for
-              any host.
-            </p>
-            <BulletList items={HOSTS} />
-          </SideSection>
+          {pack ? null : (
+            <SideSection title="Deployment">
+              <p className="text-muted-foreground text-sm">
+                Runs as a Next.js app on Vercel, or builds as a static site for
+                any host.
+              </p>
+              <BulletList items={HOSTS} />
+            </SideSection>
+          )}
         </aside>
 
         <figure className="min-w-0">
           <div className="overflow-hidden rounded-xl border shadow-sm">
             <TemplateScreenshot
-              alt={
-                kit
-                  ? `The overview page of the ${template.name} on a desktop`
-                  : `The whole ${template.name} home page on a desktop`
-              }
+              alt={picture.alt}
               image={template.screenshots.desktop}
               sizes="(min-width: 1280px) 760px, (min-width: 1024px) 65vw, 100vw"
             />
           </div>
           <figcaption className="mt-3 text-muted-foreground text-sm">
-            {kit
-              ? "The overview page on a desktop. The live preview has every page."
-              : "The whole page on a desktop, from the hero to the footer."}
+            {picture.caption}
           </figcaption>
         </figure>
 

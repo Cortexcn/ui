@@ -2,6 +2,7 @@ import {
   isDashboardKit,
   isFreeTemplate,
   isProTemplate,
+  isSectionPack,
   isSoldAlone,
   SITE_TEMPLATES,
   type SiteTemplate,
@@ -23,6 +24,14 @@ interface TemplateSearch {
 }
 
 const TEMPLATE_SEARCH: Record<string, TemplateSearch> = {
+  rudmark: {
+    kind: "AI company website template, Next.js",
+    text: "A 31-page Next.js website for an AI or data company: product pages, customer stories, research, pricing, and docs.",
+  },
+  "feature-sections": {
+    kind: "Animated React sections",
+    text: "Four animated feature sections for product websites: a scrolling tour, a dark grid, a bento grid, and line drawings.",
+  },
   cairnlock: {
     kind: "Cybersecurity website template, Next.js",
     text: "A 27-page Next.js website for a security or AI company: product pages, customer stories, pricing, docs, and a blog.",
@@ -260,7 +269,11 @@ export function relatedTemplates(template: SiteTemplate, count = 3) {
   const others = [
     ...SITE_TEMPLATES.slice(place + 1),
     ...SITE_TEMPLATES.slice(0, Math.max(place, 0)),
-  ].filter((other) => isDashboardKit(other) === isDashboardKit(template));
+  ].filter(
+    (other) =>
+      !isSectionPack(other) &&
+      isDashboardKit(other) === isDashboardKit(template),
+  );
   const shared = (other: SiteTemplate) =>
     other.categories.filter((category) =>
       template.categories.includes(category),

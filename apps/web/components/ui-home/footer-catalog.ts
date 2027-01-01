@@ -10,7 +10,11 @@ import { CHANGELOG } from "@/lib/changelog";
 import { COMPONENT_GROUPS } from "@/lib/component-families";
 import { PRO_PATH } from "@/lib/pro";
 import { PRICING_PATH } from "@/lib/site-config";
-import { isDashboardKit, SITE_TEMPLATES } from "@/lib/site-templates";
+import {
+  isDashboardKit,
+  isWebsiteTemplate,
+  SITE_TEMPLATES,
+} from "@/lib/site-templates";
 import { SITE_URL, STUDIO_URL } from "@/lib/site-url";
 import { source } from "@/lib/source";
 import { SPONSOR_SECTION_ID } from "@/lib/sponsors";
@@ -91,9 +95,7 @@ const TOTAL_BLOCKS = BLOCK_CATEGORIES.reduce(
 const KIT_SUFFIX_RE = / Dashboard Kit$/;
 
 const KITS = SITE_TEMPLATES.filter(isDashboardKit);
-const WEBSITE_TEMPLATES = SITE_TEMPLATES.filter(
-  (template) => !isDashboardKit(template),
-);
+const WEBSITE_TEMPLATES = SITE_TEMPLATES.filter(isWebsiteTemplate);
 
 export const FOOTER_CATALOG: CatalogColumn[] = [
   [

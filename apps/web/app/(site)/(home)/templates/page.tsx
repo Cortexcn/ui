@@ -6,6 +6,7 @@ import { TemplatesHero } from "@/components/templates/templates-hero";
 import { HOME_CRUMB, pageJsonLd, pageMetadata } from "@/lib/seo";
 import {
   isDashboardKit,
+  isWebsiteTemplate,
   SITE_TEMPLATES,
   TEMPLATE_FILTERS,
   templateFilters,
@@ -13,7 +14,7 @@ import {
 import { templateHeading } from "@/lib/template-seo";
 
 const KIT_COUNT = SITE_TEMPLATES.filter(isDashboardKit).length;
-const LANDING_COUNT = SITE_TEMPLATES.length - KIT_COUNT;
+const LANDING_COUNT = SITE_TEMPLATES.filter(isWebsiteTemplate).length;
 
 const DESCRIPTION = `${LANDING_COUNT} Next.js website templates for SaaS, AI, agencies, and portfolios, and ${KIT_COUNT} dashboard templates, built with React and Tailwind CSS.`;
 

@@ -5,7 +5,19 @@ import {
   type CanvasColumn,
   CardCanvas,
 } from "@/components/ui-home/card-canvas";
-import { isDashboardKit, SITE_TEMPLATES } from "@/lib/site-templates";
+import {
+  isDashboardKit,
+  isSectionPack,
+  SITE_TEMPLATES,
+  type SiteTemplate,
+} from "@/lib/site-templates";
+
+function cardKind(template: SiteTemplate) {
+  if (isSectionPack(template)) {
+    return "Section pack";
+  }
+  return isDashboardKit(template) ? "Dashboard kit" : "Template";
+}
 
 /** Four columns, each dropped a different distance, as on the blocks hero. */
 const OFFSETS = ["mt-0", "mt-40", "mt-16", "mt-56"];
@@ -22,7 +34,7 @@ const COLUMNS: CanvasColumn[] = OFFSETS.map((offset, column) => ({
   ).map((template) => ({
     slug: template.slug,
     title: template.name,
-    kind: isDashboardKit(template) ? "Dashboard kit" : "Template",
+    kind: cardKind(template),
     demo: (
       <TemplateScreenshot
         alt=""

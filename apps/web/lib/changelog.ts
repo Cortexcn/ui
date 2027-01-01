@@ -45,6 +45,22 @@ const ASCII_REVEAL_URL = componentDocsUrl("ascii-reveal");
 
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2027-01-02",
+    kind: "site",
+    title: "Rudmark",
+    summary:
+      "A 31-page website for an AI or data company in red, black, and white. Sculptures are drawn live as dots, the line diagrams run, and visitors can find the mistake in an answer, close the books in a practice ledger, or work out a price. It costs $299, and 30% less during the New Year sale.",
+    items: [{ label: "Rudmark", href: "/templates/rudmark" }],
+  },
+  {
+    date: "2027-01-02",
+    kind: "site",
+    title: "Feature Sections",
+    summary:
+      "Four animated feature sections for product websites in one pack: a tour that follows the scroll, a dark grid of live line drawings, a bento grid with working controls, and technical drawings that move. It costs $88 once, and $79 until January 31.",
+    items: [{ label: "Feature Sections", href: "/templates/feature-sections" }],
+  },
+  {
     date: "2027-01-01",
     kind: "site",
     title: "Cairnlock",

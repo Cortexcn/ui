@@ -18,6 +18,14 @@ export const SALE = {
   endsAt: Date.parse("2027-02-01T08:00:00Z"),
 } as const;
 
+/**
+ * Lower than the sale rate, with a discount code of its own in Dodo. It ends
+ * on the same day as the sale.
+ */
+const OWN_OFFERS: Record<string, { price: number; code: string }> = {
+  "feature-sections": { price: 79, code: "SECTIONS79" },
+};
+
 /** Already at their lowest price, so the sale leaves them alone. */
 const NOT_ON_SALE = ["cribwork", "crewline", "ballast"];
 
@@ -30,7 +38,14 @@ export function salePrice({ slug, price }: { slug: string; price: number }) {
   if (price === 0 || NOT_ON_SALE.includes(slug)) {
     return undefined;
   }
-  return Math.round(price * (100 - SALE.percent)) / 100;
+  return (
+    OWN_OFFERS[slug]?.price ?? Math.round(price * (100 - SALE.percent)) / 100
+  );
+}
+
+/** "30" for what the sale takes off a price, in whole percent. */
+export function salePercent(price: number, sale: number) {
+  return Math.round((1 - sale / price) * 100);
 }
 
 /** What a template costs at a moment: on sale or not. */
@@ -43,6 +58,11 @@ export function priceAt(
 
 /** The discount code for an order with these slugs in it, if one applies. */
 export function saleCode(slugs: string[], now = Date.now()) {
+  const [only, ...others] = slugs;
+  const own = only && others.length === 0 ? OWN_OFFERS[only] : undefined;
+  if (own) {
+    return isSaleOn(now) ? own.code : undefined;
+  }
   const applies =
     isSaleOn(now) &&
     slugs.some((slug) => salePrice({ slug, price: 1 }) !== undefined);

@@ -344,7 +344,8 @@ export type TemplateCategory =
   | "agency"
   | "travel"
   | "small-business"
-  | "portfolio";
+  | "portfolio"
+  | "sections";
 
 export interface TemplateFilter {
   slug: TemplateCategory | "free";
@@ -362,16 +363,17 @@ export const TEMPLATE_FILTERS: TemplateFilter[] = [
   { slug: "portfolio", name: "Portfolio" },
   { slug: "free", name: "Free" },
   { slug: "dashboards", name: "Dashboards" },
+  { slug: "sections", name: "Sections" },
 ];
 
 export interface SiteTemplate {
   slug: string;
   name: string;
   /**
-   * A one-page landing site (the default), or a multi-page dashboard kit,
-   * whose `sections` are its pages.
+   * A website (the default), a multi-page dashboard kit, whose `sections`
+   * are its pages, or a pack of page sections to copy into your own site.
    */
-  kind?: "landing" | "dashboard";
+  kind?: "landing" | "dashboard" | "sections";
   /** One line for the listing and the page hero. */
   summary: string;
   /** In US dollars, paid once. 0 makes it a free MIT download. */
@@ -2072,6 +2074,15 @@ export function getSiteTemplate(slug: string) {
 
 export function isDashboardKit(template: SiteTemplate) {
   return template.kind === "dashboard";
+}
+
+/** Page sections to copy into your own site, not a whole website. */
+export function isSectionPack(template: SiteTemplate) {
+  return template.kind === "sections";
+}
+
+export function isWebsiteTemplate(template: SiteTemplate) {
+  return !(isDashboardKit(template) || isSectionPack(template));
 }
 
 /** The pages of a kit or a multi-page website, or a landing page's sections. */

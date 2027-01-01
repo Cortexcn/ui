@@ -42,7 +42,8 @@ interface DirectTemplate {
   price: number;
   /** YYYY-MM-DD, when it came out after the first ones. */
   released?: string;
-  dashboard?: boolean;
+  /** A website unless it says otherwise. */
+  kind?: SiteTemplate["kind"];
   pages?: number;
   summary: string;
   categories: TemplateCategory[];
@@ -56,6 +57,86 @@ interface DirectTemplate {
 }
 
 const DIRECT: DirectTemplate[] = [
+  {
+    slug: "rudmark",
+    name: "Rudmark",
+    product: "pdt_0NvMu28Sdc4xboZbJSnXK",
+    price: 299,
+    released: "2027-01-02",
+    pages: 31,
+    summary:
+      "A 31-page website for an AI, data, or developer tools company, in red, black, and white, with sculptures drawn as moving dots, line diagrams that run, and product demos that visitors can use",
+    categories: ["saas", "ai"],
+    sections: [
+      "Home",
+      "Platform",
+      "Experts",
+      "Tasks",
+      "Worlds",
+      "Graders",
+      "Evals",
+      "Runs",
+      "Fields",
+      "Customers",
+      "Research",
+      "Pricing",
+      "Docs",
+      "Security",
+      "Careers",
+      "About",
+      "Contact",
+      "Sign up",
+      "Privacy",
+      "Terms",
+    ],
+    features: [
+      "6 product pages, 4 industry pages, 3 customer stories, and 4 research articles.",
+      "Pictures drawn live as red and black dots that react to the pointer.",
+      "Demos that work: find the mistake, a practice ledger, a run replay, an entry test, and a price calculator.",
+      "Search set-up on every page: titles, structured data, share pictures, a sitemap, and llms.txt.",
+      "The forms check their fields and send nothing until you connect a service.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the words in content/, and the colors at the top of app/globals.css. One switch in config/site.ts lets search engines in when you launch.",
+    height: 9041,
+    shots: [
+      ["Platform", "platform"],
+      ["Worlds", "worlds"],
+      ["Medicine", "medicine"],
+      ["Customers", "customers"],
+      ["Pricing", "pricing"],
+      ["Research", "research"],
+      ["About", "about"],
+    ],
+  },
+  {
+    slug: "feature-sections",
+    name: "Feature Sections",
+    product: "pdt_0NvMyEgRz2RRZZ7iaMi9C",
+    price: 88,
+    released: "2027-01-02",
+    kind: "sections",
+    summary:
+      "Four feature sections for product websites: a tour that follows the scroll, a dark grid of live line drawings, a bento grid with working controls, and a set of technical drawings that move",
+    categories: ["sections", "saas", "ai"],
+    sections: ["Follow", "Keyring", "Bento", "Blueprint"],
+    features: [
+      "Follow: an index that sticks while three product windows scroll by. Their buttons change the rows.",
+      "Keyring: four cards on black with drawings that light up under the pointer.",
+      "Bento: five tiles with a switch, a menu, and a keyboard shortcut that works.",
+      "Blueprint: four cards with line drawings that play again on hover.",
+      "Each section is one folder with its words in one file. Only React, Tailwind CSS, and Motion.",
+    ],
+    customize:
+      "Every word and number is in the content.ts file of its section, and the colors are variables at the top of the section.",
+    height: 6141,
+    shots: [
+      ["Follow", "follow"],
+      ["Keyring", "keyring"],
+      ["Bento", "bento"],
+      ["Blueprint", "blueprint"],
+    ],
+  },
   {
     slug: "cairnlock",
     name: "Cairnlock",
@@ -111,7 +192,7 @@ const DIRECT: DirectTemplate[] = [
     name: "Sluicebase",
     product: "pdt_0NvC8gD4i8s73Y99QTKgy",
     price: 299,
-    dashboard: true,
+    kind: "dashboard",
     pages: 13,
     summary:
       "A full-screen dashboard for a Postgres platform, with monitoring, branches, backups, and a SQL editor that runs on sample tables",
@@ -270,7 +351,7 @@ const DIRECT: DirectTemplate[] = [
     name: "Fishtape",
     product: "pdt_0NvC8fU7olSn6ph8hOdkf",
     price: 299,
-    dashboard: true,
+    kind: "dashboard",
     pages: 19,
     summary:
       "A full-screen learning app, shown as a course platform for electrical apprentices, with courses, quizzes, a calendar, and a study assistant",
@@ -610,7 +691,7 @@ export const DIRECT_TEMPLATES: SiteTemplate[] = DIRECT.map((template) => {
   return {
     slug,
     name: template.name,
-    kind: template.dashboard ? "dashboard" : "landing",
+    kind: template.kind ?? "landing",
     summary: template.summary,
     price: template.price,
     checkoutUrl: checkoutUrl(template),

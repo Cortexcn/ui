@@ -8,6 +8,7 @@ import {
   priceAt,
   SALE,
   saleCode,
+  salePercent,
   salePrice,
 } from "../template-sale";
 
@@ -48,6 +49,16 @@ describe("the New Year sale", () => {
     const order = priceOrder(picks);
     assert.deepEqual(order.pack, []);
     assert.equal(order.total.toFixed(2), "480.90");
+  });
+
+  it("gives the feature sections their own price and code", () => {
+    const pack = { slug: "feature-sections", price: 88 };
+    assert.equal(priceAt(pack, during), 79);
+    assert.equal(priceAt(pack, after), 88);
+    assert.equal(saleCode([pack.slug], during), "SECTIONS79");
+    assert.equal(saleCode([pack.slug], after), undefined);
+    assert.equal(salePercent(88, 79), 10);
+    assert.equal(salePercent(299, 209.3), 30);
   });
 
   it("writes cents only when there are any", () => {

@@ -5,6 +5,7 @@ import {
   BlockGalleryView,
 } from "@/components/blocks/block-gallery";
 import { BlocksHero } from "@/components/blocks/blocks-hero";
+import { SectionPackLinks } from "@/components/blocks/section-pack-link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getGalleryBlocks, getGalleryCategories } from "@/lib/blocks/gallery";
 import { HOME_CRUMB, pageJsonLd, pageMetadata } from "@/lib/seo";
@@ -41,6 +42,7 @@ export default function BlocksPage() {
         })}
       />
       <BlocksHero free={blocks.length - pro} pro={pro} total={blocks.length} />
+      <SectionPackLinks />
 
       <section
         className="relative w-full scroll-mt-28 pb-16 md:pb-24"

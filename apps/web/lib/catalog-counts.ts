@@ -5,6 +5,7 @@ import {
   isDashboardKit,
   isFreeTemplate,
   isProTemplate,
+  isWebsiteTemplate,
   SITE_TEMPLATES,
   templatePartCount,
 } from "@/lib/site-templates";
@@ -48,9 +49,7 @@ export const CHART_BLOCK_CATEGORIES = [
 const PAGE_BLOCKS = categoryBlocks(PAGE_BLOCK_CATEGORIES);
 const AI_BLOCKS = categoryBlocks(["ai-assistant"]);
 const KITS = SITE_TEMPLATES.filter(isDashboardKit);
-const WEBSITE_TEMPLATES = SITE_TEMPLATES.filter(
-  (template) => !isDashboardKit(template),
-);
+const WEBSITE_TEMPLATES = SITE_TEMPLATES.filter(isWebsiteTemplate);
 
 export const CATALOG_COUNTS = {
   /** shadcn/ui components, restyled to the Cortexcn theme. */
