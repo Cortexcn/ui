@@ -5,8 +5,8 @@ import { FaqSection } from "@/components/ui-home/faq-section";
 import { FeaturesSection } from "@/components/ui-home/features-section";
 import { HeroSection } from "@/components/ui-home/hero-section";
 import { HomeMcpSection } from "@/components/ui-home/home-mcp-section";
-import { HomeNextSection } from "@/components/ui-home/home-next-section";
 import { HomeProductsSection } from "@/components/ui-home/home-products-section";
+import { HomeSaleSection } from "@/components/ui-home/home-sale-section";
 import { InsightsSection } from "@/components/ui-home/insights-section";
 import { SponsorSection } from "@/components/ui-home/sponsor-section";
 import { homeJsonLd, pageMetadata } from "@/lib/seo";
@@ -25,19 +25,20 @@ export const metadata = pageMetadata({
 });
 
 /**
- * The home page: what Cortexcn makes, as painted cards that open each
- * product line's page, then the agent setup and the rest. The product line
- * showcases (`home-components-section.tsx` and its five siblings), the use
- * cases, and the quality sections are kept in their files to bring back.
+ * The home page: the sale while one is on, what Cortexcn makes, as painted
+ * cards that open each product line's page, then the agent setup and the
+ * rest. The product line showcases (`home-components-section.tsx` and its five
+ * siblings), the use cases, and the quality sections are kept in their files
+ * to bring back.
  */
 export default function LibraryHomePage() {
   return (
     <main className="flex flex-col">
       <JsonLd data={homeJsonLd()} />
       <HeroSection />
+      <HomeSaleSection />
       <HomeProductsSection />
       <HomeMcpSection />
-      <HomeNextSection />
       <FeaturesSection />
       <InsightsSection />
       <SponsorSection />
