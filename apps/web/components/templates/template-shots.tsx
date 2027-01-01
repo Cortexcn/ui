@@ -2,6 +2,7 @@ import { Icon } from "@cortexcn/icons";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  isPageSection,
   type SiteTemplate,
   type ThemedImage,
   templatePartCount,
@@ -74,10 +75,11 @@ function Shot({ shot, sizes }: { shot: TemplateShot; sizes: string }) {
 export function TemplateShotGrid({ template }: { template: SiteTemplate }) {
   const shots = templateShots(template);
   const more = templatePartCount(template) - shots.length;
+  const rest = isPageSection(template)
+    ? "See the section"
+    : "See every section";
   const moreLabel = (count: number) =>
-    count > 0
-      ? `${templatePartsLabel(template, count)} more`
-      : "See every section";
+    count > 0 ? `${templatePartsLabel(template, count)} more` : rest;
 
   return (
     <Link
@@ -131,7 +133,9 @@ export function TemplateShotRail({ template }: { template: SiteTemplate }) {
           >
             Preview demo
             <span className="font-normal text-muted-foreground">
-              all {templatePartsLabel(template)}
+              {isPageSection(template)
+                ? "the whole section"
+                : `all ${templatePartsLabel(template)}`}
             </span>
           </a>
         </li>

@@ -142,6 +142,8 @@ const nextConfig = {
       "ai-travel-app",
       "trek-agency",
       "growth-agency",
+      // For a few hours the four page sections were sold as one pack.
+      "feature-sections",
     ].flatMap((slug) => [
       {
         source: `/templates/${slug}`,

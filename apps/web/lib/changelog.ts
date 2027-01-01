@@ -55,10 +55,15 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2027-01-02",
     kind: "site",
-    title: "Feature Sections",
+    title: "Four feature sections",
     summary:
-      "Four animated feature sections for product websites in one pack: a tour that follows the scroll, a dark grid of live line drawings, a bento grid with working controls, and technical drawings that move. It costs $88 once, and $79 until January 31.",
-    items: [{ label: "Feature Sections", href: "/templates/feature-sections" }],
+      "Four animated page sections, each sold on its own: Follow is a product tour that follows the scroll, Keyring a dark grid of live line drawings, Bento a bento grid with working controls, and Blueprint a set of technical drawings that move. Each one costs $88, and $79 until January 31.",
+    items: [
+      { label: "Follow", href: "/templates/follow-section" },
+      { label: "Keyring", href: "/templates/keyring-section" },
+      { label: "Bento", href: "/templates/bento-section" },
+      { label: "Blueprint", href: "/templates/blueprint-section" },
+    ],
   },
   {
     date: "2027-01-01",

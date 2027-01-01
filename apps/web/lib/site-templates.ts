@@ -373,7 +373,7 @@ export interface SiteTemplate {
    * A website (the default), a multi-page dashboard kit, whose `sections`
    * are its pages, or a pack of page sections to copy into your own site.
    */
-  kind?: "landing" | "dashboard" | "sections";
+  kind?: "landing" | "dashboard" | "section";
   /** One line for the listing and the page hero. */
   summary: string;
   /** In US dollars, paid once. 0 makes it a free MIT download. */
@@ -2076,17 +2076,20 @@ export function isDashboardKit(template: SiteTemplate) {
   return template.kind === "dashboard";
 }
 
-/** Page sections to copy into your own site, not a whole website. */
-export function isSectionPack(template: SiteTemplate) {
-  return template.kind === "sections";
+/** One page section to copy into your own site, not a whole website. */
+export function isPageSection(template: SiteTemplate) {
+  return template.kind === "section";
 }
 
 export function isWebsiteTemplate(template: SiteTemplate) {
-  return !(isDashboardKit(template) || isSectionPack(template));
+  return !(isDashboardKit(template) || isPageSection(template));
 }
 
 /** The pages of a kit or a multi-page website, or a landing page's sections. */
 export function templatePartCount(template: SiteTemplate) {
+  if (isPageSection(template)) {
+    return 1;
+  }
   return template.pages ?? template.sections.length;
 }
 

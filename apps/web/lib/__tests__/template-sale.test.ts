@@ -51,12 +51,14 @@ describe("the New Year sale", () => {
     assert.equal(order.total.toFixed(2), "480.90");
   });
 
-  it("gives the feature sections their own price and code", () => {
-    const pack = { slug: "feature-sections", price: 88 };
-    assert.equal(priceAt(pack, during), 79);
-    assert.equal(priceAt(pack, after), 88);
-    assert.equal(saleCode([pack.slug], during), "SECTIONS79");
-    assert.equal(saleCode([pack.slug], after), undefined);
+  it("gives each page section its own price and code", () => {
+    for (const name of ["follow", "keyring", "bento", "blueprint"]) {
+      const section = { slug: `${name}-section`, price: 88 };
+      assert.equal(priceAt(section, during), 79);
+      assert.equal(priceAt(section, after), 88);
+      assert.equal(saleCode([section.slug], during), "SECTIONS79");
+      assert.equal(saleCode([section.slug], after), undefined);
+    }
     assert.equal(salePercent(88, 79), 10);
     assert.equal(salePercent(299, 209.3), 30);
   });

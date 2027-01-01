@@ -45,6 +45,8 @@ interface DirectTemplate {
   /** A website unless it says otherwise. */
   kind?: SiteTemplate["kind"];
   pages?: number;
+  /** What it is built with, when that is not STACK. */
+  stack?: string[];
   summary: string;
   categories: TemplateCategory[];
   sections: string[];
@@ -110,31 +112,118 @@ const DIRECT: DirectTemplate[] = [
     ],
   },
   {
-    slug: "feature-sections",
-    name: "Feature Sections",
-    product: "pdt_0NvMyEgRz2RRZZ7iaMi9C",
+    slug: "follow-section",
+    name: "Follow",
+    product: "pdt_0NvN61Ct9FmZnuif1vkIG",
     price: 88,
     released: "2027-01-02",
-    kind: "sections",
+    kind: "section",
     summary:
-      "Four feature sections for product websites: a tour that follows the scroll, a dark grid of live line drawings, a bento grid with working controls, and a set of technical drawings that move",
-    categories: ["sections", "saas", "ai"],
-    sections: ["Follow", "Keyring", "Bento", "Blueprint"],
+      "A product tour section: the list on the left stays in view and marks the step you are reading, while three product windows scroll by on the right",
+    categories: ["sections", "saas"],
+    sections: ["Check-in window", "Cold storage window", "Results window"],
     features: [
-      "Follow: an index that sticks while three product windows scroll by. Their buttons change the rows.",
-      "Keyring: four cards on black with drawings that light up under the pointer.",
-      "Bento: five tiles with a switch, a menu, and a keyboard shortcut that works.",
-      "Blueprint: four cards with line drawings that play again on hover.",
-      "Each section is one folder with its words in one file. Only React, Tailwind CSS, and Motion.",
+      "The list follows the scroll, and a click jumps to the step.",
+      "Three product windows with buttons that change their rows.",
+      "A moving green backdrop, drawn in code.",
+      "Every word and number is in one file.",
     ],
     customize:
-      "Every word and number is in the content.ts file of its section, and the colors are variables at the top of the section.",
-    height: 6141,
+      "Every word and number is in sections/follow/content.ts, and the colors are variables at the top of its CSS file.",
+    height: 2104,
     shots: [
-      ["Follow", "follow"],
-      ["Keyring", "keyring"],
-      ["Bento", "bento"],
-      ["Blueprint", "blueprint"],
+      ["List", "close-1"],
+      ["Check-in", "close-2"],
+      ["Cold storage", "close-3"],
+      ["Results", "close-4"],
+    ],
+  },
+  {
+    slug: "keyring-section",
+    name: "Keyring",
+    stack: STACK.filter((name) => name !== "Motion"),
+    product: "pdt_0NvN619nzxwpNFwT20qfh",
+    price: 88,
+    released: "2027-01-02",
+    kind: "section",
+    summary:
+      "A dark feature section with four cards under a green light, each with a line drawing that reacts to the pointer",
+    categories: ["sections", "saas", "ai"],
+    sections: ["Lock card", "Network card", "Sharing card", "Record card"],
+    features: [
+      "Four line drawings that light up under the pointer, with touch, and with the keyboard.",
+      "A slow green light behind the cards, drawn in code.",
+      "Only React and Tailwind CSS, no animation package.",
+      "Every word is in one file.",
+    ],
+    customize:
+      "Every word is in sections/keyring/content.ts, and the colors are variables at the top of its CSS file.",
+    height: 1213,
+    shots: [
+      ["Lock", "close-1"],
+      ["Network", "close-2"],
+      ["Sharing", "close-3"],
+      ["Record", "close-4"],
+    ],
+  },
+  {
+    slug: "bento-section",
+    name: "Bento",
+    product: "pdt_0NvN616RVMwAtBEp0AK48",
+    price: 88,
+    released: "2027-01-02",
+    kind: "section",
+    summary:
+      "A bento grid section with five tiles and controls that work: a switch, a menu, a week and month switch, and a keyboard shortcut",
+    categories: ["sections", "saas"],
+    sections: [
+      "Chat tile",
+      "Calendars tile",
+      "Percentage tile",
+      "Hours tile",
+      "Shortcut tile",
+    ],
+    features: [
+      "Controls that work with the pointer, touch, and the keyboard.",
+      "Numbers that count to their new value.",
+      "The keyboard shortcut on the last tile works on the page.",
+      "Every word and number is in one file.",
+    ],
+    customize:
+      "Every word and number is in sections/bento/content.ts, and the colors are variables at the top of its CSS file.",
+    height: 1051,
+    shots: [
+      ["Chat", "close-1"],
+      ["Percentage", "close-2"],
+      ["Hours", "close-3"],
+      ["Shortcut", "close-4"],
+    ],
+  },
+  {
+    slug: "blueprint-section",
+    name: "Blueprint",
+    product: "pdt_0NvN613TvsTnDLAoRd9yN",
+    price: 88,
+    released: "2027-01-02",
+    kind: "section",
+    summary:
+      "A feature section with four cards in a stepped grid, each with a technical line drawing that moves and plays again on hover",
+    categories: ["sections", "saas"],
+    sections: ["Recipe card", "Check card", "Start card", "Lanes card"],
+    features: [
+      "Four line drawings that move when they come into view and play again on hover.",
+      "Drawings made in code, so they stay sharp at every size.",
+      "A heading and a short text beside the cards.",
+      "Every word is in one file.",
+    ],
+    customize:
+      "Every word is in sections/blueprint/content.ts, and the colors are variables at the top of its CSS file.",
+    height: 1772,
+    shots: [
+      ["Recipe", "close-1"],
+      ["Check", "close-2"],
+      ["Start", "close-3"],
+      ["Lanes", "close-4"],
     ],
   },
   {
@@ -685,6 +774,13 @@ function checkoutUrl({ slug, product }: DirectTemplate) {
   return code ? `${url}&discountCode=${code}&showDiscounts=false` : url;
 }
 
+/** A section has its page on the shared preview site, a website its own. */
+function previewUrl({ slug, kind }: DirectTemplate) {
+  return kind === "section"
+    ? `https://feature-sections.syedmoinuddin.com/${slug.replace("-section", "")}/`
+    : `https://${slug}.syedmoinuddin.com`;
+}
+
 export const DIRECT_TEMPLATES: SiteTemplate[] = DIRECT.map((template) => {
   const { slug } = template;
   const card = shot(slug, "card");
@@ -699,7 +795,7 @@ export const DIRECT_TEMPLATES: SiteTemplate[] = DIRECT.map((template) => {
     categories: template.categories,
     released: template.released ?? RELEASED,
     updated: template.released ?? RELEASED,
-    stack: STACK,
+    stack: template.stack ?? STACK,
     sections: template.sections,
     features: template.features,
     customize: template.customize,
@@ -711,6 +807,6 @@ export const DIRECT_TEMPLATES: SiteTemplate[] = DIRECT.map((template) => {
       name,
       image: shot(slug, file),
     })),
-    previewUrl: `https://${slug}.syedmoinuddin.com`,
+    previewUrl: previewUrl(template),
   };
 });

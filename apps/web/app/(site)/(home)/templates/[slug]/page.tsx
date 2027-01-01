@@ -40,8 +40,8 @@ import {
   isDashboardKit,
   isDirectTemplate,
   isFreeTemplate,
+  isPageSection,
   isProTemplate,
-  isSectionPack,
   isSoldAlone,
   SITE_TEMPLATES,
   type SiteTemplate,
@@ -102,8 +102,8 @@ function layoutLabel(template: SiteTemplate) {
   if (isDashboardKit(template)) {
     return "Dashboard app";
   }
-  if (isSectionPack(template)) {
-    return "Page sections";
+  if (isPageSection(template)) {
+    return "One page section";
   }
   return template.pages ? "Multi-page site" : "One page";
 }
@@ -323,7 +323,7 @@ function PriceData({ template }: { template: SiteTemplate }) {
 function gettingStarted(template: SiteTemplate) {
   const free = isFreeTemplate(template);
   const direct = isDirectTemplate(template);
-  const pack = isSectionPack(template);
+  const section = isPageSection(template);
   const folder = templateArchiveName(template);
   return [
     free
@@ -347,14 +347,14 @@ function gettingStarted(template: SiteTemplate) {
     {
       title: "Make it yours",
       body:
-        direct && !pack
+        direct && !section
           ? `${template.customize} The README lists every file, and the two lines to remove so search engines can find your site.`
           : template.customize,
     },
-    pack
+    section
       ? {
           title: "Copy it into your site",
-          body: "Each section is one folder. Copy the folder, its pictures, and the small lib folder into a React project with Tailwind CSS 4 and Motion, then place the component on your page.",
+          body: "Copy the folder of the section and the small lib folder into a React project with Tailwind CSS 4, then place the component on your page. The README has every step.",
         }
       : {
           title: "Deploy",
@@ -372,10 +372,10 @@ function pictureText(template: SiteTemplate) {
         "The overview page on a desktop. The live preview has every page.",
     };
   }
-  if (isSectionPack(template)) {
+  if (isPageSection(template)) {
     return {
-      alt: `Every section of ${template.name} on a desktop`,
-      caption: "All of them on a desktop, one under the other.",
+      alt: `The whole ${template.name} section on a desktop`,
+      caption: "The whole section on a desktop. It moves in the live preview.",
     };
   }
   return {
@@ -392,15 +392,17 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
 
   const free = isFreeTemplate(template);
   const direct = isDirectTemplate(template);
-  const pack = isSectionPack(template);
+  const section = isPageSection(template);
   const steps = gettingStarted(template);
   const kit = isDashboardKit(template);
   const picture = pictureText(template);
   const paged = kit || template.pages !== undefined;
+  const pagesOrSections = paged ? "Pages" : "Sections";
+  const partsTitle = section ? "What is in it" : pagesOrSections;
   const specs = [
     ["Released", formatTemplateDate(template.released)],
     ["Last updated", formatTemplateDate(template.updated)],
-    [paged ? "Pages" : "Sections", String(templatePartCount(template))],
+    [pagesOrSections, String(templatePartCount(template))],
     ["Layout", layoutLabel(template)],
     ["License", templateLicenseLabel(template)],
   ];
@@ -510,10 +512,10 @@ export default async function TemplatePage({ params }: TemplatePageProps) {
           <SideSection title="Features">
             <BulletList items={template.features} />
           </SideSection>
-          <SideSection title={paged ? "Pages" : "Sections"}>
+          <SideSection title={partsTitle}>
             <BulletList items={template.sections} />
           </SideSection>
-          {pack ? null : (
+          {section ? null : (
             <SideSection title="Deployment">
               <p className="text-muted-foreground text-sm">
                 Runs as a Next.js app on Vercel, or builds as a static site for

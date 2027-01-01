@@ -19,11 +19,15 @@ export const SALE = {
 } as const;
 
 /**
- * Lower than the sale rate, with a discount code of its own in Dodo. It ends
- * on the same day as the sale.
+ * The page sections, sold one by one at $79 instead of $88, with a discount
+ * code of their own in Dodo. It ends on the same day as the sale.
  */
+const SECTION_OFFER = { price: 79, code: "SECTIONS79" };
 const OWN_OFFERS: Record<string, { price: number; code: string }> = {
-  "feature-sections": { price: 79, code: "SECTIONS79" },
+  "follow-section": SECTION_OFFER,
+  "keyring-section": SECTION_OFFER,
+  "bento-section": SECTION_OFFER,
+  "blueprint-section": SECTION_OFFER,
 };
 
 /** Already at their lowest price, so the sale leaves them alone. */

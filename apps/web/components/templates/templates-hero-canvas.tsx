@@ -7,14 +7,14 @@ import {
 } from "@/components/ui-home/card-canvas";
 import {
   isDashboardKit,
-  isSectionPack,
+  isPageSection,
   SITE_TEMPLATES,
   type SiteTemplate,
 } from "@/lib/site-templates";
 
 function cardKind(template: SiteTemplate) {
-  if (isSectionPack(template)) {
-    return "Section pack";
+  if (isPageSection(template)) {
+    return "Section";
   }
   return isDashboardKit(template) ? "Dashboard kit" : "Template";
 }

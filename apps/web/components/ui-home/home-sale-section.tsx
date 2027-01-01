@@ -6,7 +6,7 @@ import {
 } from "@/components/templates/template-price";
 import { TemplateScreenshotCrop } from "@/components/templates/template-screenshot";
 import {
-  isSectionPack,
+  isPageSection,
   SITE_TEMPLATES,
   type SiteTemplate,
   templateSalePrice,
@@ -19,7 +19,7 @@ import { SectionHeader } from "./section-header";
 
 const ON_SALE = SITE_TEMPLATES.filter(
   (template) =>
-    !isSectionPack(template) && templateSalePrice(template) !== undefined,
+    !isPageSection(template) && templateSalePrice(template) !== undefined,
 );
 
 /** The ones in the moving row: websites and dashboards in turn. */

@@ -1,8 +1,8 @@
 import {
   isDashboardKit,
   isFreeTemplate,
+  isPageSection,
   isProTemplate,
-  isSectionPack,
   isSoldAlone,
   SITE_TEMPLATES,
   type SiteTemplate,
@@ -28,9 +28,21 @@ const TEMPLATE_SEARCH: Record<string, TemplateSearch> = {
     kind: "AI company website template, Next.js",
     text: "A 31-page Next.js website for an AI or data company: product pages, customer stories, research, pricing, and docs.",
   },
-  "feature-sections": {
-    kind: "Animated React sections",
-    text: "Four animated feature sections for product websites: a scrolling tour, a dark grid, a bento grid, and line drawings.",
+  "follow-section": {
+    kind: "Sticky product tour section, React",
+    text: "A product tour section for React and Tailwind CSS: the list stays in view while three product windows scroll by.",
+  },
+  "keyring-section": {
+    kind: "Dark feature section, React",
+    text: "A dark feature section for React and Tailwind CSS: four cards with line drawings that light up under the pointer.",
+  },
+  "bento-section": {
+    kind: "Interactive grid section, React",
+    text: "A bento grid section for React and Tailwind CSS: five tiles with a switch, a menu, and a keyboard shortcut that works.",
+  },
+  "blueprint-section": {
+    kind: "Animated feature section, React",
+    text: "A feature section for React and Tailwind CSS: four cards with technical line drawings that move and play on hover.",
   },
   cairnlock: {
     kind: "Cybersecurity website template, Next.js",
@@ -271,7 +283,7 @@ export function relatedTemplates(template: SiteTemplate, count = 3) {
     ...SITE_TEMPLATES.slice(0, Math.max(place, 0)),
   ].filter(
     (other) =>
-      !isSectionPack(other) &&
+      !isPageSection(other) &&
       isDashboardKit(other) === isDashboardKit(template),
   );
   const shared = (other: SiteTemplate) =>
