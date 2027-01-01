@@ -23,6 +23,10 @@ interface TemplateSearch {
 }
 
 const TEMPLATE_SEARCH: Record<string, TemplateSearch> = {
+  cairnlock: {
+    kind: "Cybersecurity website template, Next.js",
+    text: "A 27-page Next.js website for a security or AI company: product pages, customer stories, pricing, docs, and a blog.",
+  },
   treadle: {
     kind: "AI agency website template for Next.js",
     text: "A 25-page Next.js website for a firm that builds AI agents: six case studies, eight notes, careers, about, and contact.",

@@ -210,6 +210,7 @@
   "ui/templates": "2d81446b",
   "ui/templates/ai-infra": "ee9a4570",
   "ui/templates/ballast": "2339c2a6",
+  "ui/templates/cairnlock": "926259eb",
   "ui/templates/counterfoil": "0d691440",
   "ui/templates/crewline": "21e8efb9",
   "ui/templates/cribwork": "de8fe1b7",

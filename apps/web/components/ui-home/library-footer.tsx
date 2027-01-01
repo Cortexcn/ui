@@ -126,7 +126,7 @@ export function LibraryFooter() {
 
       <Container className="flex flex-col items-center gap-8 border-border border-t py-10 text-center md:py-12">
         <p className="text-muted-foreground text-sm">
-          © Cortexcn 2026. All rights reserved.
+          © Cortexcn 2027. All rights reserved.
         </p>
         <FooterWordmark />
       </Container>

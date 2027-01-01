@@ -14,6 +14,7 @@ import { saleCode } from "@/lib/template-sale";
  * the server bundle is close to its size limit, and imports add to it.
  */
 
+/** The day the first ones came out. A later template has its own date. */
 const RELEASED = "2026-12-30";
 const STACK = [
   "Next.js 16",
@@ -39,6 +40,8 @@ interface DirectTemplate {
   /** The Dodo product, sold at `price`. */
   product: string;
   price: number;
+  /** YYYY-MM-DD, when it came out after the first ones. */
+  released?: string;
   dashboard?: boolean;
   pages?: number;
   summary: string;
@@ -53,6 +56,56 @@ interface DirectTemplate {
 }
 
 const DIRECT: DirectTemplate[] = [
+  {
+    slug: "cairnlock",
+    name: "Cairnlock",
+    product: "pdt_0NvLdMeMpJLvWIYKdsLea",
+    price: 299,
+    released: "2027-01-01",
+    pages: 27,
+    summary:
+      "A 27-page website for a cybersecurity or AI product, with moving mountains made of dots, drawings in the same style, and product demos that react to clicks",
+    categories: ["saas", "ai"],
+    sections: [
+      "Home",
+      "Platform",
+      "Pass",
+      "Device Check",
+      "Lookout",
+      "Data Rooms",
+      "Customers",
+      "Security",
+      "Pricing",
+      "Docs",
+      "Blog",
+      "Changelog",
+      "About",
+      "Contact",
+      "Sign up",
+      "Sign in",
+      "Privacy",
+      "Terms",
+    ],
+    features: [
+      "4 module pages, 4 customer stories, 5 articles, and a docs page with search.",
+      "Halftone mountains that follow the pointer, and 11 drawings made of dots.",
+      "Demos that work: access decisions, a device list, a session replay, and a price calculator.",
+      "Search set-up on every page: titles, structured data, share pictures, a sitemap, and llms.txt.",
+      "The forms check their fields and send nothing until you connect a service.",
+    ],
+    customize:
+      "Change the name and menus in config/site.ts, the words in content/, and the colors at the top of app/globals.css. One switch in config/site.ts lets search engines in when you launch.",
+    height: 8955,
+    shots: [
+      ["Platform", "platform"],
+      ["Lookout", "lookout"],
+      ["Customers", "customers"],
+      ["Pricing", "pricing"],
+      ["Docs", "docs"],
+      ["Blog", "blog"],
+      ["About", "about"],
+    ],
+  },
   {
     slug: "sluicebase",
     name: "Sluicebase",
@@ -563,8 +616,8 @@ export const DIRECT_TEMPLATES: SiteTemplate[] = DIRECT.map((template) => {
     checkoutUrl: checkoutUrl(template),
     pages: template.pages,
     categories: template.categories,
-    released: RELEASED,
-    updated: RELEASED,
+    released: template.released ?? RELEASED,
+    updated: template.released ?? RELEASED,
     stack: STACK,
     sections: template.sections,
     features: template.features,

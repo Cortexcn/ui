@@ -47,6 +47,14 @@ export const CHANGELOG: ChangelogRelease[] = [
   {
     date: "2027-01-01",
     kind: "site",
+    title: "Cairnlock",
+    summary:
+      "A 27-page website for a cybersecurity or AI product, with moving mountains made of dots, product demos that react to clicks, customer stories, docs, and a blog. It costs $299, and 30% less during the New Year sale.",
+    items: [{ label: "Cairnlock", href: "/templates/cairnlock" }],
+  },
+  {
+    date: "2027-01-01",
+    kind: "site",
     title: "New Year sale: 30% off templates",
     summary:
       "Website templates and dashboards sold on their own are 30% off until January 31, 2027. The price on the page is the price at checkout, with no code to type. Cribwork, Crewline, and Ballast stay at $200, and any three templates still cost $499.",
